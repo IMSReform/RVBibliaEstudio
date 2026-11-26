@@ -7986,7 +7986,7 @@ function _selTextSegments(range){
  var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
  if(!n.nodeValue)return NodeFilter.FILTER_REJECT;
  var p=n.parentElement;
- if(!p||!p.closest||!p.closest('.vtxt'))return NodeFilter.FILTER_REJECT;
+ if(!p||!p.closest||!p.closest('.vtxt,[data-cmnt-vi],.egw-body,#xpTxt,.vac-panes'))return NodeFilter.FILTER_REJECT;
  if(!range.intersectsNode(n))return NodeFilter.FILTER_REJECT;
  return NodeFilter.FILTER_ACCEPT;
  }});
@@ -8465,8 +8465,11 @@ function initCmntTouchSelect(){
  var anchor=document.createElement('div');
  anchor.style.cssText='position:fixed;left:'+Math.max(8,sr.left)+'px;top:'+Math.max(8,(sr.bottom||0)+4)+'px;width:1px;height:1px;z-index:1';
  document.body.appendChild(anchor);
- showVAM(cmntBi,cmntCi,parseInt(t.card.dataset.cmntVi,10),txt,anchor,null);
- paint(full);
+ var _cv=parseInt(t.card.dataset.cmntVi,10),_egd=false;
+ try{_egwSel=null;var _el=full.startContainer.nodeType===3?full.startContainer.parentElement:full.startContainer;var _es=_egwFromSelection(_el,{rangeCount:1,getRangeAt:function(){return full;}});
+  if(_es){_egwSel=_es;var _kp=_es.k.split('-').map(Number);if(isNaN(_kp[0])&&typeof _cristoTarget==='function')_kp=_cristoTarget(_es.k);vamTarget={bi:_kp[0],ci:_kp[1],vi:_kp[2],txt:txt};showVAM(_kp[0],_kp[1],_kp[2],txt,anchor,null);_egd=true;}}catch(_e){_egwSel=null;}
+ if(!_egd)showVAM(cmntBi,cmntCi,_cv,txt,anchor,null);
+ paint(full);try{_showSelHandles(full);}catch(_e){}/*HANDLES*/
  setTimeout(function(){try{if(anchor.parentNode)anchor.parentNode.removeChild(anchor);}catch(er){}},200);
  }
  L.addEventListener('pointerup',end);
@@ -13853,6 +13856,8 @@ function gdRestoreUserData(data){
   var L=settings||{},R=data.settings||{};
   var m=Object.assign({fs:20,bookmarks:{},highlights:{},notes:{},egwQuotes:{}},L,R);
   ['bookmarks','highlights','notes','egwQuotes'].forEach(function(k){m[k]=_gdMergeObj(L[k],R[k])||{};});
+  /*SYNCDEEP*/function _dm(a,b){if(_gdIsObj(a)&&_gdIsObj(b)){var o=Object.assign({},a);Object.keys(b).forEach(function(k){o[k]=(k in a)?_dm(a[k],b[k]):b[k];});return o;}if(Array.isArray(a)&&Array.isArray(b)){var seen={},out=[];a.concat(b).forEach(function(x){var q=JSON.stringify(x);if(!seen[q]){seen[q]=1;out.push(x);}});return out;}return (b==null||b==='')?a:b;}
+  ['egwHl','introHl','studyNotes','aiNotes'].forEach(function(k){if(L[k]||R[k])m[k]=_dm(L[k]==null?{}:L[k],R[k]==null?{}:R[k]);});
   m._lastSync=L._lastSync||0;
   settings=m;
   saveSettings();
@@ -17700,5 +17705,32 @@ document.head.appendChild(st);
 })();
 </script>
 <script>/*GUMPAD*/(function(){var st=document.createElement('style');st.textContent='body.split-tall #chapterScroll{padding-bottom:12px!important}';document.head.appendChild(st);})();</script>
-<style>/*CMNTSCROLL*/@media (pointer:coarse){#cmntList [data-cmnt-vi]{touch-action:pan-y!important}}#cmntList{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#cmntList [data-cmnt-vi]{content-visibility:auto;contain-intrinsic-size:auto 160px}</style><style>/*SHEETZ*/body:has(.sheet.open) #splitDragHandle,body:has(.sheet.open) .split-pull,body:has(.sheet.open) #splitPane .split-pane-hdr,body:has(.sheet.open) #splitTransBtn,body:has(.sheet.open) #splitTransLbl{z-index:1!important;visibility:hidden!important}</style><style>/*SHEETZ2*/body:has(.sheet.open) #splitBar,body:has(.sheet.open) #splitBarChip,body:has(.sheet.open) #splitBar *{z-index:1!important;visibility:hidden!important}body:has(.sheet.open) #splitPane{z-index:auto!important}</style></body>
+<style>/*CMNTSCROLL*/@media (pointer:coarse){#cmntList [data-cmnt-vi]{touch-action:pan-y!important}}#cmntList{-webkit-overflow-scrolling:touch;overscroll-behavior:contain}#cmntList [data-cmnt-vi]{content-visibility:auto;contain-intrinsic-size:auto 160px}</style><style>/*SHEETZ*/body:has(.sheet.open) #splitDragHandle,body:has(.sheet.open) .split-pull,body:has(.sheet.open) #splitPane .split-pane-hdr,body:has(.sheet.open) #splitTransBtn,body:has(.sheet.open) #splitTransLbl{z-index:1!important;visibility:hidden!important}</style><style>/*SHEETZ2*/body:has(.sheet.open) #splitBar,body:has(.sheet.open) #splitBarChip,body:has(.sheet.open) #splitBar *{z-index:1!important;visibility:hidden!important}body:has(.sheet.open) #splitPane{z-index:auto!important}</style><script>/*HANDLES*/
+(function(){
+var oc=window._scrollClipRect;
+if(typeof oc==='function'){window._scrollClipRect=_scrollClipRect=function(){
+ try{var s=_selRange&&_selRange.startContainer;var el=s&&(s.nodeType===3?s.parentElement:s);var C=el&&el.closest&&el.closest('#cmntList,.vac-panes,#xpTxt');if(C)return C.getBoundingClientRect();}catch(e){}
+ return oc();};}
+var oa=window._adjustSelFromHandle;
+if(typeof oa==='function'){window._adjustSelFromHandle=_adjustSelFromHandle=function(side,x,y){
+ try{var s=_selRange&&_selRange.startContainer;var el=s&&(s.nodeType===3?s.parentElement:s);var C=el&&el.closest&&el.closest('[data-cmnt-vi],.egw-body,#xpTxt,.vac-panes');
+  if(C){var cr=C.getBoundingClientRect();x=Math.min(Math.max(x,cr.left+1),cr.right-1);y=Math.min(Math.max(y,cr.top+1),cr.bottom-1);}}catch(e){}
+ return oa(side,x,y);};}
+var oq=window._commitHandleAdjustedSelection;
+if(typeof oq==='function'){window._commitHandleAdjustedSelection=_commitHandleAdjustedSelection=function(){
+ var r=oq.apply(this,arguments);
+ try{if(_egwSel&&_selRange){var s=_selRange.startContainer;var el=s.nodeType===3?s.parentElement:s;var es=_egwFromSelection(el,{rangeCount:1,getRangeAt:function(){return _selRange;}});
+  if(es){_egwSel=es;if(vamTarget)vamTarget.txt=_selText;}}}catch(e){}
+ return r;};}
+/* keep overlay + handles attached while the commentary / popup scrolls */
+var pend=false;
+document.addEventListener('scroll',function(e){
+ if(pend)return;var t=e.target;if(!t||!t.closest)return;
+ if(!(t.id==='cmntList'||(t.closest&&t.closest('#cmntList,.vac-panes'))))return;
+ pend=true;requestAnimationFrame(function(){pend=false;try{_repositionSelUI();}catch(er){}});
+},true);
+/* popup text selection (verse popup tabs, inline panes, cross-ref popup): handles too */
+var os=window.showVAM;
+})();
+</script></body>
 </html>
