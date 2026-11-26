@@ -5534,7 +5534,7 @@ function toggleOutlinePopup(){
  // The plain-text outline section is redundant when the structured, tap-to-jump outline below exists
  if(_outline&&/^(bosquejo|outline|overzicht|gliederung)$/i.test((sec.title||'').trim()))return;
  var secEl=mk('div','');secEl.style.cssText='border-bottom:1px solid var(--paper2)';
- var shdr=mk('div','');shdr.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:10px 16px;cursor:pointer;background:#fff;-webkit-user-select:none;user-select:none';
+ var shdr=mk('div','');shdr.style.cssText='display:flex;align-items:center;justify-content:space-between;padding:10px 16px;cursor:pointer;background:var(--paper);-webkit-user-select:none;user-select:none';
  var st=mk('span','');st.style.cssText='font-size:13px;font-weight:600;color:var(--ink);font-family:Roboto,sans-serif';st.textContent=sec.title;
  var sarr=mk('span','');sarr.style.cssText='color:var(--teal2);font-size:14px;transition:transform .2s';sarr.textContent='›';
  shdr.appendChild(st);shdr.appendChild(sarr);
@@ -10739,7 +10739,7 @@ function renderMore(){
  {id:'cristo',icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M6 9h12"/></svg>',label:'Estudios sobre Cristo',sub:{es:'Apéndices del Comentario bíblico: divinidad, encarnación y expiación',en:'Christ studies'}},
  {id:'study',icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/><line x1="15.5" y1="8" x2="18.5" y2="8"/><line x1="15.5" y1="11.5" x2="18.5" y2="11.5"/><line x1="15.5" y1="15" x2="17.5" y2="15"/></svg>',label:{en:'Study Mode',nl:'Studiemodus',es:'Modo de estudio'}[LANG]||'Study Mode',sub:{en:'Best for iPad and/or computer — read on one side, write notes on the other',nl:'Beste voor iPad en/of computer — lezen aan één kant, notities schrijven aan de andere',es:'Ideal para iPad y/o computadora — lee de un lado, escribe notas del otro'}}
  ];
- items.filter(function(it){return it.id!=='cristo'||LANG==='es';}).forEach(function(item){
+ items.filter(function(it){return it.id!=='cristo';}).forEach(function(item){
  var row=mk('div','');
  row.style.cssText='display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--paper2);cursor:pointer;transition:background .12s;position:relative;padding-right:28px';
  var icon=mk('div','');icon.style.cssText='width:40px;height:40px;border-radius:10px;background:var(--paper2);display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0';
