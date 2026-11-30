@@ -5390,8 +5390,9 @@ var _chromeHidden=false;
 /* EGW_ES: Spanish Ellen G. White comments, loaded per book from data/egw_es/<bi>.json
    (key 'ci-vi' -> 'Title\u2014body' quotes joined by a blank line). Preferred over the English EGW when reading in Spanish. */
 var EGW_ES={},_egwEsVer=0,_egwMC=null,_egwMK='';
+/*CMNTLANG*/function _cmntEs(){if(TRANS==='rvr1960'||TRANS==='rvr')return true;if(TRANS==='kjv'||TRANS==='hsv'||TRANS==='sv'||TRANS==='schlachter2000')return false;return LANG==='es';}
 function _egwMerged(){
- var pref=(TRANS==='rvr1960'||LANG==='es');
+ var pref=_cmntEs();
  var k=(pref?1:0)+':'+_egwEsVer;
  if(_egwMC&&_egwMK===k)return _egwMC;
  var en=(typeof EGW!=='undefined'?EGW:{});
@@ -13019,9 +13020,9 @@ function _cmntHits(q,max){
  }
  var egwSrc=((TRANS==='hsv'||TRANS==='sv')&&typeof EGW_NL!=='undefined')?EGW_NL:_egwMerged();
  scan('EGW',egwSrc,false);
- if(typeof EGW!=='undefined'&&egwSrc!==EGW&&LANG!=='es')scan('EGW EN',EGW,false);
+ if(typeof EGW!=='undefined'&&egwSrc!==EGW&&!_cmntEs())scan('EGW EN',EGW,false);
  if(typeof EGW_NL!=='undefined'&&egwSrc!==EGW_NL&&LANG==='nl')scan('EGW NL',EGW_NL,false);
- if(LANG==='es'||TRANS==='rvr1960'){scan('SDABC ES',typeof SDABC_DATA_ES!=='undefined'?SDABC_DATA_ES:null,true);}
+ if(_cmntEs()){scan('SDABC ES',typeof SDABC_DATA_ES!=='undefined'?SDABC_DATA_ES:null,true);}
  else{scan('SDABC',typeof SDABC_DATA!=='undefined'?SDABC_DATA:null,true);}
  if(LANG==='es'&&CRISTO){CRISTO.forEach(function(a,ai){a.sections.forEach(function(sc,si){sc.quotes.forEach(function(qt,qi){
    var n=_srNorm(qt);if(!words.every(function(w){return n.indexOf(w)>=0;}))return;
@@ -13180,7 +13181,7 @@ function renderCommentary(){
  }
  if(cmntSource==='sda'){
  // SDA Bible Commentary — Spanish (SDABC_DATA_ES) when reading in RVR1960, English (SDABC_DATA) otherwise
- var _sdaData=(TRANS==='rvr1960'&&typeof SDABC_DATA_ES!=='undefined')?SDABC_DATA_ES:(typeof SDABC_DATA!=='undefined'?SDABC_DATA:undefined);
+ var _sdaData=(_cmntEs()&&typeof SDABC_DATA_ES!=='undefined')?SDABC_DATA_ES:(typeof SDABC_DATA!=='undefined'?SDABC_DATA:undefined);
  if(typeof _sdaData==='undefined'){list.innerHTML='<div style="padding:40px 20px;text-align:center;color:var(--ink3);font-size:14px">SDA commentary coming soon.</div>';return;}
  var sdaKeys=Object.keys(_sdaData).filter(function(k){var p=k.split('-');return parseInt(p[0])===cmntBi&&parseInt(p[1])===cmntCi;});
  if(!sdaKeys.length&&!_bookExtrasLoaded[cmntBi]){
