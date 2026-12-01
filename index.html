@@ -13857,8 +13857,9 @@ function gdRestoreUserData(data){
   var L=settings||{},R=data.settings||{};
   var m=Object.assign({fs:20,bookmarks:{},highlights:{},notes:{},egwQuotes:{}},L,R);
   ['bookmarks','highlights','notes','egwQuotes'].forEach(function(k){m[k]=_gdMergeObj(L[k],R[k])||{};});
-  /*SYNCDEEP*/function _dm(a,b){if(_gdIsObj(a)&&_gdIsObj(b)){var o=Object.assign({},a);Object.keys(b).forEach(function(k){o[k]=(k in a)?_dm(a[k],b[k]):b[k];});return o;}if(Array.isArray(a)&&Array.isArray(b)){var seen={},out=[];a.concat(b).forEach(function(x){var q=JSON.stringify(x);if(!seen[q]){seen[q]=1;out.push(x);}});return out;}return (b==null||b==='')?a:b;}
-  ['egwHl','introHl','studyNotes','aiNotes','topics'].forEach(function(k){if(L[k]||R[k])m[k]=_dm(L[k]==null?{}:L[k],R[k]==null?{}:R[k]);});
+  /*SYNCDEEP*/function _mt(a,b){var o=Object.assign({},a);Object.keys(b).forEach(function(id){var x=a[id],y=b[id];if(!x||!y){o[id]=y||x;return;}o[id]=((y.ts||0)>=(x.ts||0))?y:x;});return o;}function _mf(a,b){var seen={},out=[];(Array.isArray(a)?a:[]).concat(Array.isArray(b)?b:[]).forEach(function(f){if(!f||!f.id)return;var i=seen[f.id];if(i==null){seen[f.id]=out.length;out.push(f);}else out[i]=f;});return out;}function _dm(a,b){if(_gdIsObj(a)&&_gdIsObj(b)){var o=Object.assign({},a);Object.keys(b).forEach(function(k){o[k]=(k in a)?_dm(a[k],b[k]):b[k];});return o;}if(Array.isArray(a)&&Array.isArray(b)){var seen={},out=[];a.concat(b).forEach(function(x){var q=JSON.stringify(x);if(!seen[q]){seen[q]=1;out.push(x);}});return out;}return (b==null||b==='')?a:b;}
+  ['egwHl','introHl','studyNotes','aiNotes','topics'].forEach(function(k){if(L[k]||R[k])m[k]=(k==='topics')?_mt(L[k]==null?{}:L[k],R[k]==null?{}:R[k]):_dm(L[k]==null?{}:L[k],R[k]==null?{}:R[k]);});
+  m.topicFolders=_mf(L.topicFolders,R.topicFolders);
   m._lastSync=L._lastSync||0;
   settings=m;
   saveSettings();
@@ -18964,6 +18965,8 @@ body.st2 .sr-item{position:relative;padding-right:60px!important}
 #st2Undo,#st2Redo{flex:0 0 auto;border:none;background:transparent;width:40px;height:42px;border-radius:50%;color:#4d6a70;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 #st2Undo:active,#st2Redo:active{background:rgba(0,0,0,.14)}
 #st2Undo.dis{opacity:.3}
+.st2-rs.c:after{content:"";position:absolute;right:6px;bottom:6px;width:13px;height:13px;border:none!important;border-radius:0!important;background:var(--teal2,#1f6f78);clip-path:polygon(100% 0,100% 100%,0 100%);opacity:.4}
+.st2-it:hover .st2-rs.c:after,.st2-it.rsz .st2-rs.c:after{opacity:.9}
 </style>
 <script>/*STUDY2*/
 (function(){
@@ -19062,6 +19065,12 @@ function render(){
  if(nameIn&&document.activeElement!==nameIn)nameIn.value=p.name||'';
  nameIn.placeholder=t('untitled');
  var items=p.items||[];var fn=p.fnotes||[];
+ (function(){var sid={},sc={},kp=[],i;
+  for(i=items.length-1;i>=0;i--){var x=items[i];if(!x)continue;
+   var kc=x.type+'|'+x.bi+'|'+x.ci+'|'+x.vi+'|'+(x.viEnd==null?'':x.viEnd)+'|'+(x.type==='quote'?String(x.txt||'').replace(/\s+/g,' ').trim().slice(0,70):'');
+   if((x.id&&sid[x.id])||sc[kc])continue;if(x.id)sid[x.id]=1;sc[kc]=1;kp.unshift(x);}
+  var sn={},kn=[];for(i=fn.length-1;i>=0;i--){var y=fn[i];if(!y)continue;var kk=y.id||('n'+i);if(sn[kk])continue;sn[kk]=1;kn.unshift(y);}
+  if(kp.length!==items.length||kn.length!==fn.length){pushUndo();p.items=items=kp;p.fnotes=fn=kn;p.ts=Date.now();save();}})();
  var dirty=false,legacy=[];
  items.forEach(function(it){
   if(!it.id){it.id=gid();dirty=true;}
@@ -19098,6 +19107,7 @@ function menu(e){
  row(th('vert'),vertOn()?'\u2713':'',false,function(){try{localStorage.setItem('st2Vert',vertOn()?'0':'1');}catch(e){}});
  row(th('tidy'),'',false,function(){var p=tp();if(p)pushUndo();if(p&&tidyItems(p.items||[])){p.ts=Date.now();save();grow();}});
  row(th('home'),'',false,goHome);
+ row(th('exitm'),'',false,function(){exit();});
  row(t('newS'),'',false,function(){var id=window._TP.newTopic();setAct(id);render();setTimeout(function(){if(nameIn)nameIn.focus();},100);});
  row(th('manage'),'',false,function(){try{window._TP.openPanel('topic',ACT);}catch(e){}});
  document.documentElement.appendChild(bd);document.documentElement.appendChild(m);
@@ -19109,7 +19119,7 @@ function build(){
  nameIn=el('input');nameIn.id='st2Name';nameIn.type='text';
  nameIn.oninput=function(){var p=tp();if(p){p.name=nameIn.value;p.ts=Date.now();save();}};
  var mb=el('button','', '▾');mb.id='st2Menu';mb.type='button';mb.onclick=menu;
- var cb=el('button','', '✕');cb.id='st2Close';cb.type='button';cb.title=t('close');cb.onclick=function(){exit();};
+ var cb=el('button','', '✕');cb.id='st2Close';cb.type='button';cb.title=th('closeS');cb.onclick=function(){if(tp())goHome();else exit();};
  var ab=el('button','','');ab.id='st2Add';ab.type='button';ab.title=t('addT');ab.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>';ab.onclick=function(){try{showSearch();}catch(e){}};
  var pb=el('button','','');pb.id='st2Pen';pb.type='button';pb.title=t('pen');pb.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';pb.onclick=function(){setPen(!pen);};
  var ub=el('button','','');ub.id='st2Undo';ub.type='button';ub.title=th('undo');ub.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>';ub.onclick=function(){undo();};
@@ -19355,10 +19365,10 @@ function decorateSearch(){
  try{(0,eval)('renderSearchResults=window.renderSearchResults');}catch(e){}})();
 
 /* ---------- studies home (no study open): folders + studies ---------- */
-var LH={en:{home:'Close study (studies overview)',studies:'Studies',newF:'New folder',noF:'No folder',unf:'No folder',fname:'Folder name',ok:'OK',manage:'Manage topics & folders…',undo:'Undo',redo:'Redo',nothing:'Nothing to undo',vert:'Vertical only (column)',tidy:'Tidy up blocks',tidied:'Blocks tidied up',none:'No studies yet.',move:'Move to folder',ren:'Rename folder'},
-nl:{home:'Studie sluiten (overzicht)',studies:'Studies',newF:'Nieuwe map',noF:'Geen map',unf:'Zonder map',fname:'Naam van de map',ok:'OK',manage:'Onderwerpen & mappen beheren…',undo:'Ongedaan maken',redo:'Opnieuw',nothing:'Niets om ongedaan te maken',vert:'Alleen verticaal slepen',tidy:'Blokken ordenen',tidied:'Blokken geordend',none:'Nog geen studies.',move:'Verplaats naar map',ren:'Map hernoemen'},
-es:{home:'Cerrar estudio (ver todos)',studies:'Estudios',newF:'Nueva carpeta',noF:'Sin carpeta',unf:'Sin carpeta',fname:'Nombre de la carpeta',ok:'OK',manage:'Gestionar temas y carpetas…',undo:'Deshacer',redo:'Rehacer',nothing:'Nada que deshacer',vert:'Solo mover en vertical',tidy:'Ordenar bloques',tidied:'Bloques ordenados',none:'Aún no hay estudios.',move:'Mover a carpeta',ren:'Renombrar carpeta'},
-de:{home:'Studie schließen (Übersicht)',studies:'Studien',newF:'Neuer Ordner',noF:'Kein Ordner',unf:'Ohne Ordner',fname:'Ordnername',ok:'OK',manage:'Themen & Ordner verwalten…',undo:'Rückgängig',redo:'Wiederholen',nothing:'Nichts zum Rückgängigmachen',vert:'Nur vertikal ziehen',tidy:'Blöcke ordnen',tidied:'Blöcke geordnet',none:'Noch keine Studien.',move:'In Ordner verschieben',ren:'Ordner umbenennen'}};
+var LH={en:{home:'Close study (studies overview)',studies:'Studies',newF:'New folder',noF:'No folder',unf:'No folder',fname:'Folder name',ok:'OK',manage:'Manage topics & folders…',undo:'Undo',redo:'Redo',nothing:'Nothing to undo',vert:'Vertical only (column)',tidy:'Tidy up blocks',tidied:'Blocks tidied up',exitm:'Leave study mode',closeS:'Close study',none:'No studies yet.',move:'Move to folder',ren:'Rename folder'},
+nl:{home:'Studie sluiten (overzicht)',studies:'Studies',newF:'Nieuwe map',noF:'Geen map',unf:'Zonder map',fname:'Naam van de map',ok:'OK',manage:'Onderwerpen & mappen beheren…',undo:'Ongedaan maken',redo:'Opnieuw',nothing:'Niets om ongedaan te maken',vert:'Alleen verticaal slepen',tidy:'Blokken ordenen',tidied:'Blokken geordend',exitm:'Studiemodus verlaten',closeS:'Studie sluiten',none:'Nog geen studies.',move:'Verplaats naar map',ren:'Map hernoemen'},
+es:{home:'Cerrar estudio (ver todos)',studies:'Estudios',newF:'Nueva carpeta',noF:'Sin carpeta',unf:'Sin carpeta',fname:'Nombre de la carpeta',ok:'OK',manage:'Gestionar temas y carpetas…',undo:'Deshacer',redo:'Rehacer',nothing:'Nada que deshacer',vert:'Solo mover en vertical',tidy:'Ordenar bloques',tidied:'Bloques ordenados',exitm:'Salir del modo estudio',closeS:'Cerrar estudio',none:'Aún no hay estudios.',move:'Mover a carpeta',ren:'Renombrar carpeta'},
+de:{home:'Studie schließen (Übersicht)',studies:'Studien',newF:'Neuer Ordner',noF:'Kein Ordner',unf:'Ohne Ordner',fname:'Ordnername',ok:'OK',manage:'Themen & Ordner verwalten…',undo:'Rückgängig',redo:'Wiederholen',nothing:'Nichts zum Rückgängigmachen',vert:'Nur vertikal ziehen',tidy:'Blöcke ordnen',tidied:'Blöcke geordnet',exitm:'Studienmodus verlassen',closeS:'Studie schließen',none:'Noch keine Studien.',move:'In Ordner verschieben',ren:'Ordner umbenennen'}};
 function th(k){var l='en';try{if(LH[LANG])l=LANG;}catch(e){}return LH[l][k]||LH.en[k]||k;}
 function fldrs(){if(!settings.topicFolders)settings.topicFolders=[];return settings.topicFolders;}
 var FIC='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
