@@ -18629,5 +18629,12 @@ function add(o,k,t){if(!o||!t)return;var v=o[k];if(v==null||v===''){o[k]=t;retur
 try{if(typeof EGW_NL!=='undefined'){var v=EGW_NL['39-7-18'],s=Array.isArray(v)?v.filter(function(x){return /Iskariot/.test(x)&&/Jezus/.test(x)})[0]:(/Iskariot/.test(v||'')?v:null);if(s&&!EGW_NL['39-7-19'])EGW_NL['39-7-19']=[s];}}catch(e){}
 try{if(typeof _egwEsVer!=='undefined')_egwEsVer++;}catch(e){}
 })();</script>
+<style>/*PICKCHAP*/.pick-chap-top{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin:0 0 10px;padding:11px 14px;border:1.5px solid var(--teal2,#2a7f8a);border-radius:12px;background:var(--paper2,#f3f0ea);color:var(--teal2,#2a7f8a);font:700 14px/1.2 inherit;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}.pick-chap-top:active{opacity:.7}</style>
+<script>/*PICKCHAP*/(function(){var _o=renderPickerBooks;
+renderPickerBooks=window.renderPickerBooks=function(){_o.apply(this,arguments);
+try{var body=ge('pickerBody');var bi=(_pickerCtx==='cmnt')?cmntBi:CUR.bi;if(bi==null||!BOOKS[bi])return;
+var b=mk('button','pick-chap-top');b.textContent=_X('Choose chapter','Elegir cap\u00edtulo')+' \u2013 '+locBookName(BOOKS[bi]);
+b.onclick=function(){ge('pickerTitle').textContent=locBookName(BOOKS[bi]);renderPickerChaps(bi);};
+body.insertBefore(b,body.firstChild);}catch(e){}};})();</script>
 </body>
 </html>
