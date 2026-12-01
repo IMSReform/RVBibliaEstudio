@@ -5,7 +5,7 @@
 //   (message {type:'precache'}), so the whole Bible + commentaries work with no connection.
 var VERSION = 'v16';
 var SHELL = 'rb-es-shell-' + VERSION;
-var DATA = 'rb-es-data-v2'; // data cache survives app-shell updates
+var DATA = 'rb-es-data-v3'; // data cache survives app-shell updates
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
