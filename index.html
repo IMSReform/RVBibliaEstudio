@@ -18274,14 +18274,22 @@ function cutApply(list,s,e,col,kind){
  return norm(out);
 }
 /* segments linking a topic verse-item to Bible highlight keys */
+function lt(it){return it._lt!=null?it._lt:(it.txt||'');}
+function locT(it){
+ if(it.type!=='verse')return Promise.resolve();
+ return Promise.resolve().then(function(){return fetchV(it.bi,it.ci);}).then(function(vs){
+  var v=null;if(vs){var e=(it.viEnd!=null&&it.viEnd>it.vi)?it.viEnd:it.vi,a=[];for(var i=it.vi;i<=e;i++){if(vs[i]==null){a=null;break;}a.push(vs[i]);}if(a&&a.length)v=a.join(' ');}
+  try{Object.defineProperty(it,'_lt',{value:(v&&v!==it.txt)?v:null,writable:true,enumerable:false,configurable:true});}catch(e){}
+ }).catch(function(){});
+}
 function segs(it){
  if(it.type!=='verse')return Promise.resolve(null);
- if(it.viEnd==null||it.viEnd<=it.vi)return Promise.resolve([{key:it.bi+'-'+it.ci+'-'+it.vi,off:0,raw:it.txt||''}]);
+ if(it.viEnd==null||it.viEnd<=it.vi)return Promise.resolve([{key:it.bi+'-'+it.ci+'-'+it.vi,off:0,raw:lt(it)}]);
  return Promise.resolve().then(function(){return fetchV(it.bi,it.ci);}).then(function(vs){
   if(!vs)return null;var a=[],off=0;
   for(var i=it.vi;i<=it.viEnd;i++){if(vs[i]==null)return null;a.push({key:it.bi+'-'+it.ci+'-'+i,off:off,raw:vs[i]});off+=vs[i].length+1;}
   var joined=a.map(function(x){return x.raw;}).join(' ');
-  return joined===it.txt?a:null;
+  return joined===lt(it)?a:null;
  }).catch(function(){return null;});
 }
 function bibleMarks(sg){
@@ -18316,7 +18324,7 @@ function writeBible(sg,s,e,col,kind){
 }
 function paint(div,it,ms){
  div.textContent='';
- var txt=it.txt||'',pos=0;
+ var txt=lt(it),pos=0;
  /* non-overlapping render: split into boundaries */
  var cuts={0:1};cuts[txt.length]=1;ms.forEach(function(m){cuts[Math.max(0,m.s)]=1;cuts[Math.min(txt.length,m.e)]=1;});
  var pts=Object.keys(cuts).map(Number).sort(function(a,b){return a-b;});
@@ -18335,7 +18343,7 @@ function paint(div,it,ms){
 function refresh(div){
  var it=div._it;
  if(it.type!=='verse'){paint(div,it,norm((it.hl||[]).map(function(h){return {s:h.s,e:h.e,c:h.c,t:h.t||'hl'};})));return;}
- segs(it).then(function(sg){
+ locT(it).then(function(){return segs(it);}).then(function(sg){
   div._sg=sg;
   if(sg)paint(div,it,bibleMarks(sg));
   else paint(div,it,norm((it.hl||[]).map(function(h){return {s:h.s,e:h.e,c:h.c,t:h.t||'hl'};})));
