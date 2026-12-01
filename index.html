@@ -18629,17 +18629,35 @@ function add(o,k,t){if(!o||!t)return;var v=o[k];if(v==null||v===''){o[k]=t;retur
 try{if(typeof EGW_NL!=='undefined'){var v=EGW_NL['39-7-18'],s=Array.isArray(v)?v.filter(function(x){return /Iskariot/.test(x)&&/Jezus/.test(x)})[0]:(/Iskariot/.test(v||'')?v:null);if(s&&!EGW_NL['39-7-19'])EGW_NL['39-7-19']=[s];}}catch(e){}
 try{if(typeof _egwEsVer!=='undefined')_egwEsVer++;}catch(e){}
 })();</script>
-<style>/*PICKCHAP*/.pick-seg{display:flex;gap:0;margin:0 0 14px;padding:3px;border-radius:12px;background:var(--paper3,#e6e1d8)}.pick-seg button{flex:1;min-width:0;padding:10px 8px;border:0;border-radius:9px;background:transparent;color:var(--ink3,#777);font:700 13.5px/1.2 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;-webkit-tap-highlight-color:transparent}.pick-seg button.on{background:var(--paper,#fff);color:var(--teal2,#2a7f8a);box-shadow:0 1px 3px rgba(0,0,0,.15)}#pickerBody .back-btn{display:none}</style>
+<style>/*PICKCHAP*/.pick-seg{display:flex;gap:0;margin:0 0 14px;padding:3px;border-radius:12px;background:var(--paper3,#e6e1d8)}.pick-seg button{flex:1;min-width:0;padding:10px 8px;border:0;border-radius:9px;background:transparent;color:var(--ink3,#777);font:700 13.5px/1.2 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;-webkit-tap-highlight-color:transparent}.pick-seg button.on{background:var(--paper,#fff);color:var(--teal2,#2a7f8a);box-shadow:0 1px 3px rgba(0,0,0,.15)}#pickerBody .back-btn{display:none}
+.pick-two{display:flex;gap:0;align-items:flex-start}.pick-two .pk-l{flex:1 1 52%;min-width:0;padding-right:18px}.pick-two .pk-r{flex:1 1 48%;min-width:0;padding-left:18px;border-left:1.5px solid var(--paper3,#e0dbd0);position:sticky;top:0}.pick-two .pk-rt{font-weight:800;font-size:15px;color:var(--teal2,#2a7f8a);margin:0 0 10px}
+@media (min-width:760px){#pickerModal .modal-sheet{width:min(900px,94vw);max-width:none}.pick-seg{display:none}}</style>
 <script>/*PICKCHAP*/(function(){var _ob=renderPickerBooks,_oc=renderPickerChaps,_last=null;
+function wide(){return window.matchMedia&&window.matchMedia('(min-width:760px)').matches;}
+function curBi(){return (_pickerCtx==='cmnt')?cmntBi:CUR.bi;}
 function seg(mode,bi){var body=ge('pickerBody');var d=mk('div','pick-seg');
 var b1=mk('button',mode==='book'?'on':'');b1.textContent=_X('Choose book','Elegir libro');
 var b2=mk('button',mode==='chap'?'on':'');b2.textContent=_X('Choose chapter','Elegir cap\u00edtulo')+' \u00b7 '+locBookAbbr(BOOKS[bi]);
 b1.onclick=function(){ge('pickerTitle').textContent=T('pick_book');renderPickerBooks();};
 b2.onclick=function(){ge('pickerTitle').textContent=locBookName(BOOKS[bi]);renderPickerChaps(bi);};
 d.appendChild(b1);d.appendChild(b2);body.insertBefore(d,body.firstChild);}
-renderPickerBooks=window.renderPickerBooks=function(){_ob.apply(this,arguments);
-try{var bi=(_pickerCtx==='cmnt')?cmntBi:CUR.bi;if(_last!=null&&_last.ctx===_pickerCtx)bi=_last.bi;if(bi==null||!BOOKS[bi])return;seg('book',bi);}catch(e){}};
-renderPickerChaps=window.renderPickerChaps=function(bi){_last={ctx:_pickerCtx,bi:bi};_oc.apply(this,arguments);try{seg('chap',bi);}catch(e){}};
+function two(bi){var body=ge('pickerBody');
+_ob();var L=mk('div','pk-l');while(body.firstChild)L.appendChild(body.firstChild);
+Array.prototype.forEach.call(L.querySelectorAll('.book-btn'),function(x){x.classList.remove('sel');});
+var bt=L.querySelectorAll('.book-btn');var k=0;BOOKS.forEach(function(bk,i){});
+// mark selected book: buttons appear in BOOKS order (OT then NT)
+var order=[];['OT','NT'].forEach(function(t){BOOKS.forEach(function(bk,i){if(bk.t===t)order.push(i);});});
+order.forEach(function(i,n){if(i===bi&&bt[n])bt[n].classList.add('sel');});
+_oc(bi);var R=mk('div','pk-r');var h=mk('div','pk-rt');h.textContent=locBookName(BOOKS[bi]);R.appendChild(h);
+while(body.firstChild){var c=body.firstChild;if(c.classList&&c.classList.contains('back-btn')){body.removeChild(c);continue;}R.appendChild(c);}
+var w=mk('div','pick-two');w.appendChild(L);w.appendChild(R);body.appendChild(w);ge('pickerTitle').textContent=T('pick_book');}
+renderPickerBooks=window.renderPickerBooks=function(){
+try{var bi=curBi();if(_last!=null&&_last.ctx===_pickerCtx)bi=_last.bi;if(wide()&&bi!=null&&BOOKS[bi]){two(bi);return;}}catch(e){}
+_ob.apply(this,arguments);
+try{var bi=curBi();if(_last!=null&&_last.ctx===_pickerCtx)bi=_last.bi;if(bi==null||!BOOKS[bi])return;seg('book',bi);}catch(e){}};
+renderPickerChaps=window.renderPickerChaps=function(bi){_last={ctx:_pickerCtx,bi:bi};
+if(wide()){try{two(bi);return;}catch(e){}}
+_oc.apply(this,arguments);try{seg('chap',bi);}catch(e){}};
 var _op=openPicker;openPicker=window.openPicker=function(){_last=null;return _op.apply(this,arguments);};
 var _cp=closePicker;closePicker=window.closePicker=function(){_last=null;return _cp.apply(this,arguments);};
 })();</script>
