@@ -18629,12 +18629,19 @@ function add(o,k,t){if(!o||!t)return;var v=o[k];if(v==null||v===''){o[k]=t;retur
 try{if(typeof EGW_NL!=='undefined'){var v=EGW_NL['39-7-18'],s=Array.isArray(v)?v.filter(function(x){return /Iskariot/.test(x)&&/Jezus/.test(x)})[0]:(/Iskariot/.test(v||'')?v:null);if(s&&!EGW_NL['39-7-19'])EGW_NL['39-7-19']=[s];}}catch(e){}
 try{if(typeof _egwEsVer!=='undefined')_egwEsVer++;}catch(e){}
 })();</script>
-<style>/*PICKCHAP*/.pick-chap-top{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;margin:0 0 10px;padding:11px 14px;border:1.5px solid var(--teal2,#2a7f8a);border-radius:12px;background:var(--paper2,#f3f0ea);color:var(--teal2,#2a7f8a);font:700 14px/1.2 inherit;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}.pick-chap-top:active{opacity:.7}</style>
-<script>/*PICKCHAP*/(function(){var _o=renderPickerBooks;
-renderPickerBooks=window.renderPickerBooks=function(){_o.apply(this,arguments);
-try{var body=ge('pickerBody');var bi=(_pickerCtx==='cmnt')?cmntBi:CUR.bi;if(bi==null||!BOOKS[bi])return;
-var b=mk('button','pick-chap-top');b.textContent=_X('Choose chapter','Elegir cap\u00edtulo')+' \u2013 '+locBookName(BOOKS[bi]);
-b.onclick=function(){ge('pickerTitle').textContent=locBookName(BOOKS[bi]);renderPickerChaps(bi);};
-body.insertBefore(b,body.firstChild);}catch(e){}};})();</script>
+<style>/*PICKCHAP*/.pick-seg{display:flex;gap:0;margin:0 0 14px;padding:3px;border-radius:12px;background:var(--paper3,#e6e1d8)}.pick-seg button{flex:1;min-width:0;padding:10px 8px;border:0;border-radius:9px;background:transparent;color:var(--ink3,#777);font:700 13.5px/1.2 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;-webkit-tap-highlight-color:transparent}.pick-seg button.on{background:var(--paper,#fff);color:var(--teal2,#2a7f8a);box-shadow:0 1px 3px rgba(0,0,0,.15)}#pickerBody .back-btn{display:none}</style>
+<script>/*PICKCHAP*/(function(){var _ob=renderPickerBooks,_oc=renderPickerChaps,_last=null;
+function seg(mode,bi){var body=ge('pickerBody');var d=mk('div','pick-seg');
+var b1=mk('button',mode==='book'?'on':'');b1.textContent=_X('Choose book','Elegir libro');
+var b2=mk('button',mode==='chap'?'on':'');b2.textContent=_X('Choose chapter','Elegir cap\u00edtulo')+' \u00b7 '+locBookAbbr(BOOKS[bi]);
+b1.onclick=function(){ge('pickerTitle').textContent=T('pick_book');_ob();};
+b2.onclick=function(){ge('pickerTitle').textContent=locBookName(BOOKS[bi]);_oc(bi);};
+d.appendChild(b1);d.appendChild(b2);body.insertBefore(d,body.firstChild);}
+renderPickerBooks=window.renderPickerBooks=function(){_ob.apply(this,arguments);
+try{var bi=(_pickerCtx==='cmnt')?cmntBi:CUR.bi;if(_last!=null&&_last.ctx===_pickerCtx)bi=_last.bi;if(bi==null||!BOOKS[bi])return;seg('book',bi);}catch(e){}};
+renderPickerChaps=window.renderPickerChaps=function(bi){_last={ctx:_pickerCtx,bi:bi};_oc.apply(this,arguments);try{seg('chap',bi);}catch(e){}};
+var _op=openPicker;openPicker=window.openPicker=function(){_last=null;return _op.apply(this,arguments);};
+var _cp=closePicker;closePicker=window.closePicker=function(){_last=null;return _cp.apply(this,arguments);};
+})();</script>
 </body>
 </html>
