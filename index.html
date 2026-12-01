@@ -18641,7 +18641,7 @@ var b1=mk('button',mode==='book'?'on':'');b1.textContent=_X('Choose book','Elegi
 var b2=mk('button',mode==='chap'?'on':'');b2.textContent=_X('Choose chapter','Elegir cap\u00edtulo')+' \u00b7 '+locBookAbbr(BOOKS[bi]);
 b1.onclick=function(){ge('pickerTitle').textContent=T('pick_book');renderPickerBooks();};
 b2.onclick=function(){ge('pickerTitle').textContent=locBookName(BOOKS[bi]);renderPickerChaps(bi);};
-d.appendChild(b1);d.appendChild(b2);body.insertBefore(d,body.firstChild);}
+d.appendChild(b1);d.appendChild(b2);var tr=body.querySelector('.tchip-row');if(tr&&tr.parentNode===body)body.insertBefore(d,tr.nextSibling);else body.insertBefore(d,body.firstChild);}
 function two(bi){var body=ge('pickerBody');
 _ob();var L=mk('div','pk-l');while(body.firstChild)L.appendChild(body.firstChild);
 Array.prototype.forEach.call(L.querySelectorAll('.book-btn'),function(x){x.classList.remove('sel');});
@@ -18857,52 +18857,6 @@ function attach(){
 }
 new MutationObserver(function(){attach();}).observe(document.body,{childList:true});
 attach();
-})();
-</script>
-<script>/*NAVFULL*/
-(function(){
- var MQ=window.matchMedia?window.matchMedia('(min-width:1000px)'):null;
- function nav(){return document.querySelector('nav.nav');}
- function on(){return MQ&&MQ.matches&&!document.body.classList.contains('st2');}
- function clear(){var n=nav();if(!n)return;
-  Array.prototype.slice.call(n.querySelectorAll('.nbx')).forEach(function(b){b.remove();});
-  var m=document.getElementById('nb-more');if(m)m.style.display='';
-  n.classList.remove('navfull');}
- function build(){
-  var n=nav(),more=document.getElementById('nb-more');if(!n||!more)return;
-  clear();
-  if(!on())return;
-  var body=document.getElementById('moreBody');if(!body||typeof renderMore!=='function')return;
-  try{renderMore();}catch(e){return;}
-  var rows=Array.prototype.slice.call(body.children);
-  if(!rows.length)return;
-  rows.forEach(function(row){
-   var ic=row.children[0],inf=row.children[1];if(!ic||!inf)return;
-   var b=document.createElement('button');b.className='nb nbx';
-   b.innerHTML=ic.innerHTML;
-   var sp=document.createElement('span');sp.className='nl';
-   sp.textContent=inf.children[0]?inf.children[0].textContent:'';
-   b.appendChild(sp);
-   var sub=inf.children[1];if(sub)b.title=sub.textContent;
-   b.onclick=function(){row.onclick&&row.onclick();};
-   n.insertBefore(b,more);
-  });
-  more.style.display='none';
-  n.classList.add('navfull');
- }
- var st=document.createElement('style');
- st.textContent='nav.nav.navfull{gap:6px!important;padding:0 14px!important}nav.nav.navfull .nb{min-width:0;padding:6px 9px}nav.nav .nbx svg{width:22px;height:22px}';
- document.head.appendChild(st);
- var t=null;function later(){clearTimeout(t);t=setTimeout(build,120);}
- if(MQ){MQ.addListener?MQ.addListener(later):MQ.addEventListener('change',later);}
- window.addEventListener('resize',later);
- new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:['class']});
- var nl=document.getElementById('nl-read');
- if(nl)new MutationObserver(later).observe(nl,{childList:true,characterData:true,subtree:true});
- var _sl=window.setLang;
- if(typeof _sl==='function'){window.setLang=function(){var r=_sl.apply(this,arguments);later();return r;};}
- if(document.readyState==='complete')later();else window.addEventListener('load',later);
- setTimeout(later,1500);
 })();
 </script>
 <style>/*STUDY2*/
@@ -19522,6 +19476,52 @@ document.addEventListener('keydown',function(e){
  var t0=e.target;if(t0&&(/INPUT|TEXTAREA|SELECT/.test(t0.tagName)||t0.isContentEditable))return;
  e.preventDefault();if(e.shiftKey)redo();else undo();
 });
+})();
+</script>
+<script>/*NAVFULL*/
+(function(){
+ var MQ=window.matchMedia?window.matchMedia('(min-width:1000px)'):null;
+ function nav(){return document.querySelector('nav.nav');}
+ function on(){return MQ&&MQ.matches&&!document.body.classList.contains('st2');}
+ function clear(){var n=nav();if(!n)return;
+  Array.prototype.slice.call(n.querySelectorAll('.nbx')).forEach(function(b){b.remove();});
+  var m=document.getElementById('nb-more');if(m)m.style.display='';
+  n.classList.remove('navfull');}
+ function build(){
+  var n=nav(),more=document.getElementById('nb-more');if(!n||!more)return;
+  clear();
+  if(!on())return;
+  var body=document.getElementById('moreBody');if(!body||typeof renderMore!=='function')return;
+  try{renderMore();}catch(e){return;}
+  var rows=Array.prototype.slice.call(body.children);
+  if(!rows.length)return;
+  rows.forEach(function(row){
+   var ic=row.children[0],inf=row.children[1];if(!ic||!inf)return;
+   var b=document.createElement('button');b.className='nb nbx';
+   b.innerHTML=ic.innerHTML;
+   var sp=document.createElement('span');sp.className='nl';
+   sp.textContent=inf.children[0]?inf.children[0].textContent:'';
+   b.appendChild(sp);
+   var sub=inf.children[1];if(sub)b.title=sub.textContent;
+   b.onclick=function(){row.onclick&&row.onclick();};
+   n.insertBefore(b,more);
+  });
+  more.style.display='none';
+  n.classList.add('navfull');
+ }
+ var st=document.createElement('style');
+ st.textContent='nav.nav.navfull{width:min(1240px,calc(100% - 48px))!important;max-width:none!important;gap:0!important;justify-content:space-around!important;padding:0 24px!important}nav.nav.navfull .nb{min-width:0;padding:6px 10px;flex:0 1 auto}nav.nav .nbx svg{width:22px;height:22px}';
+ document.head.appendChild(st);
+ var t=null;function later(){clearTimeout(t);t=setTimeout(build,120);}
+ if(MQ){MQ.addListener?MQ.addListener(later):MQ.addEventListener('change',later);}
+ window.addEventListener('resize',later);
+ new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:['class']});
+ var nl=document.getElementById('nl-read');
+ if(nl)new MutationObserver(later).observe(nl,{childList:true,characterData:true,subtree:true});
+ var _sl=window.setLang;
+ if(typeof _sl==='function'){window.setLang=function(){var r=_sl.apply(this,arguments);later();return r;};}
+ if(document.readyState==='complete')later();else window.addEventListener('load',later);
+ setTimeout(later,1500);
 })();
 </script>
 </body>
