@@ -18631,7 +18631,7 @@ try{if(typeof _egwEsVer!=='undefined')_egwEsVer++;}catch(e){}
 })();</script>
 <style>/*PICKCHAP*/.pick-seg{display:flex;gap:0;margin:0 0 14px;padding:3px;border-radius:12px;background:var(--paper3,#e6e1d8)}.pick-seg button{flex:1;min-width:0;padding:10px 8px;border:0;border-radius:9px;background:transparent;color:var(--ink3,#777);font:700 13.5px/1.2 inherit;font-family:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;-webkit-tap-highlight-color:transparent}.pick-seg button.on{background:var(--paper,#fff);color:var(--teal2,#2a7f8a);box-shadow:0 1px 3px rgba(0,0,0,.15)}#pickerBody .back-btn{display:none}
 .pick-two{display:flex;gap:0;align-items:flex-start}.pick-two .pk-l{flex:1 1 52%;min-width:0;padding-right:18px}.pick-two .pk-r{flex:1 1 48%;min-width:0;padding-left:18px;border-left:1.5px solid var(--paper3,#e0dbd0);position:sticky;top:0}.pick-two .pk-rt{font-weight:800;font-size:15px;color:var(--teal2,#2a7f8a);margin:0 0 10px}
-@media (min-width:760px){#pickerModal .modal-sheet{width:min(900px,94vw);max-width:none}.pick-seg{display:none}}</style>
+@media (min-width:760px){#pickerModal .modal-sheet{width:min(1300px,92vw)!important;max-width:none!important;max-height:92vh!important}#pickerModal .modal-body{max-height:calc(92vh - 70px)}.pick-seg{display:none}.pick-two .pk-l{padding-right:28px}.pick-two .pk-r{padding-left:28px}.pick-two .book-btn{font-size:17px;padding-top:14px;padding-bottom:14px}.pick-two .chap-btn{font-size:17px;padding-top:12px;padding-bottom:12px}.pick-two .tlab{font-size:13px;margin-top:16px}.pick-two .pk-rt{font-size:20px;margin-bottom:14px}}</style>
 <script>/*PICKCHAP*/(function(){var _ob=renderPickerBooks,_oc=renderPickerChaps,_last=null;
 function wide(){return window.matchMedia&&window.matchMedia('(min-width:760px)').matches;}
 function curBi(){return (_pickerCtx==='cmnt')?cmntBi:CUR.bi;}
@@ -18661,5 +18661,9 @@ _oc.apply(this,arguments);try{seg('chap',bi);}catch(e){}};
 var _op=openPicker;openPicker=window.openPicker=function(){_last=null;return _op.apply(this,arguments);};
 var _cp=closePicker;closePicker=window.closePicker=function(){_last=null;return _cp.apply(this,arguments);};
 })();</script>
+<style>/*VACBIG*/#sheet-vac{width:min(620px,calc(100vw - 16px))!important;max-height:90vh!important;max-height:90dvh!important;min-height:min(440px,72dvh)}
+#sheet-vac .vac-panes{font-size:1.04em}
+@media (min-width:700px){#sheet-vac{width:min(940px,82vw)!important;max-height:88dvh!important;min-height:min(560px,70dvh)}#sheet-vac .vac-tab{font-size:13px;padding:11px 14px}#sheet-vac .vac-panes{font-size:1.12em}#sheet-vac .sheet-hdr h2{font-size:17px}}
+@media (min-width:1100px){#sheet-vac{width:min(1080px,76vw)!important}}</style>
 </body>
 </html>
