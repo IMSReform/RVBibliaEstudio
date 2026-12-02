@@ -5984,6 +5984,29 @@ function positionVacNear(vi){
  // toggleAC still calls it — safe to leave wired up if repositioning logic
  // is ever needed again.
 }
+
+
+/*QEXPORT*/
+function egwQExport(){
+ var out={app:'reformabible',type:'egw-quotes',v:1,date:new Date().toISOString().slice(0,10),stores:{}},n=0;
+ ['egwQuotes','egwQuotesDE','egwQuotesEN','egwQuotesES'].forEach(function(s){var o=settings[s];if(!o)return;var c={};Object.keys(o).forEach(function(k){if(o[k]&&o[k].length){c[k]=o[k].slice();n+=o[k].length;}});if(Object.keys(c).length)out.stores[s]=c;});
+ if(!n){toast(_X('No quotes to export','No hay citas para exportar','Geen citaten om te exporteren','Keine Zitate zum Exportieren'));return;}
+ var json=JSON.stringify(out,null,1),name='egw-quotes-'+out.date+'.json';
+ try{var f=new File([json],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(function(){});return;}}catch(e){}
+ try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();},500);toast(n+' '+_X('quotes exported','citas exportadas','citaten geëxporteerd','Zitate exportiert'));}catch(e){toast('Export failed');}
+}
+function egwQImport(done){
+ var inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';
+ inp.onchange=function(){var f=inp.files&&inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){
+  try{var d=JSON.parse(r.result);if(!d||d.type!=='egw-quotes'||!d.stores)throw 0;var add=0,dup=0;
+   Object.keys(d.stores).forEach(function(s){if(['egwQuotes','egwQuotesDE','egwQuotesEN','egwQuotesES'].indexOf(s)<0)return;if(!settings[s])settings[s]={};
+    Object.keys(d.stores[s]).forEach(function(k){if(!/^\d+-\d+-\d+$/.test(k))return;var arr=d.stores[s][k];if(!Array.isArray(arr))return;
+     arr.forEach(function(q){if(typeof q!=='string'||!q.trim())return;if(!settings[s][k])settings[s][k]=[];if(settings[s][k].indexOf(q)>=0){dup++;return;}settings[s][k].push(q);add++;});});});
+   saveSettings();toast(add+' '+_X('quotes added','citas añadidas','citaten toegevoegd','Zitate hinzugefügt')+(dup?' ('+dup+' '+_X('already present','ya existían','al aanwezig','bereits vorhanden')+')':''));if(done)done();
+  }catch(e){toast(_X('Not a valid quotes file','Archivo de citas no válido','Geen geldig citatenbestand','Keine gültige Zitatdatei'));}
+ };r.readAsText(f);};
+ inp.click();
+}
 function toggleAC(vi,bi,ci,txt){
  if(openAC===vi){closeSheet('vac');return;}
  closeAllSheets();
@@ -11159,15 +11182,20 @@ function renderSaved(){
  quotes.forEach(function(q,qi){allEgw.push({key:key,ref:ref,q:q,qi:qi,parts:parts,store:s.store,lang:s.lang});});
  });
  });
+ (function(){var bar=mk('div','');bar.style.cssText='display:flex;gap:8px;padding:6px 16px 8px;flex-wrap:wrap';
+ function bt(l,f){var b=mk('button','');b.style.cssText='font-size:12px;color:var(--teal2);background:transparent;border:1.5px solid var(--teal2);border-radius:20px;padding:5px 14px;cursor:pointer;font-family:inherit;font-weight:700';b.textContent=l;b.onclick=f;bar.appendChild(b);}
+ bt(_X('Export quotes','Exportar citas','Citaten exporteren','Zitate exportieren'),function(){egwQExport();});
+ bt(_X('Import quotes','Importar citas','Citaten importeren','Zitate importieren'),function(){egwQImport(renderSaved);});
+ body.appendChild(bar);})();
  if(!allEgw.length){var eEgw=mk('div','empty');eEgw.textContent=_X('No saved EGW quotes yet.','Aún no hay citas de EGW guardadas.');body.appendChild(eEgw);}
  else allEgw.forEach(function(item){
  var el2=mk('div','saved-item');
  var info=mk('div','');info.style.flex='1';
  var ri=mk('div','si-ref');ri.textContent=item.ref+(item.lang?' · '+item.lang:'');
- var ti=mk('div','si-txt');ti.style.fontStyle='italic';ti.textContent=item.q.slice(0,80)+(item.q.length>80?'…':'');
+ var ti=mk('div','si-txt');ti.style.cssText='font-style:normal;white-space:pre-wrap;word-break:break-word;line-height:1.55';ti.textContent=item.q;
  info.appendChild(ri);info.appendChild(ti);
  var del=mk('button','si-del');del.textContent='×';
- del.onclick=function(e){e.stopPropagation();settings.egwQuotes[item.key].splice(item.qi,1);if(!settings.egwQuotes[item.key].length)delete settings.egwQuotes[item.key];saveSettings();renderSaved();};
+ del.onclick=function(e){e.stopPropagation();var _st=settings[item.store];_st[item.key].splice(item.qi,1);if(!_st[item.key].length)delete _st[item.key];saveSettings();renderSaved();};
  el2.appendChild(info);el2.appendChild(del);
  el2.onclick=function(){CUR.bi=item.parts[0];CUR.ci=item.parts[1];closeSheet('saved');renderChapter();};
  body.appendChild(el2);
@@ -18706,9 +18734,9 @@ _oc.apply(this,arguments);try{seg('chap',bi);}catch(e){}};
 var _op=openPicker;openPicker=window.openPicker=function(){_last=null;return _op.apply(this,arguments);};
 var _cp=closePicker;closePicker=window.closePicker=function(){_last=null;return _cp.apply(this,arguments);};
 })();</script>
-<style>/*VACBIG*/#sheet-vac{display:flex;flex-direction:column}#sheet-vac #vacBody{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;overflow-y:auto;background:#d6f0ee}#sheet-vac #vacBody>.vac{flex:1 1 auto;display:flex;flex-direction:column;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible}#sheet-vac #vacBody>.vac>.vac-panes{flex:1 1 auto}body.dark #sheet-vac #vacBody{background:#16323a}#sheet-vac{width:min(620px,calc(100vw - 16px))!important;max-height:90vh!important;max-height:90dvh!important;min-height:min(440px,72dvh)}
+<style>/*VACBIG*/#sheet-vac{display:flex;flex-direction:column;overflow:hidden;border-radius:16px!important}#sheet-vac #vacBody{flex:1 1 auto;display:flex;flex-direction:column;min-height:0;overflow-y:auto;background:#d6f0ee}#sheet-vac #vacBody>.vac{flex:1 1 auto;display:flex;flex-direction:column;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:visible}#sheet-vac #vacBody>.vac>.vac-panes{flex:1 1 auto}body.dark #sheet-vac #vacBody{background:#16323a}#sheet-vac{width:min(620px,calc(100vw - 16px))!important;max-height:90vh!important;max-height:90dvh!important;}
 #sheet-vac .vac-panes{font-size:1.04em}
-@media (min-width:700px){#sheet-vac{width:min(940px,82vw)!important;max-height:88dvh!important;min-height:min(560px,70dvh)}#sheet-vac .vac-tab{font-size:13px;padding:11px 14px}#sheet-vac .vac-panes{font-size:1.12em}#sheet-vac .sheet-hdr h2{font-size:17px}}
+@media (min-width:700px){#sheet-vac{width:min(940px,82vw)!important;max-height:88dvh!important;}#sheet-vac .vac-tab{font-size:13px;padding:11px 14px}#sheet-vac .vac-panes{font-size:1.12em}#sheet-vac .sheet-hdr h2{font-size:17px}}
 @media (min-width:1100px){#sheet-vac{width:min(1080px,76vw)!important}}</style>
 <style>/*NOTEWIDE*/#sheet-vac .vac-pane textarea{width:calc(100% + 40px)!important;max-width:none!important;margin:0 -16px 0 -24px!important;box-sizing:border-box!important;min-height:min(320px,42dvh)!important;max-height:56dvh!important;font-size:16px!important;line-height:1.6!important;padding:14px 24px!important;border-radius:0!important;border-left:none!important;border-right:none!important;resize:none!important}</style>
 <style>/*TOPICS2*/
