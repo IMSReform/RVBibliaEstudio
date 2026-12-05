@@ -3,7 +3,7 @@
 // - data/*.json: cache-first with background refresh, so each book works offline once it has been opened.
 // - After the first load the page asks this worker to download ALL book data in the background
 //   (message {type:'precache'}), so the whole Bible + commentaries work with no connection.
-var VERSION = 'v19';
+var VERSION = 'v20';
 var SHELL = 'rb-es-shell-' + VERSION;
 var DATA = 'rb-es-data-v7'; // data cache survives app-shell updates
 
@@ -26,6 +26,7 @@ self.addEventListener('activate', function (e) {
 });
 
 function isData(url) { return /\/data\/[^?]+\.json$/.test(url.pathname); }
+function isAsset(url) { return /\/data\/(maps\/[^?\/]+\.webp|[^?\/]+\.js)$/.test(url.pathname); }
 
 function networkFirst(req, cacheName, timeoutMs) {
   return new Promise(function (resolve) {
@@ -65,8 +66,8 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== location.origin) return; // APIs (Gemini, Drive, …) go straight to the network
-  if (isData(url)) { e.respondWith(staleWhileRevalidate(req)); return; }
-  if (req.mode === 'navigate') { e.respondWith(networkFirst(req, SHELL, 4000)); return; }
+  if (isData(url) || isAsset(url)) { e.respondWith(staleWhileRevalidate(req)); return; }
+  if (req.mode === 'navigate') { e.respondWith(networkFirst(req, SHELL, 3000)); return; }
   e.respondWith(networkFirst(req, SHELL, 0));
 });
 
@@ -77,6 +78,7 @@ function dataList() {
   l.push('data/egw_cristo.json');
   groups.forEach(function (g) { for (i = 0; i < 66; i++) l.push('data/' + g + '/' + i + '.json'); });
   l.push('data/strongs.json');
+  ['data/maps/israel.webp','data/maps/egypt.webp','data/maps/neareast.webp','data/maps/mediterranean.webp','data/egw_gospels.js'].forEach(function (a) { l.unshift(a); });
   return l;
 }
 function precache() {
