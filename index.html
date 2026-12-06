@@ -715,7 +715,7 @@ body.dark #settdrop{background:rgba(28,68,82,1);border-color:#22454e}
 
 /* ── NAV BAR (always visible) ── */
 .nav{
- position:fixed;left:50%;bottom:calc(10px + var(--safe));
+ position:fixed;left:50%;bottom:calc(10px + max(0px, var(--safe) - 18px));
  transform:translateX(-50%);
  width:max-content;max-width:calc(100% - 28px);
  background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.5);
@@ -20632,7 +20632,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261206zc';
+var BUILD='20261206zd';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
