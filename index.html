@@ -20624,7 +20624,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261206v';
+var BUILD='20261206x';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -20638,6 +20638,7 @@ try{if(ss('upd2')==='1'){ss('upd2','0');setTimeout(function(){location.reload();
 function show(j){
  if(document.getElementById('updbanner'))return;
  var notes=(j.notes&&(j.notes[lang()]||j.notes.en))||'';
+ if(j.log&&j.log.length){var L=lang(),ls=[];j.log.forEach(function(e){if(String(e.v)>BUILD){var t=e[L]||e.en||'';if(t)ls.push(t);}});if(ls.length)notes=ls.join('\n');}
  var d=document.createElement('div');d.id='updbanner';
  d.style.cssText='position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:2147483200;background:#0c3d52;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 28px rgba(0,0,0,.28);font:14px/1.4 Roboto,system-ui,sans-serif;max-width:520px;margin:0 auto';
  var h=document.createElement('div');h.style.cssText='display:flex;align-items:center;gap:8px';
