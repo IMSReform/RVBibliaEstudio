@@ -20286,7 +20286,9 @@ function fabSync(){
  var vis=sc&&sc.offsetParent!==null&&!document.getElementById('bmpanel')&&CHM.ids.length>0;
  f.style.display=vis?'flex':'none';
 }
-setInterval(function(){try{fabSync();}catch(e){}},700);
+function fabEnsure(){try{if(typeof CUR==='undefined'||typeof getV!=='function')return;var k=CUR.bi+'-'+CUR.ci;var sc=document.getElementById('chapterScroll');if(!sc||sc.offsetParent===null)return;if(CHM.key===k&&CHM.done===k)return;var vs=getV(CUR.bi,CUR.ci);if(vs&&vs.length){updateChapterMapBtn(vs,CUR.bi,CUR.ci);CHM.done=k;}}catch(e){}}
+setInterval(function(){try{fabEnsure();fabSync();}catch(e){}},700);
+setTimeout(function(){try{fabEnsure();fabSync();}catch(e){}},300);
 if(typeof window.renderKJV==='function'){var _rk=window.renderKJV;window.renderKJV=function(c,v,b,i){var r=_rk.apply(this,arguments);try{updateChapterMapBtn(v,b,i);}catch(e){}return r;};}
 })();
 </script>
@@ -20403,10 +20405,10 @@ function showVP(ref,fallback,anchor){
  var pop=css(el('div'),'position:fixed;z-index:2147483100;background:var(--paper,#fff);color:var(--ink,#222);border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.28);padding:14px 16px;width:min(320px,calc(100vw - 20px));border:1.5px solid var(--paper3,#ddd);font-size:14.5px;line-height:1.65');
  pop.id='wcsvp';
  var hd=css(el('div'),'display:flex;align-items:center;justify-content:space-between;margin-bottom:8px');
- hd.appendChild(css(el('div','',ref),'font-size:11px;font-weight:700;color:var(--teal2,#1a7f86);text-transform:uppercase;letter-spacing:.4px'));
+ hd.appendChild(css(el('div','',locRef(ref)),'font-size:11px;font-weight:700;color:var(--teal2,#1a7f86);text-transform:uppercase;letter-spacing:.4px'));
  var x=css(el('button','','×'),'font-size:20px;color:var(--ink3,#888);background:none;border:none;cursor:pointer;line-height:1;padding:0 0 0 8px');x.onclick=closeVP;hd.appendChild(x);pop.appendChild(hd);
  var tx=css(el('div','',G('load')),'margin-bottom:12px;max-height:46vh;overflow:auto;-webkit-user-select:text;user-select:text;font-family:Georgia,serif');pop.appendChild(tx);
- var go=css(el('button','',L(GO)+ref),'font-size:12.5px;font-weight:700;color:#fff;background:var(--teal2,#1a7f86);border:none;border-radius:20px;padding:7px 14px;cursor:pointer;width:100%');
+ var go=css(el('button','',L(GO)+locRef(ref)),'font-size:12.5px;font-weight:700;color:#fff;background:var(--teal2,#1a7f86);border:none;border-radius:20px;padding:7px 14px;cursor:pointer;width:100%');
  var pp=null;go.onclick=function(){closeVP();goRef(pp);};pop.appendChild(go);
  document.body.appendChild(pop);
  var r=anchor.getBoundingClientRect(),w=Math.min(320,window.innerWidth-20),left=Math.max(10,Math.min(r.left,window.innerWidth-w-10)),top=r.bottom+8;
@@ -20420,8 +20422,9 @@ function showVP(ref,fallback,anchor){
 }
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function css(e,s){e.style.cssText=s;return e;}
+function locRef(ref){try{var m=String(ref).match(/^((?:[123]\s?)?[A-Za-z][A-Za-z .]*?)\s+(\d.*)$/);if(!m)return ref;var f=ref.split(';')[0].replace(/,.*$/,'').replace(/[-\u2013]\d+\s*$/,'').trim();var p=parseRef(f);if(!p||typeof locBookName!=='function')return ref;return locBookName(p.bi)+' '+m[2];}catch(e){return ref;}}
 function refChip(ref,fallback){
- var c=css(el('span','',ref),'display:inline-block;background:var(--teal2,#1a7f86);color:#fff;font:600 12px/1 Roboto,system-ui,sans-serif;padding:4px 9px;border-radius:12px;cursor:pointer;white-space:nowrap;margin:0 6px 2px 0;vertical-align:baseline;-webkit-tap-highlight-color:transparent');
+ var c=css(el('span','',locRef(ref)),'display:inline-block;background:var(--teal2,#1a7f86);color:#fff;font:600 12px/1 Roboto,system-ui,sans-serif;padding:4px 9px;border-radius:12px;cursor:pointer;white-space:nowrap;margin:0 6px 2px 0;vertical-align:baseline;-webkit-tap-highlight-color:transparent');
  c.onclick=function(e){e.stopPropagation();showVP(ref,fallback,c);};
  return c;
 }
@@ -20601,7 +20604,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261206f';
+var BUILD='20261206j';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
