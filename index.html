@@ -24,6 +24,14 @@
  var gap=Math.round(H-b);
  if(gap>8)root.style.setProperty('--safe','max(0px, calc(env(safe-area-inset-bottom, 0px) - '+gap+'px))');
  else root.style.removeProperty('--safe');
+ var pv=document.createElement('div');pv.style.cssText='position:fixed;left:0;top:0;width:1px;height:100vh;visibility:hidden;pointer-events:none';
+ var pl=document.createElement('div');pl.style.cssText='position:fixed;left:0;top:0;width:1px;height:100lvh;visibility:hidden;pointer-events:none';
+ document.body.appendChild(pv);document.body.appendChild(pl);
+ var fv=Math.max(pv.getBoundingClientRect().height,pl.getBoundingClientRect().height);
+ document.body.removeChild(pv);document.body.removeChild(pl);
+ window.__vh=fv;
+ if(!land&&fv>window.innerHeight+8&&fv<=H+2){root.style.setProperty('--fullh',Math.round(fv)+'px');root.classList.add('fullh');}
+ else{root.style.removeProperty('--fullh');root.classList.remove('fullh');}
  }catch(e){}
  }
  function again(){calib();[120,400,900,1800,3500].forEach(function(t){setTimeout(calib,t);});}
@@ -187,7 +195,7 @@ body{font-family:'Roboto',system-ui,sans-serif;background:var(--paper2);color:va
 /* landscape phones: fill the full width (notch / rounded-corner safe areas) */
 html{background:var(--c1,#0d4f6c)}
 body .hdr{height:calc(52px + env(safe-area-inset-top,0px))!important}
-@media (display-mode:standalone){body{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;height:auto!important}}
+@media (display-mode:standalone){body{position:fixed!important;top:0!important;left:0!important;right:0!important;bottom:0!important;height:auto!important}}html.fullh body{bottom:auto!important;height:var(--fullh)!important}html.fullh{min-height:var(--fullh)}@media (display-mode:standalone){html{height:auto!important;min-height:100vh!important;overflow:visible!important;background:var(--c1,#0d4f6c)!important}html body{bottom:auto!important;height:100vh!important;min-height:100vh!important}}
 body{background-image:linear-gradient(to bottom,var(--c1,#0d4f6c) 0,var(--c1,#0d4f6c) calc(env(safe-area-inset-top,0px) + 88px),transparent calc(env(safe-area-inset-top,0px) + 88px))}
 body.dark::before{background:linear-gradient(to bottom,rgba(2,12,18,.6),rgba(2,12,18,.15) 70%,rgba(2,12,18,0))}
 body.dark{background-image:linear-gradient(to bottom,#08222c 0,#08222c calc(env(safe-area-inset-top,0px) + 88px),transparent calc(env(safe-area-inset-top,0px) + 88px))}
@@ -20624,7 +20632,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261206y';
+var BUILD='20261206zc';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
