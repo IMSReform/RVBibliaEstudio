@@ -20664,7 +20664,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261209a';
+var BUILD='20261209c';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -20725,6 +20725,14 @@ var LS_S={
  title:{en:'Sabbath School lessons',nl:'Sabbatschoollessen',es:'Lecciones de Escuela Sabática'},
  sub:{en:'Read the lesson beside the Bible — add notes, quotes, highlights',nl:'Lees de les naast de Bijbel — met opmerkingen, citaten en markeringen',es:'Lee la lección junto a la Biblia — con notas, citas y marcas'},
  close:{en:'Close',nl:'Sluiten',es:'Cerrar'},
+ archive:{en:'Archive — earlier quarters',nl:'Archief — eerdere kwartalen',es:'Archivo — trimestres anteriores'},
+ bible:{en:'Bible text',nl:'Bijbeltekst',es:'Texto bíblico'},
+ comm:{en:'Commentary',nl:'Commentaar',es:'Comentario'},
+ refph:{en:'e.g. Mal 3:1-3',nl:'bijv. Mal 3:1-3',es:'p. ej. Mal 3:1-3'},
+ find:{en:'Find',nl:'Zoeken',es:'Buscar'},
+ preview:{en:'Show text',nl:'Toon tekst',es:'Ver texto'},
+ badref:{en:'Reference not found.',nl:'Verwijzing niet gevonden.',es:'Referencia no encontrada.'},
+ nocomm:{en:'No commentary for this verse.',nl:'Geen commentaar bij dit vers.',es:'No hay comentario para este versículo.'},
  none:{en:'No lessons installed yet.',nl:'Nog geen lessen geïnstalleerd.',es:'Aún no hay lecciones instaladas.'},
  loading:{en:'Loading…',nl:'Laden…',es:'Cargando…'},
  lesson:{en:'Lesson',nl:'Les',es:'Lección'},
@@ -20745,18 +20753,22 @@ function lsSave(){try{saveSettings();}catch(e){}}
 var pack=null,cur=0,rd={bi:0,ci:0},flashT=null;
 function ls_data(id){var s=st();if(!s.data[id])s.data[id]={notes:{},marks:{}};var d=s.data[id];if(!d.notes)d.notes={};if(!d.marks)d.marks={};return d;}
 function loadPack(p,cb){
- var want=lg(),key=p.id+'_'+want;
+ var order=[lg()];if(order.indexOf('es')<0)order.push('es');if(order.indexOf('en')<0)order.push('en');
  window.SS=window.SS||{};
- function done(){var d=window.SS[key]||window.SS[p.id+'_en'];cb(d||null);}
- if(window.SS[key]){done();return;}
- var sc=document.createElement('script');sc.src='data/'+p.file+'_'+want+'.js';
- sc.onload=done;
- sc.onerror=function(){if(want!=='en'){var s2=document.createElement('script');s2.src='data/'+p.file+'_en.js';s2.onload=done;s2.onerror=function(){cb(null);};document.head.appendChild(s2);}else cb(null);};
- document.head.appendChild(sc);
+ var i=0;
+ (function next(){
+  if(i>=order.length){cb(null);return;}
+  var L=order[i++],key=p.id+'_'+L;
+  if(window.SS[key]){cb(window.SS[key]);return;}
+  var sc=document.createElement('script');sc.src='data/'+p.file+'_'+L+'.js';
+  sc.onload=function(){if(window.SS[key])cb(window.SS[key]);else next();};
+  sc.onerror=function(){next();};
+  document.head.appendChild(sc);
+ })();
 }
 function ensureUI(){
  if(ge2('lessonMode'))return;
- var w=document.createElement('div');w.innerHTML="<style id=\"ss-style\">\n#lessonMode{display:none;position:fixed;inset:0;background:var(--paper);z-index:19000;flex-direction:column;-webkit-touch-callout:none}\n#lsTop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1px solid var(--paper3);flex-shrink:0;background:#fff}\n#lsTop button{background:none;border:none;font-family:inherit;cursor:pointer}\n#lsClose{font-size:13px;font-weight:700;color:var(--teal2)}\n#lsPick{font-size:14px;font-weight:700;color:var(--ink1);display:flex;align-items:center;gap:4px;min-width:0}\n#lsPick span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}\n.ls-nav{background:var(--paper2)!important;color:var(--ink1);width:32px;height:32px;border-radius:50%;font-size:16px}\n#lsBody{flex:1;display:flex;overflow:hidden;min-height:0;position:relative}\n#lsRead{flex:0 0 50%;min-width:0;overflow-y:auto;background:var(--paper);position:relative;-webkit-overflow-scrolling:touch}\n#lsReadBar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;background:var(--paper);border-bottom:1px solid var(--paper3);font-size:13px;font-weight:800;color:var(--ink1)}\n#lsReadBar button{background:var(--paper2);border:none;color:var(--ink1);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:15px}\n#lsReadPane{padding:14px 22px 60px}\n#lsDivider{flex:0 0 14px;cursor:col-resize;background:var(--paper2);position:relative;touch-action:none;-webkit-user-select:none;user-select:none}\n#lsDivider::after{content:'';position:absolute;left:50%;top:50%;width:4px;height:44px;margin:-22px 0 0 -2px;border-radius:2px;background:var(--ink3);opacity:.55}\n#lessonPane{flex:1 1 0;min-width:0;overflow-y:auto;background:#fffef7;position:relative;-webkit-overflow-scrolling:touch}\n#lsContent{padding:16px 18px 80px;max-width:760px;margin:0 auto}\n@media (max-width:760px){\n #lsBody{flex-direction:column}\n #lsRead{flex:0 0 45%}\n #lsDivider{flex:0 0 16px;cursor:row-resize}\n #lsDivider::after{width:44px;height:4px;margin:-2px 0 0 -22px}\n}\n.ls-kicker{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--teal2)}\n.ls-title{font-size:20px;font-weight:800;color:var(--ink1);line-height:1.3;margin:4px 0 4px;font-family:Gilroy,Roboto,sans-serif}\n.ls-date{font-size:12px;color:var(--ink3);margin-bottom:14px}\n.ls-day{margin-top:20px;padding-top:14px;border-top:1px solid rgba(0,0,0,.08)}\n.ls-dayname{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--teal2);text-transform:uppercase}\n.ls-q{font-size:15px;font-weight:700;color:var(--ink1);line-height:1.5;margin:4px 0 10px}\n.ls-q b{color:var(--teal2);margin-right:6px}\n.ls-verse{margin:10px 0}\n.ls-ref{display:inline-flex;align-items:center;gap:5px;background:var(--paper2);border:none;border-radius:14px;padding:4px 10px;font-size:12px;font-weight:800;color:var(--teal2);cursor:pointer;font-family:inherit;margin-bottom:6px}\n.ls-ref.on{background:var(--teal2);color:#fff}\n.ls-txt{margin:0;font-size:var(--cfs,14px);line-height:1.8;color:var(--ink1);font-family:Roboto,system-ui,sans-serif;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}\n.ls-quote{margin:10px 0}\n.ls-quote .ls-txt{font-style:italic}\n.ls-src{font-size:11.5px;color:var(--ink3);margin-top:4px;font-style:normal;-webkit-user-select:text;user-select:text}\n.ls-note{margin:8px 0;padding:10px 12px;background:#fff8d6;border-radius:10px;border-left:3px solid #e8a400;position:relative}\n.ls-note.q{background:#eef7f1;border-left-color:#22a39a}\n.ls-note .ls-tag{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:3px}\n.ls-note .ls-acts{position:absolute;right:6px;top:4px;display:flex;gap:2px}\n.ls-note .ls-acts button{background:none;border:none;color:var(--ink3);cursor:pointer;font-size:14px;padding:2px 5px}\n.ls-plus{display:inline-flex;align-items:center;gap:6px;margin:6px 0 0;background:none;border:1.5px dashed var(--paper3);border-radius:18px;padding:6px 14px;font-size:12px;font-weight:700;color:var(--ink3);cursor:pointer;font-family:inherit}\n.ls-plus b{font-size:16px;line-height:1;color:var(--teal2)}\n.ls-form{margin:8px 0;padding:10px;background:#fff;border:1.5px solid var(--paper3);border-radius:12px}\n.ls-seg{display:inline-flex;background:var(--paper2);border-radius:14px;padding:3px;margin-bottom:8px}\n.ls-seg button{border:none;background:none;border-radius:12px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--ink3);cursor:pointer;font-family:inherit}\n.ls-seg button.on{background:#fff;color:var(--teal2);box-shadow:0 1px 3px rgba(0,0,0,.12)}\n.ls-form textarea,.ls-form input{width:100%;box-sizing:border-box;border:1px solid var(--paper3);border-radius:8px;padding:8px;font-size:14px;font-family:inherit;color:var(--ink1);background:#fffef7;margin-bottom:6px;-webkit-user-select:text;user-select:text}\n.ls-form textarea{min-height:80px;resize:vertical}\n.ls-form .ls-row{display:flex;gap:8px;justify-content:flex-end}\n.ls-form .ls-row button{border:none;border-radius:16px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}\n.ls-b-save{background:var(--teal2);color:#fff}\n.ls-b-cancel{background:var(--paper2);color:var(--ink2)}\n.ls-more{margin-top:24px;padding-top:12px;border-top:2px solid rgba(0,0,0,.1)}\n#lsBar{position:fixed;z-index:19600;display:none;align-items:center;gap:6px;background:#222;border-radius:22px;padding:6px 10px;box-shadow:0 4px 14px rgba(0,0,0,.35)}\n#lsBar button{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.85);cursor:pointer;padding:0}\n#lsBar .ls-u{background:none;color:#fff;border-radius:6px;border:none;width:auto;padding:0 6px;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;font-size:15px}\n#lsBar .ls-x{background:none;color:#fff;border:none;width:auto;padding:0 6px;font-size:16px;font-weight:700}\n#lsPickList{position:absolute;left:12px;right:12px;top:54px;z-index:30;background:#fff;border:1px solid var(--paper3);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);max-height:60vh;overflow-y:auto;display:none}\n#lsPickList div{padding:11px 14px;border-bottom:1px solid var(--paper2);font-size:14px;cursor:pointer;color:var(--ink1)}\n#lsPickList div.on{background:var(--paper2);font-weight:800;color:var(--teal2)}\n.ls-empty{padding:40px 20px;text-align:center;color:var(--ink3);font-size:14px}\n<\/style>\n<div id=\"lessonMode\">\n <div id=\"lsTop\">\n  <button id=\"lsClose\" onclick=\"closeLessons()\">&#8592; <span id=\"lsCloseLbl\">Close<\/span><\/button>\n  <button id=\"lsPick\" onclick=\"lsTogglePick()\"><span id=\"lsPickLbl\"><\/span><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--ink3)\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex-shrink:0\"><polyline points=\"6 9 12 15 18 9\"/><\/svg><\/button>\n  <div style=\"display:flex;gap:8px\"><button class=\"ls-nav\" onclick=\"lsStep(-1)\" title=\"&lt;\">&#8249;<\/button><button class=\"ls-nav\" onclick=\"lsStep(1)\" title=\"&gt;\">&#8250;<\/button><\/div>\n <\/div>\n <div id=\"lsPickList\"><\/div>\n <div id=\"lsBody\">\n  <div id=\"lsRead\"><div id=\"lsReadBar\"><button onclick=\"lsChap(-1)\">&#8249;<\/button><span id=\"lsReadRef\"><\/span><button onclick=\"lsChap(1)\">&#8250;<\/button><\/div><div id=\"lsReadPane\"><\/div><\/div>\n  <div id=\"lsDivider\"><\/div>\n  <div id=\"lessonPane\"><div id=\"lsContent\"><\/div><\/div>\n <\/div>\n<\/div>\n<div id=\"lsBar\"><button style=\"background:rgba(255,213,0,.85)\" data-c=\"y\"><\/button><button style=\"background:rgba(34,163,154,.85)\" data-c=\"g\"><\/button><button style=\"background:rgba(30,120,220,.85)\" data-c=\"b\"><\/button><button style=\"background:rgba(208,64,160,.85)\" data-c=\"p\"><\/button><button class=\"ls-u\" data-u=\"1\">U<\/button><button class=\"ls-x\" data-x=\"1\">&#10005;<\/button><\/div>\n";
+ var w=document.createElement('div');w.innerHTML="<style id=\"ss-style\">\n#lessonMode{display:none;position:fixed;inset:0;background:var(--paper);z-index:19000;flex-direction:column;-webkit-touch-callout:none}\n#lsTop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;border-bottom:1px solid var(--paper3);flex-shrink:0;background:#fff}\n#lsTop button{background:none;border:none;font-family:inherit;cursor:pointer}\n#lsClose{font-size:13px;font-weight:700;color:var(--teal2)}\n#lsPick{font-size:14px;font-weight:700;color:var(--ink1);display:flex;align-items:center;gap:4px;min-width:0}\n#lsPick span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}\n.ls-nav{background:var(--paper2)!important;color:var(--ink1);width:32px;height:32px;border-radius:50%;font-size:16px}\n#lsBody{flex:1;display:flex;overflow:hidden;min-height:0;position:relative}\n#lsRead{flex:0 0 50%;min-width:0;overflow-y:auto;background:var(--paper);position:relative;-webkit-overflow-scrolling:touch}\n#lsReadBar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;background:var(--paper);border-bottom:1px solid var(--paper3);font-size:13px;font-weight:800;color:var(--ink1)}\n#lsReadBar button{background:var(--paper2);border:none;color:var(--ink1);width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:15px}\n#lsReadPane{padding:14px 22px 60px}\n#lsDivider{flex:0 0 14px;cursor:col-resize;background:var(--paper2);position:relative;touch-action:none;-webkit-user-select:none;user-select:none}\n#lsDivider::after{content:'';position:absolute;left:50%;top:50%;width:4px;height:44px;margin:-22px 0 0 -2px;border-radius:2px;background:var(--ink3);opacity:.55}\n#lessonPane{flex:1 1 0;min-width:0;overflow-y:auto;background:#fffef7;position:relative;-webkit-overflow-scrolling:touch}\n#lsContent{padding:16px 18px 80px;max-width:760px;margin:0 auto}\n@media (max-width:760px){\n #lsBody{flex-direction:column}\n #lsRead{flex:0 0 45%}\n #lsDivider{flex:0 0 16px;cursor:row-resize}\n #lsDivider::after{width:44px;height:4px;margin:-2px 0 0 -22px}\n}\n.ls-kicker{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--teal2)}\n.ls-title{font-size:20px;font-weight:800;color:var(--ink1);line-height:1.3;margin:4px 0 4px;font-family:Gilroy,Roboto,sans-serif}\n.ls-date{font-size:12px;color:var(--ink3);margin-bottom:14px}\n.ls-day{margin-top:20px;padding-top:14px;border-top:1px solid rgba(0,0,0,.08)}\n.ls-dayname{font-size:11px;font-weight:800;letter-spacing:.8px;color:var(--teal2);text-transform:uppercase}\n.ls-q{font-size:15px;font-weight:700;color:var(--ink1);line-height:1.5;margin:4px 0 10px}\n.ls-q b{color:var(--teal2);margin-right:6px}\n.ls-verse{margin:10px 0}\n.ls-ref{display:inline-flex;align-items:center;gap:5px;background:var(--paper2);border:none;border-radius:14px;padding:4px 10px;font-size:12px;font-weight:800;color:var(--teal2);cursor:pointer;font-family:inherit;margin-bottom:6px}\n.ls-ref.on{background:var(--teal2);color:#fff}\n.ls-txt{margin:0;font-size:var(--cfs,14px);line-height:1.8;color:var(--ink1);font-family:Roboto,system-ui,sans-serif;-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}\n.ls-quote{margin:10px 0}\n.ls-quote .ls-txt{font-style:italic}\n.ls-src{font-size:11.5px;color:var(--ink3);margin-top:4px;font-style:normal;-webkit-user-select:text;user-select:text}\n.ls-note{margin:8px 0;padding:10px 12px;background:#fff8d6;border-radius:10px;border-left:3px solid #e8a400;position:relative}\n.ls-note.q{background:#eef7f1;border-left-color:#22a39a}\n.ls-note .ls-tag{font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--ink3);margin-bottom:3px}\n.ls-note .ls-acts{position:absolute;right:6px;top:4px;display:flex;gap:2px}\n.ls-note .ls-acts button{background:none;border:none;color:var(--ink3);cursor:pointer;font-size:14px;padding:2px 5px}\n.ls-plus{display:inline-flex;align-items:center;gap:6px;margin:6px 0 0;background:none;border:1.5px dashed var(--paper3);border-radius:18px;padding:6px 14px;font-size:12px;font-weight:700;color:var(--ink3);cursor:pointer;font-family:inherit}\n.ls-plus b{font-size:16px;line-height:1;color:var(--teal2)}\n.ls-form{margin:8px 0;padding:10px;background:#fff;border:1.5px solid var(--paper3);border-radius:12px}\n.ls-seg{display:inline-flex;background:var(--paper2);border-radius:14px;padding:3px;margin-bottom:8px}\n.ls-seg button{border:none;background:none;border-radius:12px;padding:5px 12px;font-size:12px;font-weight:700;color:var(--ink3);cursor:pointer;font-family:inherit}\n.ls-seg button.on{background:#fff;color:var(--teal2);box-shadow:0 1px 3px rgba(0,0,0,.12)}\n.ls-form textarea,.ls-form input{width:100%;box-sizing:border-box;border:1px solid var(--paper3);border-radius:8px;padding:8px;font-size:14px;font-family:inherit;color:var(--ink1);background:#fffef7;margin-bottom:6px;-webkit-user-select:text;user-select:text}\n.ls-form textarea{min-height:80px;resize:vertical}\n.ls-form .ls-row{display:flex;gap:8px;justify-content:flex-end}\n.ls-form .ls-row button{border:none;border-radius:16px;padding:7px 16px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}\n.ls-b-save{background:var(--teal2);color:#fff}\n.ls-b-cancel{background:var(--paper2);color:var(--ink2)}\n.ls-more{margin-top:24px;padding-top:12px;border-top:2px solid rgba(0,0,0,.1)}\n#lsBar{position:fixed;z-index:19600;display:none;align-items:center;gap:6px;background:#222;border-radius:22px;padding:6px 10px;box-shadow:0 4px 14px rgba(0,0,0,.35)}\n#lsBar button{width:26px;height:26px;border-radius:50%;border:2px solid rgba(255,255,255,.85);cursor:pointer;padding:0}\n#lsBar .ls-u{background:none;color:#fff;border-radius:6px;border:none;width:auto;padding:0 6px;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;font-size:15px}\n#lsBar .ls-x{background:none;color:#fff;border:none;width:auto;padding:0 6px;font-size:16px;font-weight:700}\n#lsPickList{position:absolute;left:12px;right:12px;top:54px;z-index:30;background:#fff;border:1px solid var(--paper3);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.2);max-height:60vh;overflow-y:auto;display:none}\n#lsPickList div{padding:11px 14px;border-bottom:1px solid var(--paper2);font-size:14px;cursor:pointer;color:var(--ink1)}\n#lsPickList .ls-ph{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--ink3);background:var(--paper2);cursor:default}\n#lsPickList div.on{background:var(--paper2);font-weight:800;color:var(--teal2)}\n.ls-added{margin:10px 0;position:relative}\n.ls-added .ls-acts{position:absolute;right:0;top:0;display:flex;gap:2px}\n.ls-added .ls-acts button{background:none;border:none;color:var(--ink3);cursor:pointer;font-size:14px;padding:2px 5px;opacity:.5}\n.ls-gq{font-style:italic}\n.ls-gtag{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--teal2);margin-bottom:3px}\n.ls-cand{display:flex;gap:8px;align-items:flex-start;padding:8px 4px;border-bottom:1px solid var(--paper2);font-size:13px;line-height:1.5;cursor:pointer}\n.ls-cand input{margin-top:4px;flex-shrink:0}\n.ls-resmsg{font-size:13px;color:var(--ink3);padding:6px 0}\n.ls-form .ls-b-cancel{margin:0 0 6px}\n.ls-empty{padding:40px 20px;text-align:center;color:var(--ink3);font-size:14px}\n<\/style>\n<div id=\"lessonMode\">\n <div id=\"lsTop\">\n  <button id=\"lsClose\" onclick=\"closeLessons()\">&#8592; <span id=\"lsCloseLbl\">Close<\/span><\/button>\n  <button id=\"lsPick\" onclick=\"lsTogglePick()\"><span id=\"lsPickLbl\"><\/span><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"var(--ink3)\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"flex-shrink:0\"><polyline points=\"6 9 12 15 18 9\"/><\/svg><\/button>\n  <div style=\"display:flex;gap:8px\"><button class=\"ls-nav\" onclick=\"lsStep(-1)\" title=\"&lt;\">&#8249;<\/button><button class=\"ls-nav\" onclick=\"lsStep(1)\" title=\"&gt;\">&#8250;<\/button><\/div>\n <\/div>\n <div id=\"lsPickList\"><\/div>\n <div id=\"lsBody\">\n  <div id=\"lsRead\"><div id=\"lsReadBar\"><button onclick=\"lsChap(-1)\">&#8249;<\/button><span id=\"lsReadRef\"><\/span><button onclick=\"lsChap(1)\">&#8250;<\/button><\/div><div id=\"lsReadPane\"><\/div><\/div>\n  <div id=\"lsDivider\"><\/div>\n  <div id=\"lessonPane\"><div id=\"lsContent\"><\/div><\/div>\n <\/div>\n<\/div>\n<div id=\"lsBar\"><button style=\"background:rgba(255,213,0,.85)\" data-c=\"y\"><\/button><button style=\"background:rgba(34,163,154,.85)\" data-c=\"g\"><\/button><button style=\"background:rgba(30,120,220,.85)\" data-c=\"b\"><\/button><button style=\"background:rgba(208,64,160,.85)\" data-c=\"p\"><\/button><button class=\"ls-u\" data-u=\"1\">U<\/button><button class=\"ls-x\" data-x=\"1\">&#10005;<\/button><\/div>\n";
  while(w.firstChild)document.body.appendChild(w.firstChild);
  ge2('lsCloseLbl').textContent=T('close');
  var dv=ge2('lsDivider');
@@ -20869,41 +20881,104 @@ function addPlus(parent,key,anchorBefore){
  parent.appendChild(b);
 }
 function noteEl(key,n,idx){
- var w=mkEl('div','ls-note'+(n.k==='q'?' q':''));
- w.appendChild(mkEl('div','ls-tag',n.k==='q'?T('quote'):T('comment')));
- var tx=mkEl('div','ls-txt');tx.dataset.k=key+'#n'+idx;tx.textContent=n.x;tx._t=n.x;w.appendChild(tx);
- if(n.k==='q'&&n.src)w.appendChild(mkEl('div','ls-src',n.src));
+ var kind=n.k;
+ var w=mkEl('div',kind==='v'||kind==='g'?'ls-added':'ls-note'+(kind==='q'?' q':''));
+ if(kind==='c'||kind==='q')w.appendChild(mkEl('div','ls-tag',kind==='q'?T('quote'):T('comment')));
+ if(kind==='v'&&n.ref){var rb=mkEl('button','ls-ref','→ '+(n.lbl||refLabel(n.ref)));rb.onclick=function(){lsGo(n.ref);};w.appendChild(rb);}
+ if(kind==='g'&&n.lbl)w.appendChild(mkEl('div','ls-gtag',(n.title?n.title+' · ':'')+n.lbl));
+ var tx=mkEl('div','ls-txt'+(kind==='g'?' ls-gq':''));tx.dataset.k=key+'#n'+idx;tx.textContent=n.x;tx._t=n.x;w.appendChild(tx);
+ if((kind==='q'||kind==='g')&&n.src)w.appendChild(mkEl('div','ls-src',n.src));
  var a=mkEl('div','ls-acts');
- var e=mkEl('button',null,'✎');e.onclick=function(){openForm(w.parentNode,key,w,idx);};
+ if(kind==='c'||kind==='q'){var e=mkEl('button',null,'✎');e.onclick=function(){openForm(w.parentNode,key,w,idx);};a.appendChild(e);}
  var x=mkEl('button',null,'✕');x.onclick=function(){if(!confirm(T('del')))return;var d=ls_data(pack.id);d.notes[key].splice(idx,1);if(!d.notes[key].length)delete d.notes[key];lsSave();renderLesson();};
- a.appendChild(e);a.appendChild(x);w.appendChild(a);
+ a.appendChild(x);w.appendChild(a);
  setTimeout(function(){paintEl(tx);},0);
  return w;
 }
+function lsEgwData(){
+ try{if((TRANS==='hsv'||TRANS==='sv')&&typeof EGW_NL!=='undefined'&&Object.keys(EGW_NL).length)return EGW_NL;}catch(e){}
+ try{return _egwMerged()||{};}catch(e){return {};}
+}
+function lsRefStr(r){var m=locBookName(r.bi)+' '+(r.ci+1);if(r.vi!=null){m+=':'+(r.vi+1);if(r.viEnd!=null&&r.viEnd>r.vi)m+='–'+(r.viEnd+1);}return m;}
 function openForm(parent,key,ref,idx){
  var d=ls_data(pack.id),old=idx!=null?d.notes[key][idx]:null,kind=old?old.k:'c';
  var f=mkEl('div','ls-form');
- var seg=mkEl('div','ls-seg'),bc=mkEl('button',null,T('comment')),bq=mkEl('button',null,T('quote'));
- seg.appendChild(bc);seg.appendChild(bq);f.appendChild(seg);
+ var seg=mkEl('div','ls-seg'),bs={};
+ [['c',T('comment')],['q',T('quote')],['v',T('bible')],['g',T('comm')]].forEach(function(o){var bt=mkEl('button',null,o[1]);bt.onclick=function(){if(old&&old.k!==o[0])return;kind=o[0];sync();};bs[o[0]]=bt;seg.appendChild(bt);});
+ f.appendChild(seg);
  var ta=document.createElement('textarea');ta.placeholder=T('write');ta.value=old?old.x:'';f.appendChild(ta);
  var src=document.createElement('input');src.placeholder=T('source');src.value=old&&old.src?old.src:'';f.appendChild(src);
- function sync(){bc.className=kind==='c'?'on':'';bq.className=kind==='q'?'on':'';src.style.display=kind==='q'?'block':'none';}
- bc.onclick=function(){kind='c';sync();};bq.onclick=function(){kind='q';sync();};sync();
+ var rin=document.createElement('input');rin.placeholder=T('refph');f.appendChild(rin);
+ var res=mkEl('div','ls-res');f.appendChild(res);
+ var cands=[];
+ function sync(){
+  for(var k in bs)bs[k].className=kind===k?'on':'';
+  ta.style.display=(kind==='c'||kind==='q')?'block':'none';
+  src.style.display=kind==='q'?'block':'none';
+  rin.style.display=(kind==='v'||kind==='g')?'block':'none';
+  res.style.display=(kind==='v'||kind==='g')?'block':'none';
+  go.style.display=(kind==='v'||kind==='g')?'inline-block':'none';
+  go.textContent=kind==='v'?T('preview'):T('find');
+ }
+ function msg(t){res.innerHTML='';res.appendChild(mkEl('div','ls-resmsg',t));}
+ var go=mkEl('button','ls-b-cancel');
+ go.onclick=function(){
+  var r=window._TP&&window._TP.parseRefInput(rin.value);
+  if(!r||r.vi==null){msg(T('badref'));return;}
+  var end=(r.viEnd!=null&&r.viEnd>=r.vi)?r.viEnd:r.vi;
+  cands=[];res.innerHTML='';
+  if(kind==='v'){
+   msg(T('loading'));
+   Promise.resolve().then(function(){return fetchV(r.bi,r.ci);}).then(function(vs){
+    if(!vs||vs[r.vi]==null){msg(T('badref'));return;}
+    if(end>=vs.length)end=vs.length-1;
+    var tx=[];for(var i=r.vi;i<=end;i++)tx.push(vs[i]);
+    cands=[{k:'v',ref:[r.bi,r.ci,r.vi+1,end+1],lbl:lsRefStr({bi:r.bi,ci:r.ci,vi:r.vi,viEnd:end}),x:tx.join(' ')}];
+    res.innerHTML='';var pv=mkEl('div','ls-txt',cands[0].x);pv.style.margin='6px 0';res.appendChild(pv);
+   }).catch(function(){msg(T('badref'));});
+  } else {
+   var data=lsEgwData(),found=0;
+   for(var v=r.vi;v<=end;v++){
+    var raw=data[r.bi+'-'+r.ci+'-'+v];if(!raw)continue;
+    var secs=null;try{secs=_egwSecs(raw);}catch(e){}
+    if(!secs)secs=[{title:null,body:(raw.charAt(0)==='⁣'?raw.slice(1):raw).trim()}];
+    secs.forEach(function(sc){
+     var body=sc.body,sr='',m=body.match(/\(([^()]+)\)\.?\s*$/);if(m){sr=m[1];body=body.slice(0,m.index).trim();}
+     var c={k:'g',title:sc.title||'',lbl:lsRefStr({bi:r.bi,ci:r.ci,vi:v}),x:body,src:sr,on:false};cands.push(c);
+    });
+   }
+   if(!cands.length){msg(T('nocomm'));return;}
+   cands.forEach(function(c){
+    var row=mkEl('label','ls-cand');var cb=document.createElement('input');cb.type='checkbox';cb.onchange=function(){c.on=cb.checked;};
+    row.appendChild(cb);var sp=mkEl('span',null,(c.title?c.title+' — ':'')+(c.x.length>260?c.x.slice(0,260)+'…':c.x)+(c.src?' ('+c.src+')':''));row.appendChild(sp);res.appendChild(row);
+   });
+  }
+ };
+ f.insertBefore(go,res);
  var row=mkEl('div','ls-row'),c=mkEl('button','ls-b-cancel',T('cancel')),s=mkEl('button','ls-b-save',T('save'));
  c.onclick=function(){renderLesson();};
- s.onclick=function(){var x=ta.value.trim();if(!x){renderLesson();return;}
+ s.onclick=function(){
+  if(kind==='v'||kind==='g'){
+   var add=cands.filter(function(x){return kind==='v'||x.on;});
+   if(!add.length){if(!cands.length)go.onclick();return;}
+   if(!d.notes[key])d.notes[key]=[];
+   add.forEach(function(x){var n={k:x.k,x:x.x};if(x.ref)n.ref=x.ref;if(x.lbl)n.lbl=x.lbl;if(x.title)n.title=x.title;if(x.src)n.src=x.src;d.notes[key].push(n);});
+   lsSave();renderLesson();return;
+  }
+  var x=ta.value.trim();if(!x){renderLesson();return;}
   var n={k:kind,x:x};if(kind==='q'&&src.value.trim())n.src=src.value.trim();
   if(!d.notes[key])d.notes[key]=[];if(idx!=null)d.notes[key][idx]=n;else d.notes[key].push(n);
   lsSave();renderLesson();};
  row.appendChild(c);row.appendChild(s);f.appendChild(row);
- if(idx!=null){ref.style.display='none';parent.insertBefore(f,ref);}else{ref.style.display='none';parent.insertBefore(f,ref);}
- ta.focus();
+ sync();
+ ref.style.display='none';parent.insertBefore(f,ref);
+ (kind==='v'||kind==='g'?rin:ta).focus();
 }
 function renderLesson(){
  var L=pack.data.lessons[cur],box=ge2('lsContent'),pane=ge2('lessonPane'),sc=pane.scrollTop;
  box.innerHTML='';
  ge2('lsPickLbl').textContent=T('lesson')+' '+L.n+(L.title?' — '+L.title:'');
- box.appendChild(mkEl('div','ls-kicker',T('lesson')+' '+L.n));
+ box.appendChild(mkEl('div','ls-kicker',T('lesson')+' '+L.n+(L.book?' · '+L.book:'')));
  box.appendChild(mkEl('div','ls-title',L.title||''));
  if(L.date)box.appendChild(mkEl('div','ls-date',L.date));
  (L.blocks||[]).forEach(function(b,i){
@@ -20911,10 +20986,10 @@ function renderLesson(){
   if(b.t==='h'){box.appendChild(mkEl('div','ls-day ls-dayname',b.x));}
   else if(b.t==='p'){var p=mkEl('div','ls-txt',b.x);p.dataset.k=key;p._t=b.x;p.style.margin='8px 0';box.appendChild(p);paintEl(p);}
   else if(b.t==='q'){var q=mkEl('div','ls-q');q.appendChild(mkEl('b',null,(b.n!=null?b.n+'.':'')));var sp=mkEl('span',null,b.x);q.appendChild(sp);box.appendChild(q);
-   var qn=mkEl('div');box.appendChild(qn);addPlus(qn,key);}
+   }
   else if(b.t==='v'){
    var v=mkEl('div','ls-verse');
-   if(b.ref){var r=mkEl('button','ls-ref','→ '+refLabel(b.ref));r.onclick=function(){lsGo(b.ref);document.querySelectorAll('.ls-ref.on').forEach(function(x){x.classList.remove('on');});r.classList.add('on');};v.appendChild(r);}
+   if(b.ref){var r=mkEl('button','ls-ref','→ '+(b.lbl||refLabel(b.ref)));r.onclick=function(){lsGo(b.ref);document.querySelectorAll('.ls-ref.on').forEach(function(x){x.classList.remove('on');});r.classList.add('on');};v.appendChild(r);}
    var tx=mkEl('div','ls-txt',b.x);tx.dataset.k=key;tx._t=b.x;v.appendChild(tx);box.appendChild(v);paintEl(tx);
    var vn=mkEl('div');box.appendChild(vn);addPlus(vn,key);}
   else if(b.t==='e'){
@@ -20925,12 +21000,19 @@ function renderLesson(){
 }
 function lsBuildPick(){
  var l=ge2('lsPickList');l.innerHTML='';
+ var h=mkEl('div','ls-ph',packName(pack.id));l.appendChild(h);
  pack.data.lessons.forEach(function(L,i){
   var d=mkEl('div',i===cur?'on':null,L.n+'. '+(L.title||''));
   d.onclick=function(){cur=i;st().cur=i;l.style.display='none';renderLesson();ge2('lessonPane').scrollTop=0;lsOpenFirstRef();};
   l.appendChild(d);
  });
+ var others=LS_PACKS.filter(function(x){return x.id!==pack.id;});
+ if(others.length){
+  l.appendChild(mkEl('div','ls-ph','\uD83D\uDCC1 '+T('archive')));
+  others.forEach(function(x){var d=mkEl('div',null,x.name[LANG]||x.name.en);d.onclick=function(){l.style.display='none';lsOpenPack(x,true);};l.appendChild(d);});
+ }
 }
+function packName(id){var r=id;LS_PACKS.forEach(function(x){if(x.id===id)r=x.name[LANG]||x.name.en;});return r;}
 function lsOpenFirstRef(){
  var L=pack.data.lessons[cur];var b=(L.blocks||[]).filter(function(x){return x.t==='v'&&x.ref;})[0];
  if(b){rd.bi=b.ref[0];rd.ci=b.ref[1];renderLeft([b.ref[2],b.ref[3]||b.ref[2]]);}
@@ -20944,21 +21026,35 @@ window.openLessons=function(){
  ge2('lsCloseLbl').textContent=T('close');
  var s=st(),p=LS_PACKS[0];
  if(s.pack){LS_PACKS.forEach(function(x){if(x.id===s.pack)p=x;});}
- ge2('lsContent').innerHTML='<div class="ls-empty">'+T('loading')+'</div>';
+ lsOpenPack(p,false);
+};
+function lsOpenPack(p,reset){
+ var s=st();ge2('lsContent').innerHTML='<div class="ls-empty">'+T('loading')+'</div>';
  loadPack(p,function(data){
   if(!data||!data.lessons||!data.lessons.length){ge2('lsContent').innerHTML='<div class="ls-empty">'+T('none')+'</div>';return;}
-  pack={id:p.id,data:data};
-  cur=Math.min(s.cur!=null?s.cur:0,data.lessons.length-1);
+  pack={id:p.id,data:data};s.pack=p.id;
+  if(reset){cur=0;s.cur=0;s.rd=null;}else cur=Math.min(s.cur!=null?s.cur:0,data.lessons.length-1);
   if(s.split){var b=ge2('lsBody'),vert=window.innerWidth<=760,tot=vert?b.clientHeight:b.clientWidth;ge2('lsRead').style.flex='0 0 '+(s.split*tot)+'px';}
   if(s.rd&&s.rd.length===2){rd.bi=s.rd[0];rd.ci=s.rd[1];renderLeft();}else{rd.bi=CUR.bi;rd.ci=CUR.ci;}
-  lsBuildPick();renderLesson();lsOpenFirstRef();
+  lsBuildPick();renderLesson();lsOpenFirstRef();ge2('lessonPane').scrollTop=0;
  });
-};
+}
 window.lsMenuItem=function(){
  return {id:'lessons',icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 8h2.5M15 8h2.5M15 11h2.5"/></svg>',label:T('title'),sub:LS_S.sub};
 };
 })();
 </script>
 
+<style id="tp-plain">
+#topicsPanel .tp-item{padding:18px 4px!important}
+#topicsPanel .tp-item.tp-quote{border-left:none!important;margin-left:0!important;padding-left:4px!important}
+#topicsPanel .tp-ih{gap:8px;margin-bottom:8px}
+#topicsPanel .tp-ref2{font-size:12.5px!important;letter-spacing:.7px;text-transform:uppercase}
+#topicsPanel .tp-itxt{font-family:Georgia,'Times New Roman',serif!important;font-size:17px;line-height:1.8;color:var(--ink1,#222);-webkit-user-select:text;user-select:text}
+#topicsPanel .tp-quote .tp-itxt{font-style:italic}
+#topicsPanel .tp-acts{opacity:.4;transition:opacity .15s}
+#topicsPanel .tp-item:hover .tp-acts,#topicsPanel .tp-item:focus-within .tp-acts{opacity:1}
+#topicsPanel .tp2-grip{opacity:.6;font-size:17px}
+</style>
 </body>
 </html>

@@ -1,12 +1,21 @@
 {
- "v": "20261209a",
+ "v": "20261209c",
  "notes": {
-  "nl": "• Op de Mac (muis): tekst selecteren in het splitscreen werkt nu weer",
-  "en": "• On Mac (mouse): selecting text in the split screen works again",
-  "es": "• En Mac (ratón): ya se puede seleccionar texto en la pantalla dividida",
-  "de": "• Am Mac (Maus): Text im Splitscreen lässt sich wieder markieren"
+  "nl": "Nieuw: Sabbatschoollessen (Meer-menu) met Bijbel links, plus-knop, markeren; Thema's als gewone tekst",
+  "en": "New: Sabbath School lessons (More menu) with Bible on the left, plus button, highlighting; Topics as plain text",
+  "es": "Nuevo: Lecciones de Escuela Sabática (menú Más) con Biblia a la izquierda, botón +, marcado; Temas como texto",
+  "de": "Neu: Sabbatschullektionen (Menü Mehr); Themen als einfacher Text"
  },
  "log": [
+  {
+   "v": "20261209c",
+   "notes": {
+    "nl": "Nieuw: Sabbatschoollessen (Meer-menu) met Bijbel links, plus-knop, markeren; Thema's als gewone tekst",
+    "en": "New: Sabbath School lessons (More menu) with Bible on the left, plus button, highlighting; Topics as plain text",
+    "es": "Nuevo: Lecciones de Escuela Sabática (menú Más) con Biblia a la izquierda, botón +, marcado; Temas como texto",
+    "de": "Neu: Sabbatschullektionen (Menü Mehr); Themen als einfacher Text"
+   }
+  },
   {
    "v": "20261209a",
    "nl": "• Op de Mac (muis): tekst selecteren in het splitscreen werkt nu weer",
