@@ -1,10 +1,10 @@
 {
- "v": "20261209zk",
+ "v": "20261209zo",
  "notes": {
-  "nl": "Lessen: sticky-notitie als rustige witte kaart, direct bewerkbaar, automatisch bewaard, alleen een kleine × in de hoek.",
-  "en": "Lessons: sticky note as a calm white card, instantly editable, autosaved, only a small × in the corner.",
-  "es": "Lecciones: nota adhesiva como tarjeta blanca, editable al instante, autoguardada, solo una × pequeña.",
-  "de": "Lektionen: Haftnotiz als ruhige weiße Karte, sofort bearbeitbar, automatisch gespeichert, nur kleines × in der Ecke."
+  "nl": "Lessen: zoek-knop (vergrootglas) in de kop: Bijbeltekst, commentaar of citaat zoeken/typen en met één tik aan de les toevoegen (handig op de telefoon).",
+  "en": "Lessons: search button in the header: find a Bible text or commentary or type a quote, and add it to the lesson with one tap (handy on phones).",
+  "es": "Lecciones: botón de búsqueda: busca un texto bíblico o comentario, o escribe una cita, y añádelo a la lección con un toque.",
+  "de": "Lektionen: Suchknopf in der Kopfzeile: Bibeltext oder Kommentar suchen bzw. Zitat tippen und mit einem Tipp zur Lektion hinzufügen."
  },
  "log": [
   {
