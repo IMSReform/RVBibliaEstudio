@@ -1,10 +1,10 @@
 {
- "v": "20261209c",
+ "v": "20261209d",
  "notes": {
-  "nl": "Nieuw: Sabbatschoollessen (Meer-menu) met Bijbel links, plus-knop, markeren; Thema's als gewone tekst",
-  "en": "New: Sabbath School lessons (More menu) with Bible on the left, plus button, highlighting; Topics as plain text",
-  "es": "Nuevo: Lecciones de Escuela Sabática (menú Más) con Biblia a la izquierda, botón +, marcado; Temas como texto",
-  "de": "Neu: Sabbatschullektionen (Menü Mehr); Themen als einfacher Text"
+  "nl": "Sabbatschoollessen: Bijbeltekst of commentaar toevoegen via de plus-knop",
+  "en": "Sabbath School lessons: add Bible text or commentary with the plus button",
+  "es": "Lecciones: añade texto bíblico o comentario con el botón +",
+  "de": "Lektionen: Bibeltext oder Kommentar über die Plus-Taste hinzufügen"
  },
  "log": [
   {
