@@ -1,10 +1,10 @@
 {
- "v": "20261209zzq",
+ "v": "20261209zzs",
  "notes": {
-  "nl": "Lessen: lessenlijst sluit door ernaast te tikken.",
-  "en": "Lessons: lesson list closes when tapping outside.",
-  "es": "Lecciones: la lista se cierra al tocar fuera.",
-  "de": "Lektionen: Liste schließt beim Tippen daneben."
+  "nl": "Lessen: schrijfvak zonder binnenste omlijning.",
+  "en": "Lessons: write box without inner outline.",
+  "es": "Lecciones: cuadro de escritura sin borde interior.",
+  "de": "Lektionen: Schreibfeld ohne inneren Rahmen."
  },
  "log": [
   {
