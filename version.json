@@ -1,10 +1,10 @@
 {
- "v": "20261209zzj",
+ "v": "20261209zzm",
  "notes": {
-  "nl": "Menu: 'S.S. Les' (NL), 'S.S. Lesson' (EN), 'Lecciones E.S.' (ES).",
-  "en": "Menu label: 'S.S. Lesson' (EN), 'S.S. Les' (NL), 'Lecciones E.S.' (ES).",
-  "es": "Menú: 'Lecciones E.S.'.",
-  "de": "Menü: 'S.S. Lesson'."
+  "nl": "Lessen: lege + plekken compact, ruimte opent pas bij klikken.",
+  "en": "Lessons: empty + spots are compact; space opens on click.",
+  "es": "Lecciones: los + vacíos son compactos; se abre al pulsar.",
+  "de": "Lektionen: leere + sind kompakt; Platz öffnet beim Klicken."
  },
  "log": [
   {
