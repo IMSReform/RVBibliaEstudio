@@ -1,10 +1,10 @@
 {
- "v": "20261209zr",
+ "v": "20261209zt",
  "notes": {
-  "nl": "Instellingen-menu verschijnt nu boven de lessen/studiemodus.",
-  "en": "Settings menu now appears above lessons / study mode.",
-  "es": "El menú de ajustes aparece ahora sobre las lecciones.",
-  "de": "Einstellungsmenü erscheint jetzt über den Lektionen."
+  "nl": "Lessen op iPhone/iPad: eigen selectie zoals in de Bijbel (vasthouden of zijwaarts vegen), zonder het iOS-menu; markeer-balk boven de selectie.",
+  "en": "Lessons on iPhone/iPad: own selection like the Bible (hold or swipe sideways), no iOS menu; highlight bar above the selection.",
+  "es": "Lecciones en iPhone/iPad: selección propia como en la Biblia (mantener o deslizar), sin el menú de iOS.",
+  "de": "Lektionen auf iPhone/iPad: eigene Auswahl wie in der Bibel (halten oder seitlich wischen), ohne iOS-Menü."
  },
  "log": [
   {
