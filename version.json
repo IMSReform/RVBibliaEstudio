@@ -1,10 +1,10 @@
 {
- "v": "20261209zo",
+ "v": "20261209zr",
  "notes": {
-  "nl": "Lessen: zoek-knop (vergrootglas) in de kop: Bijbeltekst, commentaar of citaat zoeken/typen en met één tik aan de les toevoegen (handig op de telefoon).",
-  "en": "Lessons: search button in the header: find a Bible text or commentary or type a quote, and add it to the lesson with one tap (handy on phones).",
-  "es": "Lecciones: botón de búsqueda: busca un texto bíblico o comentario, o escribe una cita, y añádelo a la lección con un toque.",
-  "de": "Lektionen: Suchknopf in der Kopfzeile: Bibeltext oder Kommentar suchen bzw. Zitat tippen und mit einem Tipp zur Lektion hinzufügen."
+  "nl": "Instellingen-menu verschijnt nu boven de lessen/studiemodus.",
+  "en": "Settings menu now appears above lessons / study mode.",
+  "es": "El menú de ajustes aparece ahora sobre las lecciones.",
+  "de": "Einstellungsmenü erscheint jetzt über den Lektionen."
  },
  "log": [
   {
