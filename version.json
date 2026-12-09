@@ -1,10 +1,10 @@
 {
- "v": "20261209i",
+ "v": "20261209p",
  "notes": {
-  "nl": "Lessen: kleine + rechts, Inleiding, sticky-notities bij geselecteerde tekst",
-  "en": "Lessons: small + on the right, Introduction, sticky notes on selected text",
-  "es": "Lecciones: + pequeño a la derecha, Introducción, notas adhesivas en el texto",
-  "de": "Lektionen: kleines +, Einleitung, Haftnotizen am Text"
+  "nl": "Lessen (SSL): Bijbel met koptekst links, les rechts/onder; op de telefoon kan de les de Bijbel volledig bedekken; Studiemodus en lessen sluiten elkaar nu uit.",
+  "en": "Lessons (SSL): Bible with header on the left, lesson right/below; on phones the lesson can fully cover the Bible; Study Mode and lessons are now mutually exclusive.",
+  "es": "Lecciones: Biblia con encabezado a la izquierda, lección a la derecha/abajo; en el móvil la lección puede cubrir la Biblia; Modo Estudio y lecciones son excluyentes.",
+  "de": "Lektionen: Bibel mit Kopfzeile links, Lektion rechts/unten; auf dem Handy kann die Lektion die Bibel ganz verdecken; Studienmodus und Lektionen schließen sich gegenseitig aus."
  },
  "log": [
   {
