@@ -1,10 +1,10 @@
 {
- "v": "20261209ze",
+ "v": "20261209zf",
  "notes": {
-  "nl": "Lessen: opmerkingen bij één plek staan samen in één kaart onder elkaar; toevoegen uit de Bijbel meldt bij welk onderdeel het kwam. Schrijven alleen met pen (of muis), niet met de vinger.",
-  "en": "Lessons: notes at one spot share a single card, stacked; adding from the Bible shows which section it went to. Writing only with pen (or mouse), not finger.",
-  "es": "Lecciones: las notas de un lugar van juntas en una tarjeta; al añadir desde la Biblia se indica la sección.",
-  "de": "Lektionen: Notizen an einer Stelle in einer Karte untereinander; beim Hinzufügen wird der Abschnitt genannt."
+  "nl": "Lessen: opmerking verplaatsen met ⇅ (tik daarna op de nieuwe plek).",
+  "en": "Lessons: move a note with ⇅ (then tap the new spot).",
+  "es": "Lecciones: mover una nota con ⇅ (y tocar el nuevo lugar).",
+  "de": "Lektionen: Notiz mit ⇅ verschieben (dann neue Stelle antippen)."
  },
  "log": [
   {
