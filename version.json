@@ -1,10 +1,10 @@
 {
- "v": "20261209zz",
+ "v": "20261209zze",
  "notes": {
-  "nl": "Lessen: blauw vraagvak is zo breed als de vraag.",
-  "en": "Lessons: blue question box fits the question width.",
-  "es": "Lecciones: el cuadro azul se ajusta al ancho de la pregunta.",
-  "de": "Lektionen: blauer Fragekasten passt sich der Textbreite an."
+  "nl": "Lessen: in het tekst-popupje (Refs.) knop 'Toevoegen aan de les'.",
+  "en": "Lessons: 'Add to lesson' button in the verse popup (Refs).",
+  "es": "Lecciones: botón 'Añadir a la lección' en la ventana del versículo.",
+  "de": "Lektionen: Schaltfläche 'Zur Lektion hinzufügen' im Vers-Popup."
  },
  "log": [
   {
