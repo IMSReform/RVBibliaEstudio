@@ -20684,7 +20684,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261209zv';
+var BUILD='20261209zw';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -21178,11 +21178,12 @@ var LS_SR={
  bible:{es:'Texto bíblico',nl:'Bijbeltekst',en:'Bible text',de:'Bibeltext'},
  comm:{es:'Comentario',nl:'Commentaar',en:'Commentary',de:'Kommentar'},
  quote:{es:'Cita',nl:'Citaat',en:'Quote',de:'Zitat'},
- ph:{es:'p. ej. Mal 3:8-10',nl:'bijv. Mal 3:8-10',en:'e.g. Mal 3:8-10',de:'z. B. Mal 3:8-10'},
+ ph:{es:'Mal 3:8 o palabras del texto…',nl:'Mt 3:4 of woorden uit de tekst…',en:'Mt 3:4 or words from the text…',de:'Mt 3,4 oder Wörter aus dem Text…'},
  go:{es:'Buscar',nl:'Zoeken',en:'Search',de:'Suchen'},
  add:{es:'Añadir',nl:'Toevoegen',en:'Add',de:'Hinzufügen'},
  done:{es:'Añadido',nl:'Toegevoegd',en:'Added',de:'Hinzugefügt'},
  bad:{es:'No se encontró esa referencia',nl:'Verwijzing niet gevonden',en:'Reference not found',de:'Stelle nicht gefunden'},
+ nores:{es:'Sin resultados',nl:'Geen resultaten',en:'No results',de:'Keine Ergebnisse'},
  none:{es:'Sin comentarios para ese pasaje',nl:'Geen commentaar bij deze tekst',en:'No commentary for this passage',de:'Kein Kommentar zu dieser Stelle'},
  qph:{es:'Escribe o pega la cita…',nl:'Typ of plak het citaat…',en:'Type or paste the quote…',de:'Zitat eingeben oder einfügen…'},
  src:{es:'Fuente (opcional)',nl:'Bron (optioneel)',en:'Source (optional)',de:'Quelle (optional)'}
@@ -21208,7 +21209,7 @@ window.lsSearchOpen=function(k){
  var S=ge2('lsSearch');
  if(!S){
   var st=document.createElement('style');
-  st.textContent='#lsSearch{position:absolute;inset:0;z-index:80;background:#fffef7;display:none;flex-direction:column}#lsSearch.on{display:flex}#lsSearch .sr-h{display:flex;align-items:center;gap:6px;padding:10px 12px 8px 14px;border-bottom:1px solid rgba(0,0,0,.07)}#lsSearch .sr-seg{flex:1;display:flex;background:#eef2f1;border-radius:12px;padding:3px;gap:2px}#lsSearch .sr-seg button{flex:1;border:none;background:none;border-radius:9px;padding:8px 4px;font-size:13px;font-weight:700;color:#5b7480;cursor:pointer;font-family:inherit}#lsSearch .sr-seg button.on{background:#fff;color:var(--teal2);box-shadow:0 1px 3px rgba(0,0,0,.12)}#lsSearch .sr-x{width:36px;height:36px;border-radius:50%;border:none;background:rgba(0,0,0,.06);font-size:18px;color:#2a2f33;cursor:pointer}#lsSearch .sr-b{flex:1;overflow-y:auto;padding:14px 16px 40px}#lsSearch .sr-row{display:flex;gap:8px;margin-bottom:12px}#lsSearch input,#lsSearch textarea{flex:1;min-width:0;box-sizing:border-box;border:1.5px solid var(--paper3);border-radius:12px;padding:11px 12px;font-size:16px;font-family:inherit;background:#fff;color:#222;outline:none}#lsSearch textarea{width:100%;min-height:110px;resize:none;margin-bottom:8px}#lsSearch .sr-go{border:none;border-radius:12px;background:var(--teal2);color:#fff;font-weight:700;font-size:14px;padding:0 16px;cursor:pointer;font-family:inherit}#lsSearch .sr-msg{color:#7d8f96;font-size:14px;padding:8px 2px}#lsSearch .sr-res{border-top:1px solid rgba(0,0,0,.08);padding:12px 0}#lsSearch .sr-ref{font-size:13px;font-weight:800;color:var(--teal2);margin-bottom:4px}#lsSearch .sr-t{font-size:15px;line-height:1.6;color:#222}#lsSearch .sr-add{margin-top:8px;border:none;border-radius:16px;background:#eef2f1;color:#2a2f33;font-weight:700;font-size:13px;padding:7px 14px;cursor:pointer;font-family:inherit}#lsSearch .sr-add.ok{background:var(--teal2);color:#fff}';
+  st.textContent='#lsSearch{position:absolute;inset:0;z-index:80;background:#fffef7;display:none;flex-direction:column}#lsSearch.on{display:flex}#lsSearch .sr-h{display:flex;align-items:center;gap:6px;padding:10px 12px 8px 14px;border-bottom:1px solid rgba(0,0,0,.07)}#lsSearch .sr-seg{flex:1;display:flex;background:#eef2f1;border-radius:12px;padding:3px;gap:2px}#lsSearch .sr-seg button{flex:1;border:none;background:none;border-radius:9px;padding:8px 4px;font-size:13px;font-weight:700;color:#5b7480;cursor:pointer;font-family:inherit}#lsSearch .sr-seg button.on{background:#fff;color:var(--teal2);box-shadow:0 1px 3px rgba(0,0,0,.12)}#lsSearch .sr-x{width:36px;height:36px;border-radius:50%;border:none;background:rgba(0,0,0,.06);font-size:18px;color:#2a2f33;cursor:pointer}#lsSearch .sr-b{flex:1;overflow-y:auto;padding:14px 16px 40px}#lsSearch .sr-row{display:flex;gap:8px;margin-bottom:12px}#lsSearch input,#lsSearch textarea{flex:1;min-width:0;box-sizing:border-box;border:1.5px solid var(--paper3);border-radius:12px;padding:11px 12px;font-size:16px;font-family:inherit;background:#fff;color:#222;outline:none}#lsSearch textarea{width:100%;min-height:110px;resize:none;margin-bottom:8px}#lsSearch .sr-go{border:none;border-radius:12px;background:var(--teal2);color:#fff;font-weight:700;font-size:14px;padding:0 16px;cursor:pointer;font-family:inherit}#lsSearch .sr-msg{color:#7d8f96;font-size:14px;padding:8px 2px}#lsSearch .sr-res{border-top:1px solid rgba(0,0,0,.08);padding:12px 0}#lsSearch .sr-ref{font-size:13px;font-weight:800;color:var(--teal2);margin-bottom:4px}#lsSearch mark{background:#f7d774;color:inherit;border-radius:3px;padding:0 1px}#lsSearch .sr-t{font-size:15px;line-height:1.6;color:#222}#lsSearch .sr-add{margin-top:8px;border:none;border-radius:16px;background:#eef2f1;color:#2a2f33;font-weight:700;font-size:13px;padding:7px 14px;cursor:pointer;font-family:inherit}#lsSearch .sr-add.ok{background:var(--teal2);color:#fff}';
   document.documentElement.appendChild(st);
   S=mkEl('div');S.id='lsSearch';
   S.innerHTML='<div class="sr-h"><div class="sr-seg"></div><button class="sr-x">×</button></div><div class="sr-b"></div>';
@@ -21242,7 +21243,7 @@ function srRender(){
  res=mkEl('div');body.appendChild(res);
  function run(){
   var r=window._TP&&window._TP.parseRefInput(inp.value);
-  if(!r||r.vi==null){msg(srT('bad'));return;}
+  if(!r||r.vi==null){wordSearch(inp.value.trim());return;}
   var end=(r.viEnd!=null&&r.viEnd>=r.vi)?r.viEnd:r.vi;res.innerHTML='';
   if(srMode==='bible'){
    msg('…');
@@ -21267,6 +21268,36 @@ function srRender(){
    }
    if(!found)msg(srT('none'));
   }
+ }
+ function wordSearch(q){
+  if(q.length<2){msg(srT('bad'));return;}
+  msg('\u2026');
+  var pre=srMode==='bible'?Promise.resolve(ensureAllBooksLoaded()):Promise.all([ensureAllBooksLoaded(),typeof _cristoLoad==='function'?_cristoLoad():null]);
+  pre.then(function(){
+   res.innerHTML='';
+   if(srMode==='bible'){
+    var hits=runGlobalSearch(q);
+    if(!hits.length){msg(srT('nores'));return;}
+    res.appendChild(mkEl('div','sr-msg',hits.length+(hits.length>=300?'+':'')+' \u00B7 '+(hits.length>40?'40':hits.length)));
+    hits.slice(0,40).forEach(function(h){
+     var lbl=locBookName(h.bi)+' '+(h.ci+1)+':'+(h.vi+1);
+     var r2=mkEl('div','sr-res');r2.appendChild(mkEl('div','sr-ref',lbl));
+     var t=mkEl('div','sr-t');t.innerHTML=highlightSnip(h.text,q);r2.appendChild(t);
+     var b=mkEl('button','sr-add','+ '+srT('add'));b.onclick=function(){added(b,{k:'v',ref:[h.bi,h.ci,h.vi+1,h.vi+1],lbl:lbl,x:h.text});};r2.appendChild(b);res.appendChild(r2);
+    });
+   } else {
+    var hs=_cmntHits(q,60).filter(function(h){return h.src!=='Note'&&h.src!=='Cristo'&&h.bi!=null;});
+    if(!hs.length){msg(srT('nores'));return;}
+    hs.slice(0,40).forEach(function(h){
+     var lbl=locBookName(h.bi)+' '+(h.ci+1)+':'+(h.vi+1),body=(h.body||h.txt||''),sr='',m=body.match(/\(([^()]+)\)\.?\s*$/);
+     if(m){sr=m[1];body=body.slice(0,m.index).trim();}
+     var badge=h.src.indexOf('EGW')===0?'EGW':(h.src.indexOf('SDABC')===0?'SDABC':h.src);
+     var r2=mkEl('div','sr-res');r2.appendChild(mkEl('div','sr-ref',lbl+' \u00B7 '+badge+(sr?' ('+sr+')':'')));
+     var t=mkEl('div','sr-t');t.innerHTML=(h.pre?'\u2026':'')+highlightSnip(h.txt,q)+(h.post?'\u2026':'');r2.appendChild(t);
+     var b=mkEl('button','sr-add','+ '+srT('add'));b.onclick=function(){added(b,{k:'g',title:'',lbl:lbl,x:body,src:sr||badge});};r2.appendChild(b);res.appendChild(r2);
+    });
+   }
+  }).catch(function(){msg(srT('bad'));});
  }
  go.onclick=run;inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();run();}});
  setTimeout(function(){inp.focus();},50);
