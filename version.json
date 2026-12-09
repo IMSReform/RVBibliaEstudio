@@ -1,10 +1,10 @@
 {
- "v": "20261209zw",
+ "v": "20261209zz",
  "notes": {
-  "nl": "Lessen-zoeken: ook op woorden (Bijbel en commentaar), niet alleen op verwijzing (Mt 3:4).",
-  "en": "Lessons search: also by words (Bible and commentary), not only by reference.",
-  "es": "Búsqueda en lecciones: también por palabras (Biblia y comentario).",
-  "de": "Lektionen-Suche: auch nach Wörtern (Bibel und Kommentar)."
+  "nl": "Lessen: blauw vraagvak is zo breed als de vraag.",
+  "en": "Lessons: blue question box fits the question width.",
+  "es": "Lecciones: el cuadro azul se ajusta al ancho de la pregunta.",
+  "de": "Lektionen: blauer Fragekasten passt sich der Textbreite an."
  },
  "log": [
   {
