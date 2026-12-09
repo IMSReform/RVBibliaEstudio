@@ -1,10 +1,10 @@
 {
- "v": "20261209v",
+ "v": "20261209za",
  "notes": {
-  "nl": "Lessen-icoon = logo van de gemeente; Studiemodus-icoon = notitieblok met ringen.",
-  "en": "Lessons icon = church logo; Study Mode icon = ring-bound notepad.",
-  "es": "Icono de Lecciones = logo de la iglesia; Modo de estudio = bloc de notas con anillas.",
-  "de": "Lektionen-Icon = Gemeindelogo; Studienmodus-Icon = Notizblock mit Ringen."
+  "nl": "Lessen: titel bovenin in zachtere kleur.",
+  "en": "Lessons: top title in a softer colour.",
+  "es": "Lecciones: título superior en color más suave.",
+  "de": "Lektionen: Titel oben in sanfterer Farbe."
  },
  "log": [
   {
