@@ -1,10 +1,10 @@
 {
- "v": "20261209f",
+ "v": "20261209i",
  "notes": {
-  "nl": "Menuknop: SSL",
-  "en": "Menu button: SSL",
-  "es": "Botón del menú: LES (pantalla pequeña) / Lecciones E. Sabática",
-  "de": "Menüknopf: SSL"
+  "nl": "Lessen: kleine + rechts, Inleiding, sticky-notities bij geselecteerde tekst",
+  "en": "Lessons: small + on the right, Introduction, sticky notes on selected text",
+  "es": "Lecciones: + pequeño a la derecha, Introducción, notas adhesivas en el texto",
+  "de": "Lektionen: kleines +, Einleitung, Haftnotizen am Text"
  },
  "log": [
   {
