@@ -1,10 +1,10 @@
 {
- "v": "20261209zzo",
+ "v": "20261209zzp",
  "notes": {
-  "nl": "Lessen: zoek-pop-up blijft in beeld op iPhone (ook met toetsenbord).",
-  "en": "Lessons: search popup stays visible on iPhone (with keyboard).",
-  "es": "Lecciones: la búsqueda se mantiene visible en iPhone.",
-  "de": "Lektionen: Such-Popup bleibt auf dem iPhone sichtbar."
+  "nl": "Lessen: zoek-pop-up opent op de plek van het + (computer).",
+  "en": "Lessons: search popup opens at the + spot (desktop).",
+  "es": "Lecciones: la búsqueda se abre en el lugar del + (ordenador).",
+  "de": "Lektionen: Such-Popup öffnet an der Stelle des + (Computer)."
  },
  "log": [
   {
