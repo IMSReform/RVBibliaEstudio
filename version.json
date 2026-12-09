@@ -1,10 +1,10 @@
 {
- "v": "20261209zzh",
+ "v": "20261209zzj",
  "notes": {
-  "nl": "Lessen: + ook tussen elke vraag en de eerste tekst.",
-  "en": "Lessons: + also between each question and the first text.",
-  "es": "Lecciones: + también entre cada pregunta y el primer texto.",
-  "de": "Lektionen: + auch zwischen jeder Frage und dem ersten Text."
+  "nl": "Menu: 'S.S. Les' (NL), 'S.S. Lesson' (EN), 'Lecciones E.S.' (ES).",
+  "en": "Menu label: 'S.S. Lesson' (EN), 'S.S. Les' (NL), 'Lecciones E.S.' (ES).",
+  "es": "Menú: 'Lecciones E.S.'.",
+  "de": "Menü: 'S.S. Lesson'."
  },
  "log": [
   {
