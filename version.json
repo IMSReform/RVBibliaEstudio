@@ -1,10 +1,10 @@
 {
- "v": "20261209zzm",
+ "v": "20261209zzo",
  "notes": {
-  "nl": "Lessen: lege + plekken compact, ruimte opent pas bij klikken.",
-  "en": "Lessons: empty + spots are compact; space opens on click.",
-  "es": "Lecciones: los + vacíos son compactos; se abre al pulsar.",
-  "de": "Lektionen: leere + sind kompakt; Platz öffnet beim Klicken."
+  "nl": "Lessen: zoek-pop-up blijft in beeld op iPhone (ook met toetsenbord).",
+  "en": "Lessons: search popup stays visible on iPhone (with keyboard).",
+  "es": "Lecciones: la búsqueda se mantiene visible en iPhone.",
+  "de": "Lektionen: Such-Popup bleibt auf dem iPhone sichtbar."
  },
  "log": [
   {
