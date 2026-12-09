@@ -1,10 +1,10 @@
 {
- "v": "20261209d",
+ "v": "20261209f",
  "notes": {
-  "nl": "Sabbatschoollessen: Bijbeltekst of commentaar toevoegen via de plus-knop",
-  "en": "Sabbath School lessons: add Bible text or commentary with the plus button",
-  "es": "Lecciones: añade texto bíblico o comentario con el botón +",
-  "de": "Lektionen: Bibeltext oder Kommentar über die Plus-Taste hinzufügen"
+  "nl": "Menuknop: SSL",
+  "en": "Menu button: SSL",
+  "es": "Botón del menú: LES (pantalla pequeña) / Lecciones E. Sabática",
+  "de": "Menüknopf: SSL"
  },
  "log": [
   {

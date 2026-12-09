@@ -20664,7 +20664,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261209d';
+var BUILD='20261209f';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -20722,8 +20722,9 @@ var LS_PACKS=[{id:'2026h2',file:'ss_2026h2',name:{en:'Sabbath School — 2026, 2
 var LS_HL={y:'rgba(255,213,0,.5)',g:'rgba(34,163,154,.38)',b:'rgba(30,120,220,.32)',p:'rgba(208,64,160,.32)'};
 var LS_UL={y:'#d9a400',g:'#1d9e75',b:'#1e78dc',p:'#d040a0'};
 var LS_S={
+ menu:{en:'Lessons SS',nl:'Lessen S.S.',es:'Lecciones E. Sabática'},
  title:{en:'Sabbath School lessons',nl:'Sabbatschoollessen',es:'Lecciones de Escuela Sabática'},
- sub:{en:'Read the lesson beside the Bible — add notes, quotes, highlights',nl:'Lees de les naast de Bijbel — met opmerkingen, citaten en markeringen',es:'Lee la lección junto a la Biblia — con notas, citas y marcas'},
+ sub:{en:'Sabbath School Lessons — read the lesson beside the Bible, with notes, quotes, highlights',nl:'Sabbatschoollessen — lees de les naast de Bijbel, met opmerkingen, citaten en markeringen',es:'Lecciones de Escuela Sabática — lee la lección junto a la Biblia, con notas, citas y marcas'},
  close:{en:'Close',nl:'Sluiten',es:'Cerrar'},
  archive:{en:'Archive — earlier quarters',nl:'Archief — eerdere kwartalen',es:'Archivo — trimestres anteriores'},
  bible:{en:'Bible text',nl:'Bijbeltekst',es:'Texto bíblico'},
@@ -21040,7 +21041,7 @@ function lsOpenPack(p,reset){
  });
 }
 window.lsMenuItem=function(){
- return {id:'lessons',icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 8h2.5M15 8h2.5M15 11h2.5"/></svg>',label:T('title'),sub:LS_S.sub};
+ return {id:'lessons',icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/><path d="M6.5 8h2.5M15 8h2.5M15 11h2.5"/></svg>',label:(LANG==='es'?(window.innerWidth<=420?'LES':'Lecciones E. Sabática'):'SSL'),sub:LS_S.sub};
 };
 })();
 </script>
