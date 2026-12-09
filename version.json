@@ -1,10 +1,10 @@
 {
- "v": "20261209zze",
+ "v": "20261209zzh",
  "notes": {
-  "nl": "Lessen: in het tekst-popupje (Refs.) knop 'Toevoegen aan de les'.",
-  "en": "Lessons: 'Add to lesson' button in the verse popup (Refs).",
-  "es": "Lecciones: botón 'Añadir a la lección' en la ventana del versículo.",
-  "de": "Lektionen: Schaltfläche 'Zur Lektion hinzufügen' im Vers-Popup."
+  "nl": "Lessen: + ook tussen elke vraag en de eerste tekst.",
+  "en": "Lessons: + also between each question and the first text.",
+  "es": "Lecciones: + también entre cada pregunta y el primer texto.",
+  "de": "Lektionen: + auch zwischen jeder Frage und dem ersten Text."
  },
  "log": [
   {

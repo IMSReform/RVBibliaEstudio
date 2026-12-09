@@ -20684,7 +20684,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261209zze';
+var BUILD='20261209zzh';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -21515,7 +21515,7 @@ function lsHookTopic(){
  };
 }
 function lsShowLib(){
- ensureUI();try{lsSearchClose();lsInkSet(false);var _sv=ge2('lsInk');if(_sv)_sv.firstChild.innerHTML='';}catch(e){}var m=ge2('lessonMode');m.classList.add('lsl');lsView='lib';
+ ensureUI();try{lsSearchClose();lsInkSet(false);var _sv=ge2('lsInk');if(_sv)_sv.firstChild.innerHTML='';}catch(e){}var m=ge2('lessonMode');m.classList.add('lsl');lsView='lib';try{st().open=false;}catch(e){}
  ge2('lsPickLbl').textContent=LANG==='es'?'Lecciones de Escuela Sabática':(LANG==='nl'?'Sabbatschool-lessen':'Sabbath School Lessons');
  ge2('lsPickList').style.display='none';
  var box=ge2('lsContent');box.innerHTML='';
@@ -21536,18 +21536,21 @@ var lsView='lib';
 window.lsX=function(){if(lsView==='lesson')lsShowLib();else closeLessons();};
 function renderLesson(){
  lsView='lesson';ge2('lessonMode').classList.remove('lsl');
+ try{var _s0=st();_s0.open=true;_s0.pack=pack.id;_s0.cur=cur;if(!window._lsScH){window._lsScH=1;var _tm=null;ge2('lessonPane').addEventListener('scroll',function(){if(lsView!=='lesson')return;clearTimeout(_tm);_tm=setTimeout(function(){st().sc=ge2('lessonPane').scrollTop;lsSave();},400);},{passive:true});}}catch(e){}
  var L=pack.data.lessons[cur],box=ge2('lsContent'),pane=ge2('lessonPane'),sc=pane.scrollTop;
  box.innerHTML='';
  ge2('lsPickLbl').textContent=T('lesson')+' '+L.n+(L.title?' — '+L.title:'');
  box.appendChild(mkEl('div','ls-kicker',T('lesson')+' '+L.n+(L.book?' · '+L.book:'')));
  box.appendChild(mkEl('div','ls-title',L.title||''));
  if(L.date)box.appendChild(mkEl('div','ls-date',L.date));
+ var _pre=mkEl('div');box.appendChild(_pre);addPlus(_pre,L.n+':pre');
  (L.blocks||[]).forEach(function(b,i){
   lsLabel(box,i===0?'t':String(i-1));
   var key=L.n+':'+i;
   if(b.t==='h'){box.appendChild(mkEl('div','ls-day ls-dayname',b.k==='key'?T('intro'):b.x));}
   else if(b.t==='p'){var p=mkEl('div','ls-txt',b.x);p.dataset.k=key;p._t=b.x;p.style.margin='8px 0';box.appendChild(p);paintEl(p);}
   else if(b.t==='q'){var q=mkEl('div','ls-q');q.appendChild(mkEl('b',null,(b.n!=null?b.n+'.':'')));var sp=mkEl('span','ls-txt',b.x);sp.dataset.k=key+'#q';sp._t=b.x;q.appendChild(sp);box.appendChild(q);paintEl(sp);
+   var _qa=mkEl('div');box.appendChild(_qa);addPlus(_qa,key+'a');
    }
   else if(b.t==='v'){
    var v=mkEl('div','ls-verse');
@@ -21614,9 +21617,10 @@ window.openLessons=function(){
  ge2('lsClose').title=T('close');
  var s=st(),p=LS_PACKS[0];
  if(s.pack){LS_PACKS.forEach(function(x){if(x.id===s.pack)p=x;});}
+ if(s.open&&s.pack){var _pp=null;LS_PACKS.forEach(function(x){if(x.id===s.pack)_pp=x;});if(_pp){lsOpenPack(_pp,false,true);return;}}
  lsShowLib();
 };
-function lsOpenPack(p,reset){
+function lsOpenPack(p,reset,keep){
  var s=st();ge2('lsContent').innerHTML='<div class="ls-empty">'+T('loading')+'</div>';
  loadPack(p,function(data){
   if(!data||!data.lessons||!data.lessons.length){ge2('lsContent').innerHTML='<div class="ls-empty">'+T('none')+'</div>';return;}
@@ -21624,10 +21628,13 @@ function lsOpenPack(p,reset){
   var _n=new Date(),_t=_n.getFullYear()+'-'+('0'+(_n.getMonth()+1)).slice(-2)+'-'+('0'+_n.getDate()).slice(-2),_ix=-1;
   data.lessons.forEach(function(L,i){if(_ix<0&&L.iso&&L.iso>=_t)_ix=i;});
   if(_ix<0&&data.lessons[data.lessons.length-1].iso&&data.lessons[data.lessons.length-1].iso<_t)_ix=data.lessons.length-1;
-  if(_ix>=0){cur=_ix;s.cur=_ix;s.rd=null;}
+  if(keep&&s.cur!=null&&s.cur>=0&&s.cur<data.lessons.length){cur=s.cur;}
+  else if(_ix>=0){cur=_ix;s.cur=_ix;s.rd=null;}
   else if(reset){cur=0;s.cur=0;s.rd=null;}else cur=Math.min(s.cur!=null?s.cur:0,data.lessons.length-1);
   if(s.rd&&s.rd.length===2){rd.bi=s.rd[0];rd.ci=s.rd[1];renderLeft();}else{rd.bi=CUR.bi;rd.ci=CUR.ci;}
-  lsBuildPick();renderLesson();lsOpenFirstRef();ge2('lessonPane').scrollTop=0;
+  lsBuildPick();renderLesson();
+  if(keep){var _sc=s.sc||0;if(!(s.rd&&s.rd.length===2))lsOpenFirstRef();setTimeout(function(){ge2('lessonPane').scrollTop=_sc;try{lsInkDraw();}catch(e){}},60);}
+  else{lsOpenFirstRef();ge2('lessonPane').scrollTop=0;}
  });
 }
 var _os=window.openStudyMode;window.openStudyMode=function(){try{closeLessons();}catch(e){}return _os&&_os.apply(this,arguments);};
