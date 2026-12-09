@@ -1,10 +1,10 @@
 {
- "v": "20261209zzp",
+ "v": "20261209zzq",
  "notes": {
-  "nl": "Lessen: zoek-pop-up opent op de plek van het + (computer).",
-  "en": "Lessons: search popup opens at the + spot (desktop).",
-  "es": "Lecciones: la búsqueda se abre en el lugar del + (ordenador).",
-  "de": "Lektionen: Such-Popup öffnet an der Stelle des + (Computer)."
+  "nl": "Lessen: lessenlijst sluit door ernaast te tikken.",
+  "en": "Lessons: lesson list closes when tapping outside.",
+  "es": "Lecciones: la lista se cierra al tocar fuera.",
+  "de": "Lektionen: Liste schließt beim Tippen daneben."
  },
  "log": [
   {
