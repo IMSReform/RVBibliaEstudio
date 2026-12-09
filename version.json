@@ -1,10 +1,10 @@
 {
- "v": "20261209za",
+ "v": "20261209zb",
  "notes": {
-  "nl": "Lessen: titel bovenin in zachtere kleur.",
-  "en": "Lessons: top title in a softer colour.",
-  "es": "Lecciones: título superior en color más suave.",
-  "de": "Lektionen: Titel oben in sanfterer Farbe."
+  "nl": "Selectiebalk: Bijbel-popup in donkere stijl; lesbalk nu even compleet (kopiëren, 5 kleuren + kleurenwiel, wissen, onderstrepen, notitie).",
+  "en": "Selection bar: Bible popup dark; lessons bar now equally complete (copy, 5 colours + colour wheel, clear, underline, note).",
+  "es": "Barra de selección: ventana de la Biblia oscura; la de las lecciones ahora igual de completa.",
+  "de": "Auswahlleiste: Bibel-Popup dunkel; Lektionsleiste jetzt ebenso vollständig."
  },
  "log": [
   {
