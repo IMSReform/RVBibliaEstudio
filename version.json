@@ -1,10 +1,10 @@
 {
- "v": "20261209zf",
+ "v": "20261209zh",
  "notes": {
-  "nl": "Lessen: opmerking verplaatsen met ⇅ (tik daarna op de nieuwe plek).",
-  "en": "Lessons: move a note with ⇅ (then tap the new spot).",
-  "es": "Lecciones: mover una nota con ⇅ (y tocar el nuevo lugar).",
-  "de": "Lektionen: Notiz mit ⇅ verschieben (dann neue Stelle antippen)."
+  "nl": "Lessen: klik op de tekst van een opmerking om te bewerken; grijs vierkantje om te slepen naar een andere plek; lijnen tussen opmerkingen korter.",
+  "en": "Lessons: click a note's text to edit; grey square handle to drag it elsewhere; shorter dividers.",
+  "es": "Lecciones: clic en el texto para editar; cuadrito gris para arrastrar; líneas más cortas.",
+  "de": "Lektionen: Klick auf Notiztext zum Bearbeiten; graues Quadrat zum Ziehen; kürzere Trennlinien."
  },
  "log": [
   {
