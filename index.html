@@ -17071,7 +17071,7 @@ setTimeout(function(){sched();window._syncWjBtn();},800);
 (function(){
 function g(i){return document.getElementById(i);}
 var st0=document.createElement('style');
-st0.textContent='.range-overlay-box{z-index:19620!important}#splitVerses .vtxt{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#splitVerses.pen-sel .vrow,#splitVerses.pen-sel .vtxt,#xpTxt.pen-sel,#xpTxt.pen-sel .vtxt{touch-action:none!important}';
+st0.textContent='.range-overlay-box{z-index:19620!important}#splitVerses .vtxt{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}@media (pointer:fine) and (hover:hover){#splitVerses .vtxt,#splitVerses .vrow p{-webkit-user-select:text!important;user-select:text!important;cursor:text!important}#splitVerses .vtxt{touch-action:auto}}#splitVerses.pen-sel .vrow,#splitVerses.pen-sel .vtxt,#xpTxt.pen-sel,#xpTxt.pen-sel .vtxt{touch-action:none!important}';
 document.head.appendChild(st0);
 document.addEventListener('touchstart',function(e){
  try{var t=e.touches&&e.touches[0];if(!t||t.touchType!=='stylus')return;
@@ -20662,7 +20662,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261208a';
+var BUILD='20261209a';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},

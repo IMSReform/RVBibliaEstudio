@@ -1,12 +1,19 @@
 {
- "v": "20261208a",
+ "v": "20261209a",
  "notes": {
-  "nl": "• Zoeken in commentaren: tik op een resultaat opent nu de juiste kaart, met je zoekwoord gemarkeerd",
-  "en": "• Commentary search: tapping a result now opens the right card with your search word highlighted",
-  "es": "• Búsqueda en comentarios: al tocar un resultado se abre la tarjeta correcta con tu palabra resaltada",
-  "de": "• Suche in Kommentaren: Tippen auf ein Ergebnis öffnet jetzt die richtige Karte mit markiertem Suchwort"
+  "nl": "• Op de Mac (muis): tekst selecteren in het splitscreen werkt nu weer",
+  "en": "• On Mac (mouse): selecting text in the split screen works again",
+  "es": "• En Mac (ratón): ya se puede seleccionar texto en la pantalla dividida",
+  "de": "• Am Mac (Maus): Text im Splitscreen lässt sich wieder markieren"
  },
  "log": [
+  {
+   "v": "20261209a",
+   "nl": "• Op de Mac (muis): tekst selecteren in het splitscreen werkt nu weer",
+   "en": "• On Mac (mouse): selecting text in the split screen works again",
+   "es": "• En Mac (ratón): ya se puede seleccionar texto en la pantalla dividida",
+   "de": "• Am Mac (Maus): Text im Splitscreen lässt sich wieder markieren"
+  },
   {
    "v": "20261208a",
    "nl": "• Zoeken in commentaren: tik op een resultaat opent nu de juiste kaart, met je zoekwoord gemarkeerd",
