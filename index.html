@@ -20684,7 +20684,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261209zh';
+var BUILD='20261209zi';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -20811,7 +20811,7 @@ function ensureUI(){
  document.addEventListener('selectionchange',function(){if(ge2('lessonMode').style.display!=='flex')return;var sel=window.getSelection();if(!sel||sel.isCollapsed)bar.style.display='none';});
 }
 var hlCol='y';
-(function(){var st3=document.createElement('style');st3.textContent='.ls-pop{position:fixed;z-index:2147483200;width:min(300px,86vw);background:#fff8d6;border:1px solid #e8c200;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.3);padding:10px}.ls-pop textarea{width:100%;box-sizing:border-box;min-height:84px;border:1px solid #e8d98a;border-radius:8px;padding:8px;font-family:inherit;font-size:14px;line-height:1.45;background:#fffef2;color:#222;resize:vertical;-webkit-user-select:text;user-select:text}.ls-pop-q{font-size:12px;font-style:italic;color:#7a6a00;margin:0 0 6px}.ls-pop .ls-row{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}.ls-pop .ls-row button{border:none;border-radius:16px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit}';document.head.appendChild(st3);})();
+(function(){var st3=document.createElement('style');st3.textContent='.ls-pop{position:fixed;z-index:2147483200;width:min(300px,86vw);background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.2);padding:14px 16px 12px}.ls-pop textarea{display:block;width:100%;box-sizing:border-box;min-height:44px;border:none;outline:none;box-shadow:none;border-radius:0;padding:0;margin:0;font-family:inherit;font-size:15px;line-height:1.5;background:transparent;color:#222;resize:none;overflow:hidden;-webkit-user-select:text;user-select:text}.ls-pop textarea:focus{outline:none;box-shadow:none}.ls-pop-q{font-size:12px;color:#7d8f96;margin:0 22px 8px 0}.ls-pop-x{position:absolute;top:6px;right:8px;width:24px;height:24px;border:none;background:none;color:#9aa8ae;font-size:20px;line-height:1;cursor:pointer;padding:0;font-family:inherit}';document.head.appendChild(st3);})();
 function selInfo(){
  var sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return null;
  var r=sel.getRangeAt(0);var n=r.commonAncestorContainer;n=n.nodeType===3?n.parentNode:n;
@@ -20879,23 +20879,25 @@ function stickyEl(el,m){
 function lsPop(el,m,anchor,isNew,rect){
  var old=ge2('lsPop');if(old)old.remove();
  var pop=mkEl('div','ls-pop');pop.id='lsPop';
- var ta=document.createElement('textarea');ta.placeholder=T('write');ta.value=m.x||'';pop.appendChild(ta);
- var q=(el._t||'').slice(m.s,m.e);if(q){var qq=mkEl('div','ls-pop-q','“'+(q.length>90?q.slice(0,90)+'…':q)+'”');pop.insertBefore(qq,ta);}
- var row=mkEl('div','ls-row');
- if(!isNew){var dl=mkEl('button','ls-b-cancel','✕');dl.style.color='#c0392b';dl.onclick=function(){var d=ls_data(pack.id),arr=d.marks[el.dataset.k]||[];var ix=arr.indexOf(m);if(ix>=0)arr.splice(ix,1);lsSave();pop.remove();paintEl(el);};row.appendChild(dl);}
- var c=mkEl('button','ls-b-cancel',T('cancel'));c.onclick=function(){pop.remove();};
- var sv=mkEl('button','ls-b-save',T('save'));
- sv.onclick=function(){var x=ta.value.trim();var d=ls_data(pack.id);var arr=d.marks[el.dataset.k]||(d.marks[el.dataset.k]=[]);
-  if(!x){var ix=arr.indexOf(m);if(ix>=0)arr.splice(ix,1);}else{m.x=x;if(isNew)arr.push(m);}
-  lsSave();pop.remove();paintEl(el);};
- row.appendChild(c);row.appendChild(sv);pop.appendChild(row);
- document.documentElement.appendChild(pop);
+ var cl=mkEl('button','ls-pop-x','×');pop.appendChild(cl);
+ var q=(el._t||'').slice(m.s,m.e);if(q)pop.appendChild(mkEl('div','ls-pop-q','“'+(q.length>90?q.slice(0,90)+'…':q)+'”'));
+ var ta=document.createElement('textarea');ta.placeholder=T('write');ta.value=m.x||'';ta.rows=1;pop.appendChild(ta);
+ function fit(){ta.style.height='auto';ta.style.height=Math.max(44,ta.scrollHeight)+'px';}
+ function sv(){var x=ta.value.trim(),d=ls_data(pack.id),arr=d.marks[el.dataset.k]||(d.marks[el.dataset.k]=[]),ix=arr.indexOf(m);
+  if(!x){if(ix>=0)arr.splice(ix,1);m.x='';}else{m.x=x;if(ix<0)arr.push(m);}lsSave();}
+ var closed=false;
+ function close(){if(closed)return;closed=true;sv();pop.remove();document.removeEventListener('mousedown',away);document.removeEventListener('touchstart',away);document.removeEventListener('keydown',key);paintEl(el);}
+ function away(ev){if(!pop.contains(ev.target))close();}
+ function key(ev){if(ev.key==='Escape')close();}
+ ta.addEventListener('input',function(){sv();fit();});
+ cl.onclick=close;
+ document.documentElement.appendChild(pop);fit();
  var r=rect||anchor.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
  var x=Math.max(8,Math.min(window.innerWidth-w-8,r.left+(r.width||0)/2-w/2));
  var y=r.bottom+8;if(y+h>window.innerHeight-8)y=Math.max(8,r.top-h-8);
  pop.style.left=x+'px';pop.style.top=y+'px';
- setTimeout(function(){ta.focus();},30);
- setTimeout(function(){function away(ev){if(!pop.contains(ev.target)){pop.remove();document.removeEventListener('mousedown',away);document.removeEventListener('touchstart',away);}}document.addEventListener('mousedown',away);document.addEventListener('touchstart',away);},60);
+ setTimeout(function(){ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length);}catch(e){}},30);
+ setTimeout(function(){document.addEventListener('mousedown',away);document.addEventListener('touchstart',away);document.addEventListener('keydown',key);},60);
 }
 function refLabel(r){return locBookName(r[0])+' '+(r[1]+1)+':'+r[2]+(r[3]&&r[3]>r[2]?'–'+r[3]:'');}
 function fmtD(L){if(!L.iso)return '';try{return new Date(L.iso+'T12:00:00').toLocaleDateString(LANG==='nl'?'nl-NL':LANG==='es'?'es-ES':'en-GB',{day:'numeric',month:'short'}).replace(/\.$/,'');}catch(e){return L.iso;}}

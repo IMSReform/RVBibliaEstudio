@@ -1,10 +1,10 @@
 {
- "v": "20261209zh",
+ "v": "20261209zi",
  "notes": {
-  "nl": "Lessen: klik op de tekst van een opmerking om te bewerken; grijs vierkantje om te slepen naar een andere plek; lijnen tussen opmerkingen korter.",
-  "en": "Lessons: click a note's text to edit; grey square handle to drag it elsewhere; shorter dividers.",
-  "es": "Lecciones: clic en el texto para editar; cuadrito gris para arrastrar; líneas más cortas.",
-  "de": "Lektionen: Klick auf Notiztext zum Bearbeiten; graues Quadrat zum Ziehen; kürzere Trennlinien."
+  "nl": "Lessen: sticky-notitie als rustige witte kaart, direct bewerkbaar, automatisch bewaard, alleen een kleine × in de hoek.",
+  "en": "Lessons: sticky note as a calm white card, instantly editable, autosaved, only a small × in the corner.",
+  "es": "Lecciones: nota adhesiva como tarjeta blanca, editable al instante, autoguardada, solo una × pequeña.",
+  "de": "Lektionen: Haftnotiz als ruhige weiße Karte, sofort bearbeitbar, automatisch gespeichert, nur kleines × in der Ecke."
  },
  "log": [
   {
