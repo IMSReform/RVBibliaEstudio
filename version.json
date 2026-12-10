@@ -1,12 +1,111 @@
 {
- "v": "20261210w",
+ "v": "20261210y",
  "notes": {
-  "nl": "S.S. Lessen: zoeken in de les werkt weer (bleef op \"…\" staan).",
-  "en": "S.S. Lessons: search inside a lesson works again (was stuck on \"…\").",
-  "es": "Lecciones E.S.: la búsqueda dentro de la lección funciona de nuevo.",
-  "de": "Sabbatschullektionen: Suche in der Lektion funktioniert wieder."
+  "nl": "Update-melding toont nu alle wijzigingen sinds jouw laatste update.",
+  "en": "The update notice now lists all changes since your last update.",
+  "es": "El aviso de actualización muestra ahora todos los cambios desde tu última actualización.",
+  "de": "Die Update-Meldung zeigt jetzt alle Änderungen seit deinem letzten Update."
  },
  "log": [
+  {
+   "v": "20261210x01",
+   "notes": {
+    "nl": "Woorden linken is korter: selecteer, Link, selecteer, Link — de draad wordt automatisch gemaakt.",
+    "en": "Linking words is shorter: select, Link, select, Link — the thread is created automatically.",
+    "es": "Vincular palabras es más corto: selecciona, Vincular, selecciona, Vincular — el hilo se crea solo.",
+    "de": "Wörter verknüpfen ist kürzer: markieren, Link, markieren, Link — der Faden entsteht automatisch."
+   }
+  },
+  {
+   "v": "20261210x02",
+   "notes": {
+    "nl": "Nieuw icoon voor tekst toevoegen aan een studie of S.S. Les.",
+    "en": "New icon for adding text to a study or SS lesson.",
+    "es": "Nuevo icono para añadir texto a un estudio o lección.",
+    "de": "Neues Symbol zum Hinzufügen von Text zu Studie oder Lektion."
+   }
+  },
+  {
+   "v": "20261210x03",
+   "notes": {
+    "nl": "S.S. Lessen: notities staan direct onder elkaar met het soort-tabje (Bijbel / EGW / Notities) buiten op de lijn.",
+    "en": "SS Lessons: notes sit directly under each other with the type tab (Bible / EGW / Notes) on the line.",
+    "es": "Lecciones E.S.: las notas van una bajo otra con la pestaña de tipo (Biblia / EGW / Notas) sobre la línea.",
+    "de": "Sabbatschul-Lektionen: Notizen direkt untereinander mit Typ-Reiter (Bibel / EGW / Notizen) auf der Linie."
+   }
+  },
+  {
+   "v": "20261210x04",
+   "notes": {
+    "nl": "S.S. Lessen: importeren neemt de highlights mee en kiest zelf het juiste label (Bijbel of EGW).",
+    "en": "SS Lessons: importing keeps the highlights and picks the right label (Bible or EGW).",
+    "es": "Lecciones E.S.: al importar se conservan los resaltados y se elige la etiqueta correcta (Biblia o EGW).",
+    "de": "Lektionen: Import übernimmt Markierungen und wählt das richtige Label (Bibel oder EGW)."
+   }
+  },
+  {
+   "v": "20261210x05",
+   "notes": {
+    "nl": "S.S. Lessen: lange notities klappen in met \"Toon meer / Toon minder\".",
+    "en": "SS Lessons: long notes collapse with \"Show more / Show less\".",
+    "es": "Lecciones E.S.: las notas largas se pliegan con \"Ver más / Ver menos\".",
+    "de": "Lektionen: lange Notizen lassen sich mit \"Mehr / Weniger anzeigen\" einklappen."
+   }
+  },
+  {
+   "v": "20261210x06",
+   "notes": {
+    "nl": "S.S. Lessen: selectiebalk met vet (B) en onderstrepen in elke kleur.",
+    "en": "SS Lessons: selection bar with bold (B) and underline in any colour.",
+    "es": "Lecciones E.S.: barra de selección con negrita (B) y subrayado en cualquier color.",
+    "de": "Lektionen: Auswahlleiste mit Fett (B) und Unterstreichen in jeder Farbe."
+   }
+  },
+  {
+   "v": "20261210x07",
+   "notes": {
+    "nl": "S.S. Lessen: notitie bewerken met groter venster, Cmd+B / Cmd+U en zichtbare lege regels.",
+    "en": "SS Lessons: editing a note has a larger window, Cmd+B / Cmd+U and visible blank lines.",
+    "es": "Lecciones E.S.: al editar una nota, ventana más grande, Cmd+B / Cmd+U y líneas en blanco visibles.",
+    "de": "Lektionen: Notiz bearbeiten mit größerem Fenster, Cmd+B / Cmd+U und sichtbaren Leerzeilen."
+   }
+  },
+  {
+   "v": "20261210x08",
+   "notes": {
+    "nl": "S.S. Lessen: sticky note ook op de titel van de les.",
+    "en": "SS Lessons: sticky notes now also on the lesson title.",
+    "es": "Lecciones E.S.: notas adhesivas también en el título de la lección.",
+    "de": "Lektionen: Haftnotizen jetzt auch am Lektionstitel."
+   }
+  },
+  {
+   "v": "20261210x09",
+   "notes": {
+    "nl": "Vers-popup: de tabbalk (Verwijzingen / EGW / SDABC / AI) blijft altijd zichtbaar; AI-commentaar netter opgemaakt.",
+    "en": "Verse popup: the tab bar (Refs / EGW / SDABC / AI) always stays visible; AI commentary formatted better.",
+    "es": "Ventana del versículo: la barra de pestañas (Refs / EGW / SDABC / IA) siempre visible; comentario IA mejor formateado.",
+    "de": "Vers-Popup: Die Tab-Leiste (Verweise / EGW / SDABC / KI) bleibt sichtbar; KI-Kommentar besser formatiert."
+   }
+  },
+  {
+   "v": "20261210x10",
+   "notes": {
+    "nl": "Onderwerpen: kaarten in dezelfde stijl als de S.S. Lessen, met Bijbel / EGW tab.",
+    "en": "Topics: cards in the same style as the SS Lessons, with Bible / EGW tab.",
+    "es": "Temas: tarjetas con el mismo estilo que las lecciones, con pestaña Biblia / EGW.",
+    "de": "Themen: Karten im Stil der Lektionen, mit Bibel- / EGW-Reiter."
+   }
+  },
+  {
+   "v": "20261210w",
+   "notes": {
+    "nl": "S.S. Lessen: zoeken in de les werkt weer (bleef op \"…\" staan).",
+    "en": "S.S. Lessons: search inside a lesson works again (was stuck on \"…\").",
+    "es": "Lecciones E.S.: la búsqueda dentro de la lección funciona de nuevo.",
+    "de": "Sabbatschullektionen: Suche in der Lektion funktioniert wieder."
+   }
+  },
   {
    "v": "20261210v",
    "notes": {
