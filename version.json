@@ -1,12 +1,21 @@
 {
- "v": "20261210h",
+ "v": "20261210i",
  "notes": {
-  "nl": "S.S. Lessen: dagelijkse devocional (Spaans) per dag in de les 2027.",
-  "en": "S.S. Lessons: daily devotional (Spanish) added to each day of the 2027 lessons.",
-  "es": "Lecciones E.S.: devocional diario en cada día de las lecciones 2027.",
-  "de": "Sabbatschullektionen: tägliche Andacht (Spanisch) 2027."
+  "nl": "S.S. Lessen: in de devocional klapt de bijbeltekst uit onder de verwijzing.",
+  "en": "S.S. Lessons: devotional Bible reference now expands to show the verse text.",
+  "es": "Lecciones E.S.: la cita bíblica del devocional se despliega con el texto.",
+  "de": "Sabbatschullektionen: Bibelstelle in der Andacht klappt mit Text auf."
  },
  "log": [
+  {
+   "v": "20261210h",
+   "notes": {
+    "nl": "S.S. Lessen: dagelijkse devocional (Spaans) per dag in de les 2027.",
+    "en": "S.S. Lessons: daily devotional (Spanish) added to each day of the 2027 lessons.",
+    "es": "Lecciones E.S.: devocional diario en cada día de las lecciones 2027.",
+    "de": "Sabbatschullektionen: tägliche Andacht (Spanisch) 2027."
+   }
+  },
   {
    "v": "20261209c",
    "notes": {
