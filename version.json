@@ -1,12 +1,21 @@
 {
- "v": "20261210l",
+ "v": "20261210m",
  "notes": {
-  "nl": "S.S. Lessen: kortere vertaalnotitie bij de wijdingen.",
-  "en": "S.S. Lessons: shorter translation note on devotionals.",
-  "es": "Lecciones E.S.: nota de traducción más corta.",
-  "de": "Sabbatschullektionen: kürzerer Übersetzungshinweis."
+  "nl": "Zoeken: nu ook in S.S. lessen, wijdingen en je eigen notities.",
+  "en": "Search now also covers Sabbath School lessons, devotionals and your notes.",
+  "es": "Búsqueda: ahora también en lecciones E.S., devocionales y tus notas.",
+  "de": "Suche: jetzt auch in Sabbatschullektionen, Andachten und Notizen."
  },
  "log": [
+  {
+   "v": "20261210l",
+   "notes": {
+    "nl": "S.S. Lessen: kortere vertaalnotitie bij de wijdingen.",
+    "en": "S.S. Lessons: shorter translation note on devotionals.",
+    "es": "Lecciones E.S.: nota de traducción más corta.",
+    "de": "Sabbatschullektionen: kürzerer Übersetzungshinweis."
+   }
+  },
   {
    "v": "20261210k",
    "notes": {
