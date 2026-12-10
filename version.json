@@ -1,12 +1,30 @@
 {
- "v": "20261210r",
+ "v": "20261210t",
  "notes": {
-  "nl": "S.S. Lessen: sleeppuntjes zitten nu in het soort-pilletje.",
-  "en": "S.S. Lessons: drag dots merged into the type pill.",
-  "es": "Lecciones E.S.: puntos de arrastre dentro de la etiqueta.",
-  "de": "Sabbatschullektionen: Ziehpunkte in der Typ-Pille."
+  "nl": "S.S. Lessen: soort-tabje zit onderaan elke notitie, rustend op de lijn.",
+  "en": "S.S. Lessons: type tab sits at the bottom of each note, resting on the line.",
+  "es": "Lecciones E.S.: pestaña de tipo al pie de cada nota, sobre la línea.",
+  "de": "Sabbatschullektionen: Typ-Reiter unten an jeder Notiz."
  },
  "log": [
+  {
+   "v": "20261210s",
+   "notes": {
+    "nl": "S.S. Lessen: soort-pil als tabje op de lijn; eigen notities in lichtoranje.",
+    "en": "S.S. Lessons: type pill as a tab on the line; own notes in light orange.",
+    "es": "Lecciones E.S.: etiqueta como pestaña sobre la línea; notas propias en naranja claro.",
+    "de": "Sabbatschullektionen: Typ-Pille als Reiter auf der Linie; eigene Notizen hellorange."
+   }
+  },
+  {
+   "v": "20261210r",
+   "notes": {
+    "nl": "S.S. Lessen: sleeppuntjes zitten nu in het soort-pilletje.",
+    "en": "S.S. Lessons: drag dots merged into the type pill.",
+    "es": "Lecciones E.S.: puntos de arrastre dentro de la etiqueta.",
+    "de": "Sabbatschullektionen: Ziehpunkte in der Typ-Pille."
+   }
+  },
   {
    "v": "20261210q",
    "notes": {
