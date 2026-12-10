@@ -20693,7 +20693,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261210n';
+var BUILD='20261210o';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -21787,11 +21787,30 @@ function lsDevOpen(P,iso,rec,pl){
  inn.style.opacity='1';
  setTimeout(function(){if(!closing){c.style.overflow='auto';c.style.transition=TRN;}},460);
 }
+window._lsClips=window._lsClips||[];
+function lsClipCap(){
+ var clip=null;
+ try{
+  if(typeof vamTarget==='undefined'||!vamTarget||!vamTarget.txt)return;
+  var T0=String(vamTarget.txt);
+  if(typeof _egwSel!=='undefined'&&_egwSel&&_egwSel.p&&_egwSel.p._egwText!=null){
+   var H=(settings.egwHl&&settings.egwHl[_egwSel.k]&&settings.egwHl[_egwSel.k][_egwSel.i])||[];
+   var all=_egwSel.p._egwText.slice(_egwSel.s,_egwSel.e),off=all.indexOf(T0.slice(0,20));if(off<0)off=0;
+   var base=_egwSel.s+off,mk=[];
+   H.forEach(function(m){var s1=Math.max(0,m.s-base),e1=Math.min(T0.length,m.e-base);if(e1>s1)mk.push({t:m.t==='ul'?'ul':'hl',col:m.col==='k'?'#222222':m.col,s:s1,e:e1});});
+   clip={core:T0,marks:mk};
+  } else clip={core:T0,marks:lsQuoteMarks(T0)};
+ }catch(e){}
+ if(clip&&clip.core.length>=12){window._lsClips.unshift(clip);if(window._lsClips.length>10)window._lsClips.length=10;}
+}
+setTimeout(function(){try{var o=window.vamCopy;if(typeof o==='function'&&!o._ls){window.vamCopy=function(){try{lsClipCap();}catch(e){}return o.apply(this,arguments);};window.vamCopy._ls=1;try{(0,eval)('vamCopy=window.vamCopy');}catch(e){}}}catch(e){}},1500);
 function lsQuoteMarks(X){
  var out=[];X=String(X||'');
  var core=X.replace(/\s+[—–]\s+[^—–]{1,90}$/,'').replace(/^[“"«]\s*/,'').replace(/\s*[”"»]$/,'');
  var xoff=X.indexOf(core);if(xoff<0)xoff=0;
  if(core.length<12)return out;
+ var _cl=window._lsClips||[];
+ for(var ci0=0;ci0<_cl.length;ci0++){var c0=_cl[ci0],p0=core.indexOf(c0.core.slice(0,30));if(p0>=0&&c0.marks.length){return c0.marks.map(function(m){return {t:m.t,col:m.col,s:m.s+p0+xoff,e:Math.min(m.e,core.length-p0)+p0+xoff};}).filter(function(m){return m.e>m.s;});}}
  var probe=core.slice(0,30),col=function(c){return c==='k'?'#222222':c;};
  try{
   var data=lsEgwData(),H=settings.egwHl||{};
@@ -21822,7 +21841,6 @@ function lsAutoMarks(){
  if(!pack)return;var d=ls_data(pack.id),ch=false;
  Object.keys(d.notes).forEach(function(k){(d.notes[k]||[]).forEach(function(n,i){
   if(n.k!=='q'||n._mk)return;n._mk=1;ch=true;
-  var mk=d.marks[k+'#n'+i];if(mk&&mk.length)return;
   var m=lsQuoteMarks(n.x);if(m.length)d.marks[k+'#n'+i]=m;
  });});
  if(ch)lsSave();

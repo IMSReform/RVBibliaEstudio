@@ -1,12 +1,21 @@
 {
- "v": "20261210n",
+ "v": "20261210o",
  "notes": {
-  "nl": "S.S. Lessen: markeringen uit de Bijbel/commentaar komen ook mee in citaten die je plakt of typt.",
-  "en": "S.S. Lessons: highlights from Bible/commentary are carried into quotes you paste or type.",
-  "es": "Lecciones E.S.: los subrayados de Biblia/comentarios se copian a las citas pegadas.",
-  "de": "Sabbatschullektionen: Markierungen werden in eingefügte Zitate übernommen."
+  "nl": "S.S. Lessen: markeringen worden onthouden bij kopiëren uit Bijbel/commentaar en komen mee in het geplakte citaat.",
+  "en": "S.S. Lessons: highlights are remembered when copying from Bible/commentary and carried into the pasted quote.",
+  "es": "Lecciones E.S.: los subrayados se recuerdan al copiar y pasan a la cita pegada.",
+  "de": "Sabbatschullektionen: Markierungen werden beim Kopieren gemerkt und ins eingefügte Zitat übernommen."
  },
  "log": [
+  {
+   "v": "20261210n",
+   "notes": {
+    "nl": "S.S. Lessen: markeringen uit de Bijbel/commentaar komen ook mee in citaten die je plakt of typt.",
+    "en": "S.S. Lessons: highlights from Bible/commentary are carried into quotes you paste or type.",
+    "es": "Lecciones E.S.: los subrayados de Biblia/comentarios se copian a las citas pegadas.",
+    "de": "Sabbatschullektionen: Markierungen werden in eingefügte Zitate übernommen."
+   }
+  },
   {
    "v": "20261210m",
    "notes": {
