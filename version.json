@@ -1,10 +1,10 @@
 {
- "v": "20261210d",
+ "v": "20261210f",
  "notes": {
-  "nl": "S.S. Lessen 2027 (1e helft): Nederlands, Engels en Spaans.",
-  "en": "S.S. Lessons 2027 (1st half): English, Dutch and Spanish.",
-  "es": "Lecciones E.S. 2027 (1.er semestre): español, inglés y neerlandés.",
-  "de": "Sabbatschullektionen 2027 (1. Halbjahr)."
+  "nl": "S.S. Lessen: dagelijkse devocional (Spaans) per dag in de les 2027.",
+  "en": "S.S. Lessons: daily devotional (Spanish) added to each day of the 2027 lessons.",
+  "es": "Lecciones E.S.: devocional diario en cada día de las lecciones 2027.",
+  "de": "Sabbatschullektionen: tägliche Andacht (Spanisch) 2027."
  },
  "log": [
   {
