@@ -1,12 +1,39 @@
 {
- "v": "20261210o",
+ "v": "20261210r",
  "notes": {
-  "nl": "S.S. Lessen: markeringen worden onthouden bij kopiëren uit Bijbel/commentaar en komen mee in het geplakte citaat.",
-  "en": "S.S. Lessons: highlights are remembered when copying from Bible/commentary and carried into the pasted quote.",
-  "es": "Lecciones E.S.: los subrayados se recuerdan al copiar y pasan a la cita pegada.",
-  "de": "Sabbatschullektionen: Markierungen werden beim Kopieren gemerkt und ins eingefügte Zitat übernommen."
+  "nl": "S.S. Lessen: sleeppuntjes zitten nu in het soort-pilletje.",
+  "en": "S.S. Lessons: drag dots merged into the type pill.",
+  "es": "Lecciones E.S.: puntos de arrastre dentro de la etiqueta.",
+  "de": "Sabbatschullektionen: Ziehpunkte in der Typ-Pille."
  },
  "log": [
+  {
+   "v": "20261210q",
+   "notes": {
+    "nl": "S.S. Lessen: soort-pilletje in dezelfde stijl als de sleepgreep; Bijbel = blauw, EGW = wit, eigen = geel.",
+    "en": "S.S. Lessons: note type pill styled like the split handle.",
+    "es": "Lecciones E.S.: etiqueta de tipo con el estilo del asa divisoria.",
+    "de": "Sabbatschullektionen: Typ-Pille im Stil des Trenngriffs."
+   }
+  },
+  {
+   "v": "20261210p",
+   "notes": {
+    "nl": "S.S. Lessen: pilletje rechtsboven bij elke opmerking om het soort te kiezen (Bijbel = blauw, EGW = wit, eigen = geel).",
+    "en": "S.S. Lessons: type pill on every note (Bible = blue, EGW = white, mine = yellow).",
+    "es": "Lecciones E.S.: etiqueta de tipo en cada nota (Biblia azul, EGW blanco, mía amarillo).",
+    "de": "Sabbatschullektionen: Typ-Pille pro Notiz (Bibel blau, EGW weiß, eigene gelb)."
+   }
+  },
+  {
+   "v": "20261210o",
+   "notes": {
+    "nl": "S.S. Lessen: markeringen worden onthouden bij kopiëren uit Bijbel/commentaar en komen mee in het geplakte citaat.",
+    "en": "S.S. Lessons: highlights are remembered when copying from Bible/commentary and carried into the pasted quote.",
+    "es": "Lecciones E.S.: los subrayados se recuerdan al copiar y pasan a la cita pegada.",
+    "de": "Sabbatschullektionen: Markierungen werden beim Kopieren gemerkt und ins eingefügte Zitat übernommen."
+   }
+  },
   {
    "v": "20261210n",
    "notes": {

@@ -20693,7 +20693,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261210o';
+var BUILD='20261210r';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -20977,6 +20977,21 @@ function addPlus(parent,key){
  b.onclick=function(){parent.classList.add('ls-hasn');openForm(parent,key,b,null);};
  parent.appendChild(b);
 }
+(function(){var stl=document.createElement('style');stl.id='ss-tp-style';stl.textContent='#lessonMode .ls-ncard{padding:0!important;overflow:hidden}#lessonMode .ls-ncard>*{padding:32px 14px 10px!important}#lessonMode .ls-ncard>*+*:before{left:14px!important;right:14px!important}#lessonMode .ls-ncard .ls-acts{top:7px!important;right:10px!important}#lessonMode .ls-ncard .ls-txt,#lessonMode .ls-ncard .ls-src,#lessonMode .ls-ncard .ls-ref,#lessonMode .ls-ncard .ls-gtag{padding-right:0!important}#lessonMode .ls-ncard>.ls-t-b{background:#e6f0fc!important}#lessonMode .ls-ncard>.ls-t-o{background:#fff4b8!important}#lessonMode .ls-ncard>.ls-t-e{background:#fff!important}#lessonMode .ls-tp{position:absolute;right:34px;top:4px;display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px 0 10px;border-radius:11px;border:2.5px solid #fff;background:#62c1b9;color:#fff;box-shadow:0 1px 5px rgba(0,0,0,.25);font-size:10.5px;font-weight:800;letter-spacing:.3px;box-sizing:content-box;cursor:pointer;font-family:inherit;-webkit-user-select:none;user-select:none;z-index:2}#lessonMode .ls-tp i{display:none}#lessonMode .ls-tpg{display:inline-flex;align-items:center;margin:-8px 1px -8px -4px;padding:8px 5px 8px 4px;cursor:grab;touch-action:none}#lessonMode .ls-tpg svg{display:block}#lessonMode .ls-tp:after{content:"\\25BE";font-size:9px;opacity:.85}.ls-tpm{position:fixed;z-index:2147483600;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:5px;min-width:170px}.ls-tpm button{display:flex;align-items:center;gap:9px;width:100%;border:none;background:none;padding:9px 10px;border-radius:8px;font-size:13.5px;font-weight:600;color:#1b2b33;cursor:pointer;font-family:inherit;text-align:left}.ls-tpm button:active,.ls-tpm button.on{background:#eef3f2}.ls-tpm i{width:13px;height:13px;border-radius:7px;border:1px solid rgba(0,0,0,.2);flex:none}';document.head.appendChild(stl);})();
+var LS_TP={b:{c:'#e6f0fc',d:'#5b9be0',s:{nl:'Bijbel',es:'Biblia',en:'Bible',de:'Bibel'},l:{nl:'Bijbeltekst',es:'Texto bíblico',en:'Bible text',de:'Bibeltext'}},e:{c:'#ffffff',d:'#ffffff',s:{nl:'EGW',es:'EGW',en:'EGW',de:'EGW'},l:{nl:'EGW-commentaar',es:'Comentario EGW',en:'EGW commentary',de:'EGW-Kommentar'}},o:{c:'#fff4b8',d:'#f0c928',s:{nl:'Eigen',es:'Mía',en:'Mine',de:'Eigene'},l:{nl:'Eigen aantekening',es:'Mi nota',en:'My note',de:'Eigene Notiz'}}};
+function lsNoteType(n){if(n.t&&LS_TP[n.t])return n.t;return n.k==='v'?'b':(n.k==='c'?'o':'e');}
+function lsTpMenu(btn,n,key,idx){
+ var o=ge2('lsTpm');if(o){o.remove();}
+ var m=mkEl('div','ls-tpm');m.id='lsTpm';var cur0=lsNoteType(n);
+ ['b','e','o'].forEach(function(t){
+  var b=mkEl('button',t===cur0?'on':null);var i=mkEl('i');i.style.background=LS_TP[t].c;b.appendChild(i);b.appendChild(document.createTextNode(LS_TP[t].l[LANG]||LS_TP[t].l.en));
+  b.onclick=function(ev){ev.stopPropagation();n.t=t;m.remove();lsSave();renderLesson();};m.appendChild(b);
+ });
+ document.documentElement.appendChild(m);
+ var r=btn.getBoundingClientRect(),W=window.innerWidth,H=window.innerHeight,mw=m.offsetWidth,mh=m.offsetHeight;
+ m.style.left=Math.max(8,Math.min(W-mw-8,r.right-mw))+'px';m.style.top=(r.bottom+mh+8>H?Math.max(8,r.top-mh-4):r.bottom+4)+'px';
+ setTimeout(function(){document.addEventListener('pointerdown',function h(e){if(!m.contains(e.target)){m.remove();}document.removeEventListener('pointerdown',h,true);},true);},0);
+}
 function noteEl(key,n,idx){
  var kind=n.k;
  var w=mkEl('div',kind==='v'||kind==='g'?'ls-added':'ls-note'+(kind==='q'?' q':''));
@@ -20985,10 +21000,14 @@ function noteEl(key,n,idx){
  if(kind==='g'&&n.lbl)w.appendChild(mkEl('div','ls-gtag',(n.title?n.title+' · ':'')+n.lbl));
  var tx=mkEl('div','ls-txt'+(kind==='g'?' ls-gq':''));tx.dataset.k=key+'#n'+idx;tx.textContent=n.x;tx._t=n.x;w.appendChild(tx);
  if((kind==='q'||kind==='g')&&n.src)w.appendChild(mkEl('div','ls-src',n.src));
+ var tp0=lsNoteType(n);w.classList.add('ls-t-'+tp0);
+ var tpb=mkEl('button','ls-tp');tpb.type='button';var tpi=mkEl('i');tpi.style.background=LS_TP[tp0].c;tpb.appendChild(tpi);tpb.appendChild(document.createTextNode(LS_TP[tp0].s[LANG]||LS_TP[tp0].s.en));
+ var gp=mkEl('span','ls-tpg');gp.title={nl:'Slepen om te verplaatsen',es:'Arrastrar para mover',en:'Drag to move',de:'Ziehen zum Verschieben'}[LANG]||'Drag to move';gp.innerHTML='<svg width="7" height="13" viewBox="0 0 7 13" fill="#fff"><circle cx="1.4" cy="2" r="1"/><circle cx="5.6" cy="2" r="1"/><circle cx="1.4" cy="6.5" r="1"/><circle cx="5.6" cy="6.5" r="1"/><circle cx="1.4" cy="11" r="1"/><circle cx="5.6" cy="11" r="1"/></svg>';tpb.insertBefore(gp,tpb.firstChild);
+ tpb.addEventListener('pointerdown',function(e){e.stopPropagation();if(e.target.closest&&e.target.closest('.ls-tpg')){tpb._g=1;lsDragStart(key,idx,e,w);}});tpb.onclick=function(e){e.stopPropagation();if(tpb._g){tpb._g=0;return;}lsTpMenu(tpb,n,key,idx);};w.appendChild(tpb);
  var a=mkEl('div','ls-acts');
  if(kind==='c'||kind==='q'){tx.style.cursor='text';tx.addEventListener('click',function(){var g=window.getSelection();if(g&&g.toString())return;openForm(w.parentNode,key,w,idx);});}
  var mv=mkEl('button','ls-grab');mv.title={nl:'Slepen om te verplaatsen',es:'Arrastrar para mover',en:'Drag to move',de:'Ziehen zum Verschieben'}[LANG]||'Drag to move';
- mv.innerHTML='<svg width="10" height="16" viewBox="0 0 10 16" fill="currentColor"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></svg>';mv.addEventListener('pointerdown',function(ev){lsDragStart(key,idx,ev,w);});a.appendChild(mv);
+ mv.innerHTML='<svg width="10" height="16" viewBox="0 0 10 16" fill="currentColor"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></svg>';mv.addEventListener('pointerdown',function(ev){lsDragStart(key,idx,ev,w);});
  var x=mkEl('button',null,'✕');x.onclick=function(){lsConfirm(T('del'),function(){var d=ls_data(pack.id);d.notes[key].splice(idx,1);if(!d.notes[key].length)delete d.notes[key];lsSave();renderLesson();});};
  a.appendChild(x);w.appendChild(a);
  setTimeout(function(){paintEl(tx);},0);
