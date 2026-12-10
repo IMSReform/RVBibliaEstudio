@@ -20684,7 +20684,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261210a';
+var BUILD='20261210c';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -20738,7 +20738,7 @@ window.checkForUpdate=check;
 </script>
 <script id="ss-script">
 (function(){
-var LS_PACKS=[{id:'2027h1',year:2027,file:'ss_2027h1',name:{en:'Sabbath School — 2027, 1st half',nl:'Sabbatschool — 2027, 1e helft',es:'Escuela Sabática — 2027, 1.er semestre'}},{id:'2026h2',year:2026,file:'ss_2026h2',name:{en:'Sabbath School — 2026, 2nd half',nl:'Sabbatschool — 2026, 2e helft',es:'Escuela Sabática — 2026, 2.º semestre'}},{id:'2026h1',year:2026,file:'ss_2026h1',name:{en:'Sabbath School — 2026, 1st half',nl:'Sabbatschool — 2026, 1e helft',es:'Escuela Sabática — 2026, 1.er semestre'}}];
+var LS_PACKS=[{id:'2026h1',year:2026,file:'ss_2026h1',name:{en:'Sabbath School — 2026, 1st half',nl:'Sabbatschool — 2026, 1e helft',es:'Escuela Sabática — 2026, 1.er semestre'}},{id:'2026h2',year:2026,file:'ss_2026h2',name:{en:'Sabbath School — 2026, 2nd half',nl:'Sabbatschool — 2026, 2e helft',es:'Escuela Sabática — 2026, 2.º semestre'}},{id:'2027h1',year:2027,file:'ss_2027h1',name:{en:'Sabbath School — 2027, 1st half',nl:'Sabbatschool — 2027, 1e helft',es:'Escuela Sabática — 2027, 1.er semestre'}}];
 var LS_HL={y:'rgba(255,213,0,.5)',g:'rgba(34,163,154,.38)',b:'rgba(30,120,220,.32)',p:'rgba(208,64,160,.32)',r:'rgba(224,48,60,.32)'};function lsHLc(c){if(LS_HL[c])return LS_HL[c];var h=(c||'').replace('#','');if(h.length===6)return 'rgba('+parseInt(h.slice(0,2),16)+','+parseInt(h.slice(2,4),16)+','+parseInt(h.slice(4,6),16)+',.4)';return 'transparent';}
 var LS_UL={y:'#d9a400',g:'#1d9e75',b:'#1e78dc',p:'#d040a0',r:'#e0303c'};
 var LS_S={
@@ -21098,7 +21098,7 @@ function buildLib(){
  if(LS_PACKS.length>1){
   b.appendChild(mkEl('div','ls-lib-s','📁 '+T('library')));
   var years={};LS_PACKS.forEach(function(x){(years[x.year]=years[x.year]||[]).push(x);});
-  Object.keys(years).sort(function(a,b2){return b2-a;}).forEach(function(y){
+  Object.keys(years).sort(function(a,b2){return a-b2;}).forEach(function(y){
    b.appendChild(mkEl('div','ls-lib-y',y));
    years[y].forEach(function(x){var r=mkEl('div','ls-lib-p'+(x.id===pack.id?' on':''),x.name[LANG]||x.name.en);r.onclick=function(){if(x.id!==pack.id){libOpen=true;lsOpenPack(x,true);}};b.appendChild(r);});
   });
@@ -21559,7 +21559,7 @@ function lsShowLib(){
  ge2('lsPickList').style.display='none';
  var box=ge2('lsContent');box.innerHTML='';
  var years={};LS_PACKS.forEach(function(x){(years[x.year]=years[x.year]||[]).push(x);});
- Object.keys(years).sort(function(a,b){return b-a;}).forEach(function(y){
+ Object.keys(years).sort(function(a,b){return a-b;}).forEach(function(y){
   box.appendChild(mkEl('div','ls-fy',y));
   years[y].forEach(function(x){
    var w=mkEl('div','ls-lib ls-fold'),h=mkEl('button','ls-lib-h');
