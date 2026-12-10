@@ -6044,7 +6044,7 @@ function toggleAC(vi,bi,ci,txt){
  if(document.body.classList.contains('study-open')){_studyPopupId='vac';var _vs=ge('sheet-vac');if(_vs)_vs.classList.add('study-popup');var _vb=ge('studyPopupBackdrop');if(_vb)_vb.classList.add('on');}
  var t=ge('vacTitle');if(t)t.textContent=locBookName(bi)+' '+(ci+1)+':'+(vi+1);
  var body=ge('vacBody');
- if(body){body.innerHTML='';buildAC(body,vi,bi,ci,txt);}
+ if(body){body.innerHTML='';buildAC(body,vi,bi,ci,txt);body.scrollTop=0;}
  var sh=ge('sheet-vac');if(sh)sh.classList.add('open');
  var bd=ge('sheetBackdrop');if(bd)bd.classList.add('on');
  positionVacNear(vi);
