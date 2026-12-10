@@ -1,12 +1,39 @@
 {
- "v": "20261210t",
+ "v": "20261210w",
  "notes": {
-  "nl": "S.S. Lessen: soort-tabje zit onderaan elke notitie, rustend op de lijn.",
-  "en": "S.S. Lessons: type tab sits at the bottom of each note, resting on the line.",
-  "es": "Lecciones E.S.: pestaña de tipo al pie de cada nota, sobre la línea.",
-  "de": "Sabbatschullektionen: Typ-Reiter unten an jeder Notiz."
+  "nl": "S.S. Lessen: zoeken in de les werkt weer (bleef op \"…\" staan).",
+  "en": "S.S. Lessons: search inside a lesson works again (was stuck on \"…\").",
+  "es": "Lecciones E.S.: la búsqueda dentro de la lección funciona de nuevo.",
+  "de": "Sabbatschullektionen: Suche in der Lektion funktioniert wieder."
  },
  "log": [
+  {
+   "v": "20261210v",
+   "notes": {
+    "nl": "Studies-presentatie: antwoordopties weer groot en in kaders.",
+    "en": "Studies presenter: answer options large and boxed again.",
+    "es": "Presentación de estudios: opciones de respuesta grandes y con marco.",
+    "de": "Studien-Präsentation: Antwortoptionen wieder groß und umrahmt."
+   }
+  },
+  {
+   "v": "20261210u",
+   "notes": {
+    "nl": "S.S. Lessen: elke notitie is een eigen kaartje met het soort-tabje erbovenop.",
+    "en": "S.S. Lessons: each note is its own card with the type tab on top.",
+    "es": "Lecciones E.S.: cada nota es una tarjeta con su pestaña encima.",
+    "de": "Sabbatschullektionen: jede Notiz eine eigene Karte mit Reiter oben."
+   }
+  },
+  {
+   "v": "20261210t",
+   "notes": {
+    "nl": "S.S. Lessen: soort-tabje zit onderaan elke notitie, rustend op de lijn.",
+    "en": "S.S. Lessons: type tab sits at the bottom of each note, resting on the line.",
+    "es": "Lecciones E.S.: pestaña de tipo al pie de cada nota, sobre la línea.",
+    "de": "Sabbatschullektionen: Typ-Reiter unten an jeder Notiz."
+   }
+  },
   {
    "v": "20261210s",
    "notes": {
