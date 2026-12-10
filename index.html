@@ -7035,7 +7035,17 @@ function vamLinkWord(){
  var bi=vamTarget.bi,ci=vamTarget.ci,vi=vamTarget.vi;
  var verses=getV(bi,ci);
  var fullTxt=(verses&&verses[vi])?verses[vi]:(vamTarget.txt||'');
+ var _qs=null;
+ try{
+ var _off=wordOffsetsFromSelection(bi,ci,vi);
+ var _t=(_selText||'').replace(/^[^\w\u00C0-\u024F]+|[^\w\u00C0-\u024F]+$/g,'');
+ if(_off&&_t){
+ var _lead=(_selText||'').indexOf(_t);
+ _qs={word:_t,start:_off.start+(_lead>0?_lead:0),end:_off.start+(_lead>0?_lead:0)+_t.length};
+ }
+ }catch(e){_qs=null;}
  closeVAM();
+ if(_qs){handleWordPicked(bi,ci,vi,_qs.word,_qs.start,_qs.end);return;}
  showWordPicker(bi,ci,vi,fullTxt);
 }
 function showWordPicker(bi,ci,vi,fullTxt){
@@ -7096,8 +7106,21 @@ function handleWordPicked(bi,ci,vi,word,start,end){
  toast({en:'Pick a different word',nl:'Kies een ander woord',es:'Elige otra palabra'}[LANG]||'Pick a different word');
  return;
  }
- showThreadPicker(picked);
+ var _ex=getWordThreadInfo(_linkPending.bi,_linkPending.ci,_linkPending.vi,_linkPending.word);
+ if(_ex.length){threads_addOne(_ex[0].tid,picked);}
+ else{
+ var _ex2=getWordThreadInfo(picked.bi,picked.ci,picked.vi,picked.word);
+ if(_ex2.length){threads_addOne(_ex2[0].tid,_linkPending);}
+ else createThreadAndLink(null,nextThreadColor(),picked);
  }
+ }
+}
+function threads_addOne(tid,w){
+ var t=getThreads();
+ if(!t[tid])return;
+ t[tid].words.push(w);
+ saveThreads(t);
+ finishLinking();
 }
 function cancelLinking(){
  _linkPending=null;
@@ -18181,7 +18204,7 @@ function addVamBtn(){
  var vp=ge('vamp');if(!vp||ge('vamTopicBtn'))return;
  var first=vp.querySelector('.vam-pill');
  var b=el('button','vam-pill');b.id='vamTopicBtn';b.type='button';b.title=t('addTo');
- b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><line x1="12" y1="10.5" x2="12" y2="15.5"/><line x1="9.5" y1="13" x2="14.5" y2="13"/></svg>';
+ b.innerHTML='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/><line x1="12" y1="1.5" x2="12" y2="10"/><path d="M8 10l4 5 4-5z" fill="currentColor"/></svg>';
  b.onclick=function(e){e.stopPropagation();window.topicAddFromVam();};
  var sep=first&&first.nextElementSibling;
  if(sep&&sep.parentNode===vp)vp.insertBefore(b,sep);else vp.appendChild(b);
@@ -19689,7 +19712,7 @@ function decorateSearch(){
   else if((m=/jumpToSrCm\((\d+)\)/.exec(oc))){var c=_srCm[+m[1]];if(c&&c.bi!=null){var q=quoteOf(c);data={type:'quote',bi:c.bi,ci:c.ci,vi:c.vi,src:q.src,txt:q.txt};}}
   if(!data||!data.txt)return;
   var b=el('button','st2-sradd');b.type='button';b.title=t('added').replace(' ✓','');
-  function paint(){var d=srDup(data);b.classList.toggle('done',d);b.innerHTML=d?'✓':'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><line x1="12" y1="10.5" x2="12" y2="15.5"/><line x1="9.5" y1="13" x2="14.5" y2="13"/></svg>';}
+  function paint(){var d=srDup(data);b.classList.toggle('done',d);b.innerHTML=d?'✓':'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/><line x1="12" y1="1.5" x2="12" y2="10"/><path d="M8 10l4 5 4-5z" fill="currentColor"/></svg>';}
   paint();
   b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();srAdd(JSON.parse(JSON.stringify(data)));paint();});
   it.appendChild(b);
