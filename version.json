@@ -1,12 +1,30 @@
 {
- "v": "20261210j",
+ "v": "20261210l",
  "notes": {
-  "nl": "S.S. Lessen: Nederlandse vertaling van de dagelijkse wijdingen (Ochtend-/Avondwijding) in de les 2027.",
-  "en": "S.S. Lessons: Dutch translation of the daily devotionals added.",
-  "es": "Lecciones E.S.: traducción al neerlandés del devocional diario.",
-  "de": "Sabbatschullektionen: niederländische Übersetzung der täglichen Andachten."
+  "nl": "S.S. Lessen: kortere vertaalnotitie bij de wijdingen.",
+  "en": "S.S. Lessons: shorter translation note on devotionals.",
+  "es": "Lecciones E.S.: nota de traducción más corta.",
+  "de": "Sabbatschullektionen: kürzerer Übersetzungshinweis."
  },
  "log": [
+  {
+   "v": "20261210k",
+   "notes": {
+    "nl": "S.S. Lessen: markeringen (highlight/onderstreping) uit Bijbel en commentaar worden meegenomen bij toevoegen aan de les.",
+    "en": "S.S. Lessons: highlights/underlines from the Bible and commentary are carried over when adding to a lesson.",
+    "es": "Lecciones E.S.: los subrayados y marcas de la Biblia y comentarios se copian al añadirlos a la lección.",
+    "de": "Sabbatschullektionen: Markierungen aus Bibel und Kommentar werden beim Hinzufügen übernommen."
+   }
+  },
+  {
+   "v": "20261210j",
+   "notes": {
+    "nl": "S.S. Lessen: Nederlandse vertaling van de dagelijkse wijdingen (Ochtend-/Avondwijding) in de les 2027.",
+    "en": "S.S. Lessons: Dutch translation of the daily devotionals added.",
+    "es": "Lecciones E.S.: traducción al neerlandés del devocional diario.",
+    "de": "Sabbatschullektionen: niederländische Übersetzung der täglichen Andachten."
+   }
+  },
   {
    "v": "20261210i",
    "notes": {
