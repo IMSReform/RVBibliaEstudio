@@ -20684,7 +20684,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261210c';
+var BUILD='20261210d';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -20829,10 +20829,16 @@ function selInfo(){
  if(lsSel)return lsSel;
  var sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return null;
  var r=sel.getRangeAt(0);var n=r.commonAncestorContainer;n=n.nodeType===3?n.parentNode:n;
- var el=n.closest&&n.closest('.ls-txt[data-k]');if(!el||!ge2('lessonPane').contains(el))return null;
- var pre=document.createRange();pre.selectNodeContents(el);pre.setEnd(r.startContainer,r.startOffset);
- var s=pre.toString().length,e=s+r.toString().length;if(e<=s)return null;
- return {el:el,s:s,e:e,rect:r.getBoundingClientRect()};
+ var el=n.closest&&n.closest('.ls-txt[data-k]'),srcT='';
+ if(!el&&n.closest){var qd=n.closest('.ls-quote');if(qd){el=qd.querySelector('.ls-txt[data-k]');var sd=qd.querySelector('.ls-src');if(sd&&r.endContainer&&(sd.contains(r.endContainer)||qd===r.endContainer))srcT=sd.textContent;}}
+ if(!el||!ge2('lessonPane').contains(el))return null;
+ var fr=document.createRange();fr.selectNodeContents(el);
+ var rs=r.cloneRange();
+ if(rs.compareBoundaryPoints(Range.START_TO_START,fr)<0)rs.setStart(fr.startContainer,fr.startOffset);
+ if(rs.compareBoundaryPoints(Range.END_TO_END,fr)>0)rs.setEnd(fr.endContainer,fr.endOffset);
+ var pre=document.createRange();pre.selectNodeContents(el);pre.setEnd(rs.startContainer,rs.startOffset);
+ var s=pre.toString().length,e=s+rs.toString().length;if(e<=s)return null;
+ return {el:el,s:s,e:e,rect:r.getBoundingClientRect(),src:srcT};
 }
 function lsShowBar(){
  var bar=ge2('lsBar'),si=selInfo();if(!si){bar.style.display='none';return;}
@@ -20851,7 +20857,7 @@ function cutMarks(arr,type,s,e){
 }
 function lsApplyMark(ds,siO){
  var si=siO||selInfo();if(!si)return;
- if(ds.cp){try{navigator.clipboard.writeText(si.el._t.slice(si.s,si.e));toast('\u2713');}catch(e){}window.getSelection().removeAllRanges();ge2('lsBar').style.display='none';return;}
+ if(ds.cp){try{navigator.clipboard.writeText(si.el._t.slice(si.s,si.e)+(si.src?' \u2014 '+si.src:''));toast('\u2713');}catch(e){}window.getSelection().removeAllRanges();ge2('lsBar').style.display='none';return;}
  if(ds.w){var inp=document.createElement('input');inp.type='color';inp.value='#ff8800';inp.style.cssText='position:fixed;opacity:0;pointer-events:none;left:0;top:0';document.documentElement.appendChild(inp);inp.addEventListener('change',function(){lsApplyMark({c:inp.value},si);inp.remove();});inp.click();return;}
  var d=ls_data(pack.id),k=si.el.dataset.k;var arr=d.marks[k]||[];
  if(ds.n){var nm={t:'note',s:si.s,e:si.e,x:''};var rc=si.rect;window.getSelection().removeAllRanges();ge2('lsBar').style.display='none';lsPop(si.el,nm,null,true,rc);return;}
