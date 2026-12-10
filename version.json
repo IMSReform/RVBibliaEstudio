@@ -1,10 +1,10 @@
 {
- "v": "20261209zzs",
+ "v": "20261209zzt",
  "notes": {
-  "nl": "Lessen: schrijfvak zonder binnenste omlijning.",
-  "en": "Lessons: write box without inner outline.",
-  "es": "Lecciones: cuadro de escritura sin borde interior.",
-  "de": "Lektionen: Schreibfeld ohne inneren Rahmen."
+  "nl": "Lessen: zoek-pop-up op iPhone blijft bovenaan het zichtbare scherm (ook met toetsenbord).",
+  "en": "Lessons: search popup on iPhone stays at the top of the visible screen.",
+  "es": "Lecciones: la búsqueda en iPhone se mantiene arriba en la pantalla visible.",
+  "de": "Lektionen: Such-Popup auf dem iPhone bleibt oben im sichtbaren Bereich."
  },
  "log": [
   {
