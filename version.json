@@ -1,10 +1,10 @@
 {
- "v": "20261211b",
+ "v": "20261211c",
  "notes": {
-  "nl": "Nieuw icoon voor 'volg hoofdstuk', commentaar-tabs rustiger, Commentaar in de juiste taal.",
-  "en": "New icon for 'follow chapter', calmer commentary tabs, 'Commentary' in the right language.",
-  "es": "Nuevo icono para 'seguir capítulo', pestañas de comentarios más sobrias, 'Comentarios' en el idioma correcto.",
-  "de": "Neues Symbol für 'Kapitel folgen', ruhigere Kommentar-Tabs, 'Kommentar' in der richtigen Sprache."
+  "nl": "De SSL-les wisselt nu mee als je de taal van de app verandert (zelfde les, andere taal).",
+  "en": "The SSL lesson now switches with the app language (same lesson, other language).",
+  "es": "La lección de ELS cambia ahora con el idioma de la app (misma lección, otro idioma).",
+  "de": "Die SSL-Lektion wechselt jetzt mit der App-Sprache (gleiche Lektion, andere Sprache)."
  },
  "log": [
   {
@@ -345,6 +345,15 @@
     "en": "Commentary in the split screen (EGW, SDA, AI, notes) as continuous text; options in the header; EGW quotes have their own titles; tidier settings.",
     "es": "Comentarios en la pantalla dividida (EGW, SDA, IA, notas) como texto continuo; opciones en el encabezado; las citas de EGW tienen títulos propios; ajustes más ordenados.",
     "de": "Kommentare im Split-Screen (EGW, SDA, KI, Notizen) als Fließtext; Optionen in der Kopfzeile; EGW-Zitate haben eigene Titel; übersichtlichere Einstellungen."
+   }
+  },
+  {
+   "v": "20261211b",
+   "notes": {
+    "nl": "Nieuw icoon voor 'volg hoofdstuk', commentaar-tabs rustiger, Commentaar in de juiste taal.",
+    "en": "New icon for 'follow chapter', calmer commentary tabs, 'Commentary' in the right language.",
+    "es": "Nuevo icono para 'seguir capítulo', pestañas de comentarios más sobrias, 'Comentarios' en el idioma correcto.",
+    "de": "Neues Symbol für 'Kapitel folgen', ruhigere Kommentar-Tabs, 'Kommentar' in der richtigen Sprache."
    }
   }
  ]
