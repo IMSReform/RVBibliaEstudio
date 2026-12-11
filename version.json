@@ -1,10 +1,10 @@
 {
- "v": "20261211a",
+ "v": "20261211b",
  "notes": {
-  "nl": "Commentaar in de splitscreen (EGW, SDA, AI, notities) als doorlopende tekst; opties in de header; EGW-citaten hebben eigen titels; instellingen overzichtelijker.",
-  "en": "Commentary in the split screen (EGW, SDA, AI, notes) as continuous text; options in the header; EGW quotes have their own titles; tidier settings.",
-  "es": "Comentarios en la pantalla dividida (EGW, SDA, IA, notas) como texto continuo; opciones en el encabezado; las citas de EGW tienen títulos propios; ajustes más ordenados.",
-  "de": "Kommentare im Split-Screen (EGW, SDA, KI, Notizen) als Fließtext; Optionen in der Kopfzeile; EGW-Zitate haben eigene Titel; übersichtlichere Einstellungen."
+  "nl": "Nieuw icoon voor 'volg hoofdstuk', commentaar-tabs rustiger, Commentaar in de juiste taal.",
+  "en": "New icon for 'follow chapter', calmer commentary tabs, 'Commentary' in the right language.",
+  "es": "Nuevo icono para 'seguir capítulo', pestañas de comentarios más sobrias, 'Comentarios' en el idioma correcto.",
+  "de": "Neues Symbol für 'Kapitel folgen', ruhigere Kommentar-Tabs, 'Kommentar' in der richtigen Sprache."
  },
  "log": [
   {
@@ -336,6 +336,15 @@
     "en": "Pencil support in the SSL, the SSL remembers your lesson, Serif/Sans-serif font and a split-screen button option in settings.",
     "es": "Lápiz en la ELS, la ELS recuerda tu lección, tipo de letra Serif/Sans-serif y opción del botón de pantalla dividida en los ajustes.",
     "de": "Stift in der SSL, die SSL merkt sich deine Lektion, Schriftart Serif/Sans-serif und Option für die Split-Screen-Taste in den Einstellungen."
+   }
+  },
+  {
+   "v": "20261211a",
+   "notes": {
+    "nl": "Commentaar in de splitscreen (EGW, SDA, AI, notities) als doorlopende tekst; opties in de header; EGW-citaten hebben eigen titels; instellingen overzichtelijker.",
+    "en": "Commentary in the split screen (EGW, SDA, AI, notes) as continuous text; options in the header; EGW quotes have their own titles; tidier settings.",
+    "es": "Comentarios en la pantalla dividida (EGW, SDA, IA, notas) como texto continuo; opciones en el encabezado; las citas de EGW tienen títulos propios; ajustes más ordenados.",
+    "de": "Kommentare im Split-Screen (EGW, SDA, KI, Notizen) als Fließtext; Optionen in der Kopfzeile; EGW-Zitate haben eigene Titel; übersichtlichere Einstellungen."
    }
   }
  ]
