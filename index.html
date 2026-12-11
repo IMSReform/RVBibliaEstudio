@@ -991,6 +991,9 @@ body.dark .split-pane-trans{
 }
 .split-pane-ref{display:none}
 .split-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:20px;background:var(--paper2);will-change:scroll-position}
+/*SPLITBG: achtergronden omgedraaid bij splitscreen; verwijder deze 2 regels om terug te draaien*/
+body.split-on:not(.dark) .chapter-scroll{background:var(--paper2)}
+body.split-on:not(.dark) .split-scroll{background:var(--paper)}
 body.dark .split-trans-menu{background:rgba(28,68,82,.92);border-color:rgba(255,255,255,.12)}
 .split-trans-menu{
  position:fixed;
@@ -1586,10 +1589,10 @@ function _bootSplashDone(){var w=Math.max(0,1100-(Date.now()-window._bootT0));se
  <div id="splitFollowKnob" style="position:absolute;top:3px;left:19px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s"></div>
  </button>
  </div>
- <!-- Scroll sync (chain link) toggle -->
+ <!-- Scroll sync (lock) toggle -->
  <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 12px 8px;border-top:1px solid rgba(0,0,0,.06)">
  <span style="font-size:10px;font-weight:600;color:var(--ink2);display:flex;align-items:center;gap:5px">
- <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+ <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
  Lock scrolling together
  </span>
  <button id="splitSyncMenuBtn" onclick="toggleSplitSync()" style="width:38px;height:20px;border-radius:10px;border:none;cursor:pointer;position:relative;background:var(--teal2);transition:background .15s;flex-shrink:0">
@@ -17348,6 +17351,27 @@ function wide(){try{return _splitWide();}catch(e){return innerWidth>=1100;}}
 
 var tbs=g('tbarScroll');
 if(tbs&&!g('hdrRefR')){var rb=document.createElement('button');rb.id='hdrRefR';rb.type='button';tbs.appendChild(rb);}
+(function(){
+ var R0=g('hdrRefR');if(!R0||g('hdrOptWrap'))return;
+ var w=document.createElement('span');w.id='hdrOptWrap';
+ var ic={
+  follow:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.2-6-10a6 6 0 0 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>',
+  lock:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  unlock:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-2"/></svg>'};
+ function mkb(id,html,fn,title){var b=document.createElement('button');b.id=id;b.type='button';b.className='hdr-opt';b.innerHTML=html;b.title=title;b.onclick=function(e){e.stopPropagation();try{fn();}catch(er){}try{window._hdrOptSync();}catch(er){}};w.appendChild(b);return b;}
+ mkb('hdrOptFollow',ic.follow,function(){toggleSplitFollow();},'Follow main chapter');
+ mkb('hdrOptLock',ic.lock,function(){toggleSplitSync();},'Scroll together');
+ mkb('hdrOptS','<b style="font:800 14px Gilroy,sans-serif">S</b>',function(){toggleSplitStrongs();},"Strong's");
+ R0.after(w);
+ window._hdrOptSync=function(){
+  var f=g('hdrOptFollow'),l=g('hdrOptLock'),st=g('hdrOptS');if(!f)return;
+  var fol=SPLIT_BI<0;f.style.opacity=fol?'1':'.4';
+  var mb=g('splitSyncMenuBtn');var on=mb?(mb.style.background||'').indexOf('teal')>=0:!!splitSyncOn;l.style.opacity=on?'1':'.4';l.innerHTML=on?ic.lock:ic.unlock;
+  var t=SPLIT_TRANS,ok=(t==='kjv'||t==='rvr1960'||t==='orig');st.style.display=ok?'':'none';st.style.opacity=SPLIT_STRONGS?'1':'.4';
+ };
+ var css=document.createElement('style');css.textContent='#hdrOptWrap{display:none;align-items:center;flex-shrink:0}body.split-wide #hdrOptWrap{display:flex}.hdr-opt{background:none;border:none;color:#fff;width:30px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;opacity:.4}';
+ document.head.appendChild(css);
+})();
 function layout(){
  var on=false;try{on=!!splitActive;}catch(e){}
  document.body.classList.toggle('split-on',on);
@@ -17357,6 +17381,7 @@ function layout(){
  var t=(typeof SPLIT_TRANS!=='undefined')?SPLIT_TRANS:'kjv';
  var lbl=(LANG[t]?LANG[t]+' · ':(t==='cmnt'?(LANG_UI()==='es'?'Comentarios · ':'Commentary · '):' · '))+short(t);
  var pill=g('splitTransLbl');if(pill&&pill.textContent!==lbl)pill.textContent=lbl;
+ try{window._hdrOptSync&&window._hdrOptSync();}catch(e){}
  var R=g('hdrRefR');
  if(R){var sr=g('splitRef');R.innerHTML=(sr?sr.textContent:'')+' <small>'+lbl+' ▾</small>';}
 }
