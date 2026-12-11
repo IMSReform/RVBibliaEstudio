@@ -12435,6 +12435,7 @@ var TRANS_LABELS={
  orig:{name:'Original Texts',short:'Orig',sub:'Hebrew OT • Greek NT'},
  cmnt:{name:'Commentary',short:'Comm.',sub:'EGW • SDA • AI • Notes'}
 };
+Object.defineProperty(TRANS_LABELS.cmnt,'name',{enumerable:true,get:function(){var l=(typeof LANG!=='undefined')?LANG:'en';return l==='es'?'Comentarios':l==='nl'?'Commentaar':l==='de'?'Kommentar':'Commentary';}});
 
 function _splitWide(){return window.innerWidth>=1100||(window.innerWidth>window.innerHeight&&window.innerWidth>=560);}
 function _ensureSplitClose(){
@@ -12857,11 +12858,11 @@ function setSplitCmntSrc(x){_splitCmntSrc=x;var m=ge('splitTransMenu');if(m)m.st
 function renderSplitCmnt(vDiv,bi,ci){
  var lab=ge('splitCmntOpt');if(lab)lab.textContent=_X('Commentary','Comentarios');
  var tabs=[['egw','EGW'],['sda','SDA'],['ai','AI'],['notes',_X('My Notes','Mis notas')]];
- var bar=mk('div','');bar.style.cssText='position:sticky;top:0;z-index:3;display:flex;gap:6px;padding:8px 12px;background:var(--paper);border-bottom:1px solid var(--paper3)';
+ var bar=mk('div','');bar.style.cssText='position:sticky;top:0;z-index:3;display:flex;padding:0 12px;background:var(--paper);border-bottom:1px solid var(--paper3)';
  tabs.forEach(function(t){
  var b=mk('button','');b.textContent=t[1];
  var on=_splitCmntSrc===t[0];
- b.style.cssText='flex:1;padding:6px 8px;border-radius:16px;border:1px solid '+(on?'var(--teal2)':'var(--paper3)')+';background:'+(on?'var(--teal2)':'transparent')+';color:'+(on?'#fff':'var(--ink2)')+';font-size:12px;font-weight:700;cursor:pointer;font-family:Gilroy,sans-serif';
+ b.style.cssText='flex:1;padding:12px 4px 10px;border:none;border-bottom:2px solid '+(on?'var(--teal2)':'transparent')+';margin-bottom:-1px;background:none;color:'+(on?'var(--teal2)':'var(--ink3)')+';font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;font-family:Gilroy,sans-serif';
  b.onclick=function(){setSplitCmntSrc(t[0]);};
  bar.appendChild(b);
  });
