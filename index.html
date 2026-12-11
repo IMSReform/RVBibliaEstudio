@@ -20935,7 +20935,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261212m';
+var BUILD='20261212n';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -22548,6 +22548,31 @@ function apply(){
 var oc=window.renderChapter;
 if(typeof oc==='function'&&!oc._mc){var nr=function(){var r=oc.apply(this,arguments);try{if(src)setTimeout(function(){render();ch.scrollTop=0;},0);}catch(e){}return r;};nr._mc=1;try{renderChapter=nr;}catch(e){}window.renderChapter=nr;}
 if(src)setTimeout(apply,400);
+})();</script>
+<script>/*PALMBAR*/(function(){
+var penT=0,penDown=false;
+function pen(e){if(e.pointerType==='pen'){penT=Date.now();if(e.type==='pointerdown')penDown=true;if(e.type==='pointerup'||e.type==='pointercancel')penDown=false;}}
+['pointerdown','pointermove','pointerup','pointercancel','pointerover','pointerenter'].forEach(function(t){document.addEventListener(t,pen,true);});
+function inBar(e){var t=e.target;return t&&t.closest&&t.closest('#lsInkBar');}
+function block(e){
+ if(!inBar(e))return;
+ if(e.pointerType==='touch'){
+  var big=(e.width>34||e.height>34);
+  if(penDown||Date.now()-penT<7000||big){e.preventDefault();e.stopImmediatePropagation();return;}
+ }
+}
+['pointerdown','pointermove','pointerup','pointercancel','click','mousedown','mouseup'].forEach(function(t){document.addEventListener(t,function(e){
+ if(!inBar(e))return;
+ if(t==='click'||t==='mousedown'||t==='mouseup'){if(penDown||Date.now()-penT<7000){if(e.pointerType==='pen'||e.pointerType==='mouse'){return;}
+   // mouse-compat events after a pen tap carry no pointerType; allow if the pen itself touched the bar in the last 400ms
+   if(window._barPenTap&&Date.now()-window._barPenTap<500)return;
+   e.preventDefault();e.stopImmediatePropagation();}return;}
+ if(t==='pointerdown'&&e.pointerType==='pen')window._barPenTap=Date.now();
+ block(e);},{capture:true,passive:false});});
+['touchstart','touchmove','touchend'].forEach(function(t){document.addEventListener(t,function(e){
+ if(!inBar(e))return;var c=e.changedTouches&&e.changedTouches[0];if(c&&c.touchType==='stylus')return;
+ if(penDown||Date.now()-penT<7000||(c&&(c.radiusX>17||c.radiusY>17))){if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();}
+},{capture:true,passive:false});});
 })();</script>
 </body>
 </html>

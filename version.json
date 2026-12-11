@@ -1,10 +1,10 @@
 {
- "v": "20261212m",
+ "v": "20261212n",
  "notes": {
-  "nl": "Commentaar in hoofdscherm (header-knop)",
-  "en": "Commentary in main screen (header button)",
-  "es": "Comentarios en pantalla principal",
-  "de": "Kommentar im Hauptbildschirm"
+  "nl": "Pen-balk reageert niet meer op je hand tijdens het schrijven",
+  "en": "Pen bar ignores your palm while writing",
+  "es": "La barra del lápiz ignora la palma al escribir",
+  "de": "Stiftleiste ignoriert die Handfläche beim Schreiben"
  },
  "log": [
   {
