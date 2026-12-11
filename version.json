@@ -1,10 +1,10 @@
 {
- "v": "20261212h",
+ "v": "20261212i",
  "notes": {
-  "nl": "Gesplitst scherm: de EGW/SDA/AI/Notities-balk is weg; kies de bron in het pil-menu (dunne scheidingslijn zoals vroeger).",
-  "en": "Split screen: EGW/SDA/AI/Notes bar removed; pick the source in the pill menu (thin divider again).",
-  "es": "Pantalla dividida: se quita la barra EGW/SDA/AI/Notas; elige en el menú.",
-  "de": "Split: Leiste entfernt, Quelle im Menü wählen."
+  "nl": "SDA-commentaar en intro van de oudere OT-boeken netjes opnieuw opgemaakt (geen harde regelafbrekingen meer).",
+  "en": "SDA commentary and intros of the earlier OT books reformatted (no more hard line breaks).",
+  "es": "Comentario e introducciones reformateados (sin saltos de línea duros).",
+  "de": "Kommentar und Einleitungen neu formatiert (keine harten Zeilenumbrüche)."
  },
  "log": [
   {
@@ -633,6 +633,15 @@
     "en": "Maps open only over the main pane in split view (iPad); over the Bible side with study/Sabbath School; full screen on iPhone.",
     "es": "Los mapas se abren solo sobre el panel principal en pantalla dividida (iPad).",
     "de": "Karten öffnen nur über dem Hauptbereich (iPad)."
+   }
+  },
+  {
+   "v": "20261212h",
+   "notes": {
+    "nl": "Gesplitst scherm: de EGW/SDA/AI/Notities-balk is weg; kies de bron in het pil-menu (dunne scheidingslijn zoals vroeger).",
+    "en": "Split screen: EGW/SDA/AI/Notes bar removed; pick the source in the pill menu (thin divider again).",
+    "es": "Pantalla dividida: se quita la barra EGW/SDA/AI/Notas; elige en el menú.",
+    "de": "Split: Leiste entfernt, Quelle im Menü wählen."
    }
   }
  ]
