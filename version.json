@@ -1,10 +1,10 @@
 {
- "v": "20261211u",
+ "v": "20261211v",
  "notes": {
-  "nl": "Correctie: commentaar en intro van Psalmen, Hooglied, Jesaja, Jeremia, Klaagliederen en Ezechiël stonden op de verkeerde plek; nu goed. Nieuw Psalmen-overzicht.",
-  "en": "Fix: Psalms, Isaiah, Jeremiah, Lamentations, Ezekiel data now under the correct books; new Psalms outline.",
-  "es": "Corrección de libros (Salmos, Isaías, Jeremías, Lamentaciones, Ezequiel); nuevo esquema de Salmos.",
-  "de": "Korrektur der Buchzuordnung; neue Psalmen-Übersicht."
+  "nl": "iPad: kop en navigatiebalk blijven zichtbaar bij Sabbatschool in splitscreen.",
+  "en": "iPad: header and nav bar stay visible with Sabbath School in split view.",
+  "es": "iPad: encabezado y barra siempre visibles con Escuela Sabática en pantalla dividida.",
+  "de": "iPad: Kopf- und Navigationsleiste bleiben sichtbar."
  },
  "log": [
   {
@@ -516,6 +516,15 @@
     "en": "\"My notes\" renamed \"Notes\".",
     "es": "\"Mis notas\" ahora \"Notas\".",
     "de": "\"Meine Notizen\" heißt jetzt \"Notizen\"."
+   }
+  },
+  {
+   "v": "20261211u",
+   "notes": {
+    "nl": "Correctie: commentaar en intro van Psalmen, Hooglied, Jesaja, Jeremia, Klaagliederen en Ezechiël stonden op de verkeerde plek; nu goed. Nieuw Psalmen-overzicht.",
+    "en": "Fix: Psalms, Isaiah, Jeremiah, Lamentations, Ezekiel data now under the correct books; new Psalms outline.",
+    "es": "Corrección de libros (Salmos, Isaías, Jeremías, Lamentaciones, Ezequiel); nuevo esquema de Salmos.",
+    "de": "Korrektur der Buchzuordnung; neue Psalmen-Übersicht."
    }
   }
  ]
