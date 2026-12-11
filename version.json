@@ -1,10 +1,10 @@
 {
- "v": "20261212j",
+ "v": "20261212m",
  "notes": {
-  "nl": "Notitie-popup (Sabbatschool) blijft binnen het scherm bij lange tekst, ook met toetsenbord.",
-  "en": "Note popup stays on screen with long text, also with the keyboard.",
-  "es": "La nota emergente se mantiene en pantalla con textos largos.",
-  "de": "Notiz-Popup bleibt bei langem Text im Bild."
+  "nl": "Commentaar in hoofdscherm (header-knop)",
+  "en": "Commentary in main screen (header button)",
+  "es": "Comentarios en pantalla principal",
+  "de": "Kommentar im Hauptbildschirm"
  },
  "log": [
   {
@@ -651,6 +651,24 @@
     "en": "SDA commentary and intros of the earlier OT books reformatted (no more hard line breaks).",
     "es": "Comentario e introducciones reformateados (sin saltos de línea duros).",
     "de": "Kommentar und Einleitungen neu formatiert (keine harten Zeilenumbrüche)."
+   }
+  },
+  {
+   "v": "20261212j",
+   "notes": {
+    "nl": "Notitie-popup (Sabbatschool) blijft binnen het scherm bij lange tekst, ook met toetsenbord.",
+    "en": "Note popup stays on screen with long text, also with the keyboard.",
+    "es": "La nota emergente se mantiene en pantalla con textos largos.",
+    "de": "Notiz-Popup bleibt bei langem Text im Bild."
+   }
+  },
+  {
+   "v": "20261212k",
+   "notes": {
+    "nl": "Marge/zoom werkt alleen in de les zelf; de mappenlijst schuift niet meer opzij.",
+    "en": "Margin/zoom only applies inside the lesson; the folders list no longer shifts.",
+    "es": "Margen/zoom solo dentro de la lección.",
+    "de": "Rand/Zoom nur in der Lektion."
    }
   }
  ]

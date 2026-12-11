@@ -20935,7 +20935,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261212j';
+var BUILD='20261212m';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -21454,6 +21454,7 @@ function lsPinchInit(){var pn=ge2('lessonPane');if(!pn||pn._pz)return;pn._pz=1;v
  pn.addEventListener('touchend',end,{passive:true});pn.addEventListener('touchcancel',end,{passive:true});}
 function lsMgApply(){var b=ge2('lsContent'),pn=ge2('lessonPane');if(!b||!pn)return;
  b.style.width='';b.style.marginLeft='';b.style.marginRight='';b.style.marginBottom='';b.style.transform='';b.style.transformOrigin='';
+ if(lsView!=='lesson'){pn.style.overflowX='';b._mgOn=false;return;}
  var k=lsInk.z||1,on=!!lsInk.mg;
  if(on||k!==1){var w=b.offsetWidth,M=on?Math.round(pn.clientWidth*0.42):0;
   b.style.width=w+'px';if(on){b.style.marginLeft=M+'px';b.style.marginRight=M+'px';}
@@ -21463,6 +21464,10 @@ function lsMgApply(){var b=ge2('lsContent'),pn=ge2('lessonPane');if(!b||!pn)retu
  }else{pn.style.overflowX='';pn.scrollLeft=0;}
  b._mgOn=on;
  try{lsInkDraw();}catch(e){}}
+function lsViewSync(){var b=ge2('lsContent'),pn=ge2('lessonPane');if(!b||!pn||lsInk._sy)return;var want=lsView==='lesson'&&(lsInk.mg||lsInk.z!==1),has=!!(b.style.width||b.style.transform);
+ if(!want&&has){b.style.width=b.style.marginLeft=b.style.marginRight=b.style.marginBottom=b.style.transform=b.style.transformOrigin='';pn.style.overflowX='';b._mgOn=false;}
+ else if(want&&!has){lsInk._sy=1;try{lsMgApply();}finally{lsInk._sy=0;}}}
+if(!window._lsVS){window._lsVS=setInterval(function(){try{lsViewSync();}catch(e){}},400);}
 if(!window._lsMgR){window._lsMgR=1;window.addEventListener('resize',function(){try{if(lsInk.mg||lsInk.z!==1)lsMgApply();}catch(e){}});}
 function inkBlocks(){var m=[];[].forEach.call(ge2('lsContent').children,function(c){if(c.dataset.bk!=null)m.push(c);});if(!m.length){var bx=ge2('lsContent');bx.dataset.bk='root';m.push(bx);}return m;}
 function inkO(){var p=ge2('lessonPane'),r=p.getBoundingClientRect();return {x:r.left-p.scrollLeft,y:r.top-p.scrollTop};}
@@ -22507,5 +22512,42 @@ if(ok){var r=sc.getBoundingClientRect();p.style.left=r.left+'px';p.style.top=r.t
 else{p.style.left='0';p.style.top='0';p.style.width='100%';p.style.height='100%';}}
 window.showBibleMap=function(){var r=o.apply(this,arguments);try{conf();window.dispatchEvent(new Event('resize'));}catch(e){}return r;};window.showBibleMap._cf=1;
 window.addEventListener('resize',conf,true);})();</script>
+<script>/*MAINCMNT*/(function(){
+var KEY='mainCmntSrc',src='';try{src=localStorage.getItem(KEY)||'';}catch(e){}
+function L(){return (typeof LANG!=='undefined'?LANG:'en');}
+function T(nl,en,es,de){var l=L();return l==='nl'?nl:l==='es'?es:l==='de'?(de||en):en;}
+var btn=document.getElementById('mapHdrBtn');if(!btn||typeof renderSplitCmnt!=='function')return;
+var b=document.createElement('button');b.id='mainCmntBtn';b.setAttribute('aria-label','Commentary');
+b.style.cssText=btn.style.cssText;b.style.cssText+=';opacity:.8';
+b.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg>';
+btn.parentNode.insertBefore(b,btn);
+var menu=document.createElement('div');menu.id='mainCmntMenu';
+menu.style.cssText='display:none;position:fixed;z-index:99999;background:#fff;color:#222;border-radius:12px;box-shadow:0 6px 28px rgba(0,0,0,.28);padding:6px;min-width:170px;font-family:Gilroy,system-ui,sans-serif';
+document.body.appendChild(menu);
+var body=document.createElement('div');body.id='mainCmnt';body.style.cssText='display:none;padding-bottom:30px';
+var ch=document.getElementById('chapterScroll');ch.appendChild(body);
+function opts(){return [['',T('Bijbeltekst','Bible text','Texto bíblico','Bibeltext')],['egw','EGW'],['sda','SDA'],['ai','AI'],['notes',T('Notities','Notes','Notas','Notizen')]];}
+function buildMenu(){menu.innerHTML='';opts().forEach(function(o){var i=document.createElement('div');
+i.textContent=(src===o[0]?'✓ ':'   ')+o[1];i.style.cssText='padding:11px 14px;font-size:15px;font-weight:'+(src===o[0]?'800':'600')+';cursor:pointer;border-radius:8px';
+i.onclick=function(e){e.stopPropagation();menu.style.display='none';setSrc(o[0]);};menu.appendChild(i);});}
+b.onclick=function(e){e.stopPropagation();if(menu.style.display==='block'){menu.style.display='none';return;}buildMenu();
+var r=b.getBoundingClientRect();menu.style.display='block';var w=menu.offsetWidth;menu.style.top=(r.bottom+4)+'px';menu.style.left=Math.max(6,Math.min(window.innerWidth-w-6,r.left-w/2))+'px';};
+document.addEventListener('click',function(){menu.style.display='none';});
+function setSrc(s){src=s;try{localStorage.setItem(KEY,s);}catch(e){}apply();}
+function render(){
+ if(!src)return;var bi=CUR.bi,ci=CUR.ci;body.innerHTML='';var old=_splitCmntSrc;
+ try{_splitCmntSrc=src;renderSplitCmnt(body,bi,ci);}catch(e){}finally{_splitCmntSrc=old;}
+ if(src==='sda'&&typeof ensureBookExtras==='function'&&!(window._bookExtrasLoaded&&_bookExtrasLoaded[bi])){try{ensureBookExtras(bi).then(function(){if(src==='sda'&&CUR.bi===bi)render();});}catch(e){}}
+}
+function apply(){
+ var on=!!src;var t=ch.querySelector('.ch-title'),v=document.getElementById('verses');
+ if(t)t.style.display=on?'none':'';if(v)v.style.display=on?'none':'';body.style.display=on?'block':'none';
+ b.style.opacity=on?'1':'.8';b.style.background=on?'rgba(255,255,255,.22)':'none';b.style.borderRadius='8px';
+ if(on){render();ch.scrollTop=0;}
+}
+var oc=window.renderChapter;
+if(typeof oc==='function'&&!oc._mc){var nr=function(){var r=oc.apply(this,arguments);try{if(src)setTimeout(function(){render();ch.scrollTop=0;},0);}catch(e){}return r;};nr._mc=1;try{renderChapter=nr;}catch(e){}window.renderChapter=nr;}
+if(src)setTimeout(apply,400);
+})();</script>
 </body>
 </html>
