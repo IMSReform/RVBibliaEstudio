@@ -1,10 +1,10 @@
 {
- "v": "20261212n",
+ "v": "20261212w",
  "notes": {
-  "nl": "Pen-balk reageert niet meer op je hand tijdens het schrijven",
-  "en": "Pen bar ignores your palm while writing",
-  "es": "La barra del lápiz ignora la palma al escribir",
-  "de": "Stiftleiste ignoriert die Handfläche beim Schreiben"
+  "nl": "SSL-notities per taal gescheiden (NL/ES) en veilig samenvoegen bij Drive-sync",
+  "en": "Sabbath School notes kept per language; safe merge on Drive sync",
+  "es": "Notas de Escuela Sabática separadas por idioma; fusión segura con Drive",
+  "de": "Sabbatschul-Notizen pro Sprache getrennt; sicheres Zusammenführen bei Drive-Sync"
  },
  "log": [
   {
