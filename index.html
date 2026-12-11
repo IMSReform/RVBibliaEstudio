@@ -1590,7 +1590,7 @@ function _bootSplashDone(){var w=Math.max(0,1100-(Date.now()-window._bootT0));se
  </button>
  </div>
  <!-- Scroll sync (lock) toggle -->
- <div style="display:flex;align-items:center;justify-content:space-between;padding:6px 12px 8px;border-top:1px solid rgba(0,0,0,.06)">
+ <div id="splitLockRow" style="display:flex;align-items:center;justify-content:space-between;padding:6px 12px 8px;border-top:1px solid rgba(0,0,0,.06)">
  <span style="font-size:10px;font-weight:600;color:var(--ink2);display:flex;align-items:center;gap:5px">
  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
  Lock scrolling together
@@ -12846,6 +12846,8 @@ function splitMenuTab(k){
  x=ge('splitCmntNotes');if(x)x.textContent=_X('My Notes','Mis notas');
 }
 function syncSplitMenu(){
+ var lr=ge('splitLockRow');if(lr)lr.style.display=SPLIT_TRANS==='cmnt'?'none':'flex';
+ var sr=ge('splitStrongsMenuRow');if(sr&&SPLIT_TRANS==='cmnt')sr.style.display='none';
  splitMenuTab(SPLIT_TRANS==='cmnt'?'cmnt':'trans');
  document.querySelectorAll('#splitMenuCmnt .split-trans-opt').forEach(function(el){el.classList.toggle('on',SPLIT_TRANS==='cmnt'&&el.dataset.cmnt===_splitCmntSrc);});
 }
@@ -17366,7 +17368,7 @@ if(tbs&&!g('hdrRefR')){var rb=document.createElement('button');rb.id='hdrRefR';r
  window._hdrOptSync=function(){
   var f=g('hdrOptFollow'),l=g('hdrOptLock'),st=g('hdrOptS');if(!f)return;
   var fol=SPLIT_BI<0;f.style.opacity=fol?'1':'.4';
-  var mb=g('splitSyncMenuBtn');var on=mb?(mb.style.background||'').indexOf('teal')>=0:!!splitSyncOn;l.style.opacity=on?'1':'.4';l.innerHTML=on?ic.lock:ic.unlock;
+  var mb=g('splitSyncMenuBtn');var on=mb?(mb.style.background||'').indexOf('teal')>=0:!!splitSyncOn;l.style.display=(SPLIT_TRANS==='cmnt')?'none':'';l.style.opacity=on?'1':'.4';l.innerHTML=on?ic.lock:ic.unlock;
   var t=SPLIT_TRANS,ok=(t==='kjv'||t==='rvr1960'||t==='orig');st.style.display=ok?'':'none';st.style.opacity=SPLIT_STRONGS?'1':'.4';
  };
  var css=document.createElement('style');css.textContent='#hdrOptWrap{display:none;align-items:center;flex-shrink:0}body.split-wide #hdrOptWrap{display:flex}.hdr-opt{background:none;border:none;color:#fff;width:30px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;opacity:.4}';
