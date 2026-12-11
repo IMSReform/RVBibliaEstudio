@@ -1,10 +1,10 @@
 {
- "v": "20261212i",
+ "v": "20261212j",
  "notes": {
-  "nl": "SDA-commentaar en intro van de oudere OT-boeken netjes opnieuw opgemaakt (geen harde regelafbrekingen meer).",
-  "en": "SDA commentary and intros of the earlier OT books reformatted (no more hard line breaks).",
-  "es": "Comentario e introducciones reformateados (sin saltos de línea duros).",
-  "de": "Kommentar und Einleitungen neu formatiert (keine harten Zeilenumbrüche)."
+  "nl": "Notitie-popup (Sabbatschool) blijft binnen het scherm bij lange tekst, ook met toetsenbord.",
+  "en": "Note popup stays on screen with long text, also with the keyboard.",
+  "es": "La nota emergente se mantiene en pantalla con textos largos.",
+  "de": "Notiz-Popup bleibt bei langem Text im Bild."
  },
  "log": [
   {
@@ -642,6 +642,15 @@
     "en": "Split screen: EGW/SDA/AI/Notes bar removed; pick the source in the pill menu (thin divider again).",
     "es": "Pantalla dividida: se quita la barra EGW/SDA/AI/Notas; elige en el menú.",
     "de": "Split: Leiste entfernt, Quelle im Menü wählen."
+   }
+  },
+  {
+   "v": "20261212i",
+   "notes": {
+    "nl": "SDA-commentaar en intro van de oudere OT-boeken netjes opnieuw opgemaakt (geen harde regelafbrekingen meer).",
+    "en": "SDA commentary and intros of the earlier OT books reformatted (no more hard line breaks).",
+    "es": "Comentario e introducciones reformateados (sin saltos de línea duros).",
+    "de": "Kommentar und Einleitungen neu formatiert (keine harten Zeilenumbrüche)."
    }
   }
  ]

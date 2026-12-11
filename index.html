@@ -20935,7 +20935,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261212i';
+var BUILD='20261212j';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -21075,7 +21075,7 @@ function ensureUI(){
  var _sct=null;document.addEventListener('selectionchange',function(){if(ge2('lessonMode').style.display!=='flex')return;var sel=window.getSelection();if(!sel||sel.isCollapsed){bar.style.display='none';return;}clearTimeout(_sct);_sct=setTimeout(lsShowBar,260);});
 }
 var hlCol='y';
-(function(){var st3=document.createElement('style');st3.textContent='.ls-pop{position:fixed;z-index:2147483200;width:min(300px,86vw);background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.2);padding:14px 16px 12px}.ls-pop textarea{display:block;width:100%;box-sizing:border-box;min-height:44px;border:none;outline:none;box-shadow:none;border-radius:0;padding:0;margin:0;font-family:inherit;font-size:15px;line-height:1.5;background:transparent;color:#222;resize:none;overflow:hidden;-webkit-user-select:text;user-select:text}.ls-pop textarea:focus{outline:none;box-shadow:none}.ls-pop-q{font-size:12px;color:#7d8f96;margin:0 22px 8px 0}.ls-pop-x{position:absolute;top:6px;right:8px;width:24px;height:24px;border:none;background:none;color:#9aa8ae;font-size:20px;line-height:1;cursor:pointer;padding:0;font-family:inherit}';document.head.appendChild(st3);})();
+(function(){var st3=document.createElement('style');st3.textContent='.ls-pop{position:fixed;z-index:2147483200;width:min(300px,86vw);background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.2);padding:14px 16px 12px}.ls-pop textarea{display:block;width:100%;box-sizing:border-box;min-height:44px;border:none;outline:none;box-shadow:none;border-radius:0;padding:0;margin:0;font-family:inherit;font-size:15px;line-height:1.5;background:transparent;color:#222;resize:none;overflow-y:auto;-webkit-overflow-scrolling:touch;-webkit-user-select:text;user-select:text}.ls-pop{overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box}.ls-pop textarea:focus{outline:none;box-shadow:none}.ls-pop-q{font-size:12px;color:#7d8f96;margin:0 22px 8px 0}.ls-pop-x{position:absolute;top:6px;right:8px;width:24px;height:24px;border:none;background:none;color:#9aa8ae;font-size:20px;line-height:1;cursor:pointer;padding:0;font-family:inherit}';document.head.appendChild(st3);})();
 function selInfo(){
  if(lsSel)return lsSel;
  var sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return null;
@@ -21155,7 +21155,7 @@ function lsPop(el,m,anchor,isNew,rect){
  var cl=mkEl('button','ls-pop-x','×');pop.appendChild(cl);
  var q=(el._t||'').slice(m.s,m.e);if(q)pop.appendChild(mkEl('div','ls-pop-q','“'+(q.length>90?q.slice(0,90)+'…':q)+'”'));
  var ta=document.createElement('textarea');ta.placeholder=T('write');ta.value=m.x||'';ta.rows=1;pop.appendChild(ta);
- function fit(){ta.style.height='auto';ta.style.height=Math.max(44,ta.scrollHeight)+'px';}
+ function fit(){var vv=window.visualViewport,vh=vv?vv.height:window.innerHeight;ta.style.height='auto';ta.style.height=Math.min(Math.max(44,ta.scrollHeight),Math.max(60,vh*0.5))+'px';}
  function sv(){var x=ta.value.trim(),d=ls_data(pack.id),arr=d.marks[el.dataset.k]||(d.marks[el.dataset.k]=[]),ix=arr.indexOf(m);
   if(!x){if(ix>=0)arr.splice(ix,1);m.x='';}else{m.x=x;if(ix<0)arr.push(m);}lsSave();}
  var closed=false;
@@ -21167,8 +21167,8 @@ function lsPop(el,m,anchor,isNew,rect){
  document.documentElement.appendChild(pop);fit();
  var r=rect||anchor.getBoundingClientRect(),w=pop.offsetWidth,h=pop.offsetHeight;
  var x=Math.max(8,Math.min(window.innerWidth-w-8,r.left+(r.width||0)/2-w/2));
- var y=r.bottom+8;if(y+h>window.innerHeight-8)y=Math.max(8,r.top-h-8);
- pop.style.left=x+'px';pop.style.top=y+'px';
+ function place(){var vv=window.visualViewport,vh=vv?vv.height:window.innerHeight,off=vv?vv.offsetTop:0;pop.style.maxHeight=(vh-16)+'px';var hh=pop.offsetHeight,y=r.bottom+8;if(y+hh>off+vh-8)y=r.top-hh-8;y=Math.max(off+8,Math.min(y,off+vh-8-hh));pop.style.top=y+'px';}
+ pop.style.left=x+'px';place();ta.addEventListener('input',place);if(window.visualViewport){visualViewport.addEventListener('resize',place);visualViewport.addEventListener('scroll',place);}
  setTimeout(function(){ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length);}catch(e){}},30);
  setTimeout(function(){document.addEventListener('mousedown',away);document.addEventListener('touchstart',away);document.addEventListener('keydown',key);},60);
 }
