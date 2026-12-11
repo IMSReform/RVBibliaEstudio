@@ -1,10 +1,10 @@
 {
- "v": "20261211r",
+ "v": "20261211t",
  "notes": {
-  "nl": "Nieuw: Hooglied met SDA-commentaar en intro; Nederlandse intro voor Psalmen, Hooglied, Jesaja, Jeremia, Klaagliederen en Ezechiël.",
-  "en": "New: Song of Solomon commentary and intro; Dutch introductions for Psalms, Song of Solomon, Isaiah, Jeremiah, Lamentations, Ezekiel.",
-  "es": "Nuevo: Cantares con comentario e introducción; introducciones en neerlandés.",
-  "de": "Neu: Hohelied mit Kommentar und Einleitung."
+  "nl": "\"Mijn notities\" heet nu \"Notities\".",
+  "en": "\"My notes\" renamed \"Notes\".",
+  "es": "\"Mis notas\" ahora \"Notas\".",
+  "de": "\"Meine Notizen\" heißt jetzt \"Notizen\"."
  },
  "log": [
   {
@@ -489,6 +489,24 @@
     "en": "New: SDA Bible Commentary and introductions for Psalms, Isaiah, Jeremiah, Lamentations and Ezekiel.",
     "es": "Nuevo: Comentario Bíblico ASD e introducciones de Salmos, Isaías, Jeremías, Lamentaciones y Ezequiel.",
     "de": "Neu: Adventistischer Bibelkommentar und Einleitungen zu Psalmen, Jesaja, Jeremia, Klagelieder und Hesekiel."
+   }
+  },
+  {
+   "v": "20261211r",
+   "notes": {
+    "nl": "Nieuw: Hooglied met SDA-commentaar en intro; Nederlandse intro voor Psalmen, Hooglied, Jesaja, Jeremia, Klaagliederen en Ezechiël.",
+    "en": "New: Song of Solomon commentary and intro; Dutch introductions for Psalms, Song of Solomon, Isaiah, Jeremiah, Lamentations, Ezekiel.",
+    "es": "Nuevo: Cantares con comentario e introducción; introducciones en neerlandés.",
+    "de": "Neu: Hohelied mit Kommentar und Einleitung."
+   }
+  },
+  {
+   "v": "20261211s",
+   "notes": {
+    "nl": "Dunnere EGW/SDA/AI-balk in gesplitst scherm; commentaarvenster verder omhoog te slepen.",
+    "en": "Thinner EGW/SDA/AI bar in split screen; split pane can be dragged higher.",
+    "es": "Barra EGW/SDA/AI más delgada; panel dividido se puede arrastrar más arriba.",
+    "de": "Schmalere EGW/SDA/KI-Leiste; Split-Fenster höher ziehbar."
    }
   }
  ]

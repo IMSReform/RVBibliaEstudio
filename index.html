@@ -1573,7 +1573,7 @@ function _bootSplashDone(){var w=Math.max(0,1100-(Date.now()-window._bootT0));se
  <div class="split-trans-opt" data-cmnt="egw" onclick="setSplitCmntSrc('egw')">Ellen G. White</div>
  <div class="split-trans-opt" data-cmnt="sda" onclick="setSplitCmntSrc('sda')">SDA Bible Commentary</div>
  <div class="split-trans-opt" data-cmnt="ai" onclick="setSplitCmntSrc('ai')">AI</div>
- <div class="split-trans-opt" data-cmnt="notes" onclick="setSplitCmntSrc('notes')" id="splitCmntNotes">My Notes</div>
+ <div class="split-trans-opt" data-cmnt="notes" onclick="setSplitCmntSrc('notes')" id="splitCmntNotes">Notes</div>
  </div>
  <div style="font-size:9px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.4px;padding:8px 12px 4px;border-top:1px solid rgba(0,0,0,.06)">Go to chapter</div>
  <div style="padding:4px 12px 8px;display:flex;gap:4px;align-items:center">
@@ -4108,18 +4108,18 @@ const UI={
  clear:'Clear',add_note:'Add note',bookmark:'Bookmark',
  yellow:'Yellow',green:'Green',blue:'Blue',pink:'Pink',
  show_il:'Show interlinear \u25BC',hide_il:'Hide interlinear \u25B2',
- tabs:['Cross-Refs','EGW','SDABC','AI','My Notes'],
+ tabs:['Cross-Refs','EGW','SDABC','AI','Notes'],
  background:'Background',
  commentary:'Commentary',sda_tab:'SDA',
  quiz_choose:'Choose a book:',quiz_start:'Start Quiz',quiz_retry:'Try again',
  quiz_loading:'Generating questions\u2026',quiz_score:'Your score',
  plans_title:'Reading Plans',lang:'Language',font_size:'Font Size',credits:'Credits',dark_mode:'Dark Mode',ai_features:'AI Features',ai_features_desc:'Add keys for one or more providers. The app tries your preferred provider first, then automatically falls back to the others if a limit is reached.',
  pick_book:'Choose Book',OT:'Old Testament',NT:'New Testament',
- studies:'Bible Studies',saved:'Saved',quiz:'Quiz',lesson_notes:'My Notes',lesson_verses:'Key Verses',
+ studies:'Bible Studies',saved:'Saved',quiz:'Quiz',lesson_notes:'Notes',lesson_verses:'Key Verses',
  send_leader:'Send to leader',
  prev_lesson:'\u2190 Previous',next_lesson:'Next \u2192',finish:'Finished \u2713',
  mm_hint:'Tap \u201c+ Node\u201d to begin',conn_mode:'Tap a node, then another to connect',
- bookmarks:'Bookmarks',notes:'My Notes',highlights:'Highlights',
+ bookmarks:'Bookmarks',notes:'Notes',highlights:'Highlights',
  strongs_on:"Strong\u2019s ON",strongs_off:"Strong\u2019s OFF",
  orig_texts:'Original Texts',il_title:'Interlinear',
  update_app:'Update App',
@@ -4160,7 +4160,7 @@ const UI={
  clear:'Verwijderen',add_note:'Notitie toevoegen',bookmark:'Bladwijzer',
  yellow:'Geel',green:'Groen',blue:'Blauw',pink:'Roze',
  show_il:'Interlineair weergeven \u25BC',hide_il:'Interlineair verbergen \u25B2',
- tabs:['Tekstverwij.','EGW','SDABC','AI','Mijn notities'],
+ tabs:['Tekstverwij.','EGW','SDABC','AI','Notities'],
  background:'Achtergrond',
  commentary:'Commentaar',sda_tab:'SDA',
  quiz_choose:'Kies een boek:',quiz_start:'Quiz starten',quiz_retry:'Opnieuw proberen',
@@ -4171,7 +4171,7 @@ const UI={
  send_leader:'Verstuur naar leider',
  prev_lesson:'\u2190 Vorige',next_lesson:'Volgende \u2192',finish:'Voltooid \u2713',
  mm_hint:'Tik op \u201c+ Node\u201d om te beginnen',conn_mode:'Tik op een knoop, dan een andere om te verbinden',
- bookmarks:'Bladwijzers',notes:'Mijn notities',highlights:'Markeringen',
+ bookmarks:'Bladwijzers',notes:'Notities',highlights:'Markeringen',
  strongs_on:"Strong\u2019s aan",strongs_off:"Strong\u2019s uit",
  orig_texts:'Originele Teksten',il_title:'Interlineair',
  update_app:'App bijwerken',
@@ -4212,7 +4212,7 @@ const UI={
  clear:'Borrar',add_note:'A\u00F1adir nota',bookmark:'Marcador',
  yellow:'Amarillo',green:'Verde',blue:'Azul',pink:'Rosa',
  show_il:'Ver interlineal \u25BC',hide_il:'Ocultar interlineal \u25B2',
- tabs:['Refs.','EGW','CSBA','IA','Mis notas'],
+ tabs:['Refs.','EGW','CSBA','IA','Notas'],
  background:'Contexto',
  commentary:'Comentario',sda_tab:'ASD',
  quiz_choose:'Elige un libro:',quiz_start:'Iniciar quiz',quiz_retry:'Intentar de nuevo',
@@ -4223,7 +4223,7 @@ const UI={
  send_leader:'Enviar al l\u00EDder',
  prev_lesson:'\u2190 Anterior',next_lesson:'Siguiente \u2192',finish:'Completado \u2713',
  mm_hint:'Toca \u201c+ Nodo\u201d para comenzar',conn_mode:'Toca un nodo, luego otro para conectar',
- bookmarks:'Marcadores',notes:'Mis notas',highlights:'Resaltados',
+ bookmarks:'Marcadores',notes:'Notas',highlights:'Resaltados',
  strongs_on:"Strong\u2019s activado",strongs_off:"Strong\u2019s desactivado",
  orig_texts:'Textos Originales',il_title:'Interlineal',
  update_app:'Actualizar app',
@@ -12533,7 +12533,7 @@ function initSplitDrag(){
  splitEl.style.width=newW+'px';
  } else {
  var dy=e.touches[0].clientY-startY; // positive = dragging down = reducing split height
- var newH=Math.max(100,Math.min(window.innerHeight*0.7,startSize-dy));
+ var newH=Math.max(100,Math.min(window.innerHeight*0.92,startSize-dy));
  splitEl.style.height=newH+'px';
  if(newH<100)toggleSplit();
  }
@@ -12875,7 +12875,7 @@ function splitMenuTab(k){
  var t=ge('splitMenuTrans'),c=ge('splitMenuCmnt');if(t)t.style.display=k==='trans'?'':'none';if(c)c.style.display=k==='cmnt'?'':'none';
  [['smtTrans','trans'],['smtCmnt','cmnt']].forEach(function(a){var b=ge(a[0]);if(!b)return;var on=a[1]===k;b.style.background=on?'var(--teal2)':'transparent';b.style.color=on?'#fff':'var(--ink2)';b.style.borderColor=on?'var(--teal2)':'var(--paper3)';});
  var x=ge('smtTrans');if(x)x.textContent=_X('Translation','Traducci\u00f3n');x=ge('smtCmnt');if(x)x.textContent=_X('Commentary','Comentarios');
- x=ge('splitCmntNotes');if(x)x.textContent=_X('My Notes','Mis notas');
+ x=ge('splitCmntNotes');if(x)x.textContent=_X('Notes','Notas');
 }
 function syncSplitMenu(){
  var lr=ge('splitLockRow');if(lr)lr.style.display=SPLIT_TRANS==='cmnt'?'none':'flex';
@@ -12888,12 +12888,12 @@ function setSplitCmntSrc(x){_splitCmntSrc=x;var m=ge('splitTransMenu');if(m)m.st
  updateSplitIslandLabel();syncSplitMenu();if(splitActive)renderSplit();}
 function renderSplitCmnt(vDiv,bi,ci){
  var lab=ge('splitCmntOpt');if(lab)lab.textContent=_X('Commentary','Comentarios');
- var tabs=[['egw','EGW'],['sda','SDA'],['ai','AI'],['notes',_X('My Notes','Mis notas')]];
+ var tabs=[['egw','EGW'],['sda','SDA'],['ai','AI'],['notes',_X('Notes','Notas')]];
  var bar=mk('div','');bar.style.cssText='position:sticky;top:0;z-index:3;display:flex;padding:0 12px;background:#5ebeb4;border-bottom:1px solid #4a4f55';
  tabs.forEach(function(t){
  var b=mk('button','');b.textContent=t[1];
  var on=_splitCmntSrc===t[0];
- b.style.cssText='flex:1;padding:12px 4px 10px;border:none;border-bottom:3px solid transparent;background:'+(on?'#1f6f86':'none')+';color:#fff;opacity:1;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;font-family:Gilroy,sans-serif';
+ b.style.cssText='flex:1;padding:5px 4px 4px;border:none;border-bottom:2px solid transparent;background:'+(on?'#1f6f86':'none')+';color:#fff;opacity:1;font-size:12px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;cursor:pointer;font-family:Gilroy,sans-serif';
  b.onclick=function(){setSplitCmntSrc(t[0]);};
  bar.appendChild(b);
  });
@@ -17110,7 +17110,7 @@ bar.addEventListener('pointermove',function(e){
  if(!drag.moved&&Math.abs(dx)+Math.abs(dy)<6)return;
  drag.moved=true;chip.style.display='none';
  if(drag.wide){sp.style.width=Math.max(160,Math.min(window.innerWidth*0.78,drag.w-dx))+'px';}
- else{sp.style.height=Math.max(110,Math.min(window.innerHeight*0.8,drag.h-dy))+'px';}
+ else{sp.style.height=Math.max(110,Math.min(window.innerHeight*0.92,drag.h-dy))+'px';}
  e.preventDefault();
 });
 function end(e){
@@ -20915,7 +20915,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261211r';
+var BUILD='20261211t';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -21202,7 +21202,7 @@ function addPlus(parent,key){
  parent.appendChild(b);
 }
 (function(){var stl=document.createElement('style');stl.id='ss-tp-style';stl.textContent='#lessonMode .ls-ncard{background:none!important;border:none!important;padding:0!important;margin:0!important;overflow:visible!important;box-shadow:none!important}#lessonMode .ls-ncard>*{margin:27px 0 0!important;border:1.5px solid var(--paper3)!important;border-radius:12px!important;padding:11px 14px!important;box-shadow:0 1px 3px rgba(0,0,0,.08)!important;position:relative!important}#lessonMode .ls-ncard>*+*:before{display:none!important}#lessonMode .ls-ncard .ls-acts{top:9px!important;right:10px!important}#lessonMode .ls-ncard .ls-txt,#lessonMode .ls-ncard .ls-src,#lessonMode .ls-ncard .ls-ref,#lessonMode .ls-ncard .ls-gtag{padding-right:28px!important}#lessonMode .ls-ncard>.ls-t-b{background:#e6f0fc!important;border-color:#bcd3f2!important}#lessonMode .ls-ncard>.ls-t-o{background:#ffe9d1!important;border-color:#f0cfa8!important}#lessonMode .ls-ncard>.ls-t-e{background:#fff!important}#lessonMode .ls-tp{position:absolute;right:14px;bottom:100%;margin-bottom:-1.5px;display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 10px 0 7px;border-radius:10px 10px 0 0;border:none;background:#62c1b9;color:#fff;box-shadow:0 -1px 3px rgba(0,0,0,.10);font-size:10px;font-weight:800;letter-spacing:.3px;cursor:pointer;font-family:inherit;-webkit-user-select:none;user-select:none;z-index:2}#lessonMode .ls-tp i{display:none}#lessonMode .ls-tp:after{content:"\\25BE";font-size:9px;opacity:.85}#lessonMode .ls-tpg{display:inline-flex;align-items:center;margin:-6px 0 -6px -2px;padding:6px 5px 6px 2px;cursor:grab;touch-action:none}#lessonMode .ls-tpg svg{display:block}.ls-tpm{position:fixed;z-index:2147483600;background:#fff;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:5px;min-width:170px}.ls-tpm button{display:flex;align-items:center;gap:9px;width:100%;border:none;background:none;padding:9px 10px;border-radius:8px;font-size:13.5px;font-weight:600;color:#1b2b33;cursor:pointer;font-family:inherit;text-align:left}.ls-tpm button:active,.ls-tpm button.on{background:#eef3f2}.ls-tpm i{width:13px;height:13px;border-radius:7px;border:1px solid rgba(0,0,0,.2);flex:none}#lessonMode .ls-clamp:not(.ls-open){-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}#lessonMode .ls-more{display:block;margin:2px 0 0;padding:4px 0;border:none;background:none;color:#3a9d95;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}#lessonMode .ls-ncard>*{margin:0!important;border-radius:0!important;border-width:0 1.5px 1.5px!important;padding-bottom:24px!important;box-shadow:none!important}#lessonMode .ls-ncard>:first-child{margin-top:24px!important;border-top-width:1.5px!important;border-radius:12px 12px 0 0!important}#lessonMode .ls-ncard>:last-child{border-radius:0 0 12px 12px!important;padding-bottom:11px!important}#lessonMode .ls-ncard>:only-child{border-radius:12px!important}#lessonMode .ls-tp{bottom:calc(100% - .5px)!important;margin-bottom:0!important}#lessonMode .ls-ncard .ls-txt{white-space:pre-wrap}#lessonMode .ls-pl .ls-plus{border:none!important;background:none!important;box-shadow:none!important}@media (min-width:700px){#lessonMode #lsContent{padding-right:76px!important}}';document.head.appendChild(stl);})();
-var LS_TP={b:{c:'#e6f0fc',d:'#5b9be0',s:{nl:'Bijbel',es:'Biblia',en:'Bible',de:'Bibel'},l:{nl:'Bijbeltekst',es:'Texto bíblico',en:'Bible text',de:'Bibeltext'}},e:{c:'#ffffff',d:'#ffffff',s:{nl:'EGW',es:'EGW',en:'EGW',de:'EGW'},l:{nl:'EGW-commentaar',es:'Comentario EGW',en:'EGW commentary',de:'EGW-Kommentar'}},o:{c:'#ffe9d1',d:'#f0a050',s:{nl:'Notities',es:'Notas',en:'Notes',de:'Notizen'},l:{nl:'Mijn notities',es:'Mis notas',en:'My notes',de:'Meine Notizen'}}};
+var LS_TP={b:{c:'#e6f0fc',d:'#5b9be0',s:{nl:'Bijbel',es:'Biblia',en:'Bible',de:'Bibel'},l:{nl:'Bijbeltekst',es:'Texto bíblico',en:'Bible text',de:'Bibeltext'}},e:{c:'#ffffff',d:'#ffffff',s:{nl:'EGW',es:'EGW',en:'EGW',de:'EGW'},l:{nl:'EGW-commentaar',es:'Comentario EGW',en:'EGW commentary',de:'EGW-Kommentar'}},o:{c:'#ffe9d1',d:'#f0a050',s:{nl:'Notities',es:'Notas',en:'Notes',de:'Notizen'},l:{nl:'Notities',es:'Notas',en:'Notes',de:'Notizen'}}};
 function lsNoteType(n){if(n.t&&LS_TP[n.t])return n.t;return n.k==='v'?'b':(n.k==='c'?'o':'e');}
 function lsTpMenu(btn,n,key,idx){
  var o=ge2('lsTpm');if(o){o.remove();}
