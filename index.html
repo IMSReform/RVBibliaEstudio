@@ -21979,7 +21979,7 @@ function renderLesson(){
  try{lsAutoMarks();}catch(e){}
  lsView='lesson';ge2('lessonMode').classList.remove('lsl');
  try{lsHInit();}catch(e){}
- try{var _s0=st();_s0.open=true;_s0.pack=pack.id;_s0.cur=cur;if(!window._lsScH){window._lsScH=1;document.addEventListener('pointerdown',function(e){var l=ge2('lsPickList');if(!l||l.style.display!=='block')return;if(e.target.closest&&(e.target.closest('#lsPickList')||e.target.closest('#lsPick')))return;l.style.display='none';},true);var _tm=null;ge2('lessonPane').addEventListener('scroll',function(){if(lsView!=='lesson')return;clearTimeout(_tm);_tm=setTimeout(function(){st().sc=ge2('lessonPane').scrollTop;lsSave();},400);},{passive:true});}}catch(e){}
+ try{var _s0=st();_s0.open=true;_s0.pack=pack.id;_s0.cur=cur;clearTimeout(window._lsSvT);window._lsSvT=setTimeout(function(){try{saveSettings();}catch(e){}},250);if(!window._lsPH){window._lsPH=1;var _fl=function(){try{if(lsView==='lesson'){st().sc=ge2('lessonPane').scrollTop;}saveSettings();}catch(e){}};window.addEventListener('pagehide',_fl);document.addEventListener('visibilitychange',function(){if(document.hidden)_fl();});}if(!window._lsScH){window._lsScH=1;document.addEventListener('pointerdown',function(e){var l=ge2('lsPickList');if(!l||l.style.display!=='block')return;if(e.target.closest&&(e.target.closest('#lsPickList')||e.target.closest('#lsPick')))return;l.style.display='none';},true);var _tm=null;ge2('lessonPane').addEventListener('scroll',function(){if(lsView!=='lesson')return;clearTimeout(_tm);_tm=setTimeout(function(){st().sc=ge2('lessonPane').scrollTop;lsSave();},400);},{passive:true});}}catch(e){}
  var L=pack.data.lessons[cur],box=ge2('lsContent'),pane=ge2('lessonPane'),sc=pane.scrollTop;
  box.innerHTML='';
  ge2('lsPickLbl').textContent=T('lesson')+' '+L.n+(L.title?' — '+L.title:'');
@@ -22067,7 +22067,7 @@ window.openLessons=function(){
  lsShowLib();
 };
 function lsOpenPack(p,reset,keep){
- var s=st();ge2('lsContent').innerHTML='<div class="ls-empty">'+T('loading')+'</div>';
+ var s=st();if(!keep&&!reset&&s.pack===p.id&&s.cur!=null)keep=true;ge2('lsContent').innerHTML='<div class="ls-empty">'+T('loading')+'</div>';
  loadPack(p,function(data){
   if(!data||!data.lessons||!data.lessons.length){ge2('lsContent').innerHTML='<div class="ls-empty">'+T('none')+'</div>';return;}
   pack={id:p.id,data:data};s.pack=p.id;
