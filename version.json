@@ -1,10 +1,10 @@
 {
- "v": "20261211v",
+ "v": "20261211z",
  "notes": {
-  "nl": "iPad: kop en navigatiebalk blijven zichtbaar bij Sabbatschool in splitscreen.",
-  "en": "iPad: header and nav bar stay visible with Sabbath School in split view.",
-  "es": "iPad: encabezado y barra siempre visibles con Escuela Sabática en pantalla dividida.",
-  "de": "iPad: Kopf- und Navigationsleiste bleiben sichtbar."
+  "nl": "Sabbatschool-pen: marge-knop om de les opzij te schuiven en in de kantlijn te schrijven.",
+  "en": "Sabbath School pen: margin button to shift the lesson aside and write in the margin.",
+  "es": "Lápiz: botón de margen para escribir al costado.",
+  "de": "Stift: Rand-Knopf zum Schreiben am Rand."
  },
  "log": [
   {
@@ -525,6 +525,42 @@
     "en": "Fix: Psalms, Isaiah, Jeremiah, Lamentations, Ezekiel data now under the correct books; new Psalms outline.",
     "es": "Corrección de libros (Salmos, Isaías, Jeremías, Lamentaciones, Ezequiel); nuevo esquema de Salmos.",
     "de": "Korrektur der Buchzuordnung; neue Psalmen-Übersicht."
+   }
+  },
+  {
+   "v": "20261211v",
+   "notes": {
+    "nl": "iPad: kop en navigatiebalk blijven zichtbaar bij Sabbatschool in splitscreen.",
+    "en": "iPad: header and nav bar stay visible with Sabbath School in split view.",
+    "es": "iPad: encabezado y barra siempre visibles con Escuela Sabática en pantalla dividida.",
+    "de": "iPad: Kopf- und Navigationsleiste bleiben sichtbar."
+   }
+  },
+  {
+   "v": "20261211w",
+   "notes": {
+    "nl": "Nieuw in Instellingen: Studie/Sabbatschool links op iPad, en handpalm-bescherming bij Apple Pencil.",
+    "en": "New in Settings: Study/Sabbath School on the left on iPad, and Apple Pencil palm rejection.",
+    "es": "Nuevo en Ajustes: Estudio/Escuela Sabática a la izquierda en iPad y rechazo de palma con Apple Pencil.",
+    "de": "Neu in Einstellungen: Studium/Sabbatschule links auf dem iPad und Handballenschutz mit Apple Pencil."
+   }
+  },
+  {
+   "v": "20261211x",
+   "notes": {
+    "nl": "Kaartknop (speld) in de koptekst, altijd beschikbaar; Gadarenen/Gerasenen worden nu herkend.",
+    "en": "Map pin button in the header, always available; Gadarenes/Gerasenes now detected.",
+    "es": "Botón de mapa en el encabezado, siempre disponible; se detectan gadarenos/gerasenos.",
+    "de": "Karten-Button in der Kopfzeile; Gadarener/Gerasener werden erkannt."
+   }
+  },
+  {
+   "v": "20261211y",
+   "notes": {
+    "nl": "Sabbatschool-pen: dikte-slider, eigen markeerstift, meer kleuren; vrijer schrijven (minder automatisch rechttrekken).",
+    "en": "Sabbath School pen: width slider, own highlighter, more colours; freer writing (less auto-straightening).",
+    "es": "Lápiz de Escuela Sabática: deslizador de grosor, marcador propio, más colores.",
+    "de": "Sabbatschul-Stift: Strichstärke-Regler, eigener Textmarker, mehr Farben."
    }
   }
  ]
