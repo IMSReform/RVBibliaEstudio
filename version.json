@@ -1,10 +1,10 @@
 {
- "v": "20261211z",
+ "v": "20261212h",
  "notes": {
-  "nl": "Sabbatschool-pen: marge-knop om de les opzij te schuiven en in de kantlijn te schrijven.",
-  "en": "Sabbath School pen: margin button to shift the lesson aside and write in the margin.",
-  "es": "Lápiz: botón de margen para escribir al costado.",
-  "de": "Stift: Rand-Knopf zum Schreiben am Rand."
+  "nl": "Gesplitst scherm: de EGW/SDA/AI/Notities-balk is weg; kies de bron in het pil-menu (dunne scheidingslijn zoals vroeger).",
+  "en": "Split screen: EGW/SDA/AI/Notes bar removed; pick the source in the pill menu (thin divider again).",
+  "es": "Pantalla dividida: se quita la barra EGW/SDA/AI/Notas; elige en el menú.",
+  "de": "Split: Leiste entfernt, Quelle im Menü wählen."
  },
  "log": [
   {
@@ -561,6 +561,78 @@
     "en": "Sabbath School pen: width slider, own highlighter, more colours; freer writing (less auto-straightening).",
     "es": "Lápiz de Escuela Sabática: deslizador de grosor, marcador propio, más colores.",
     "de": "Sabbatschul-Stift: Strichstärke-Regler, eigener Textmarker, mehr Farben."
+   }
+  },
+  {
+   "v": "20261211z",
+   "notes": {
+    "nl": "Sabbatschool-pen: marge-knop om de les opzij te schuiven en in de kantlijn te schrijven.",
+    "en": "Sabbath School pen: margin button to shift the lesson aside and write in the margin.",
+    "es": "Lápiz: botón de margen para escribir al costado.",
+    "de": "Stift: Rand-Knopf zum Schreiben am Rand."
+   }
+  },
+  {
+   "v": "20261212a",
+   "notes": {
+    "nl": "Sans-serif blijft nu actief, ook na een update (wordt opnieuw toegepast als er later stijlen laden).",
+    "en": "Sans-serif now stays applied after updates (re-applied when late styles load).",
+    "es": "La fuente sans-serif se mantiene tras actualizar.",
+    "de": "Sans-serif bleibt nach Updates aktiv."
+   }
+  },
+  {
+   "v": "20261212b",
+   "notes": {
+    "nl": "Sabbatschool-pen: nieuwe tekeningen en markeringen blijven bij hun tekstregel staan, ook als de tekst verschuift (marge, lettertype, breedte).",
+    "en": "Sabbath School pen: new strokes stay attached to their text line when text reflows.",
+    "es": "Lápiz: los trazos nuevos siguen su línea de texto.",
+    "de": "Stift: neue Striche bleiben an ihrer Textzeile."
+   }
+  },
+  {
+   "v": "20261212c",
+   "notes": {
+    "nl": "Marge-knop: de les wordt kleiner en schuift opzij zonder dat de tekst opnieuw omloopt, dus tekeningen blijven exact staan.",
+    "en": "Margin button: lesson scales down and shifts aside without reflow, so ink stays exactly in place.",
+    "es": "Margen: la lección se reduce y se desplaza sin reajustar el texto.",
+    "de": "Rand-Knopf: Lektion verkleinert und verschoben ohne Umbruch."
+   }
+  },
+  {
+   "v": "20261212d",
+   "notes": {
+    "nl": "Marge-knop: de les wordt kleiner en schuift opzij zonder dat de tekst opnieuw omloopt, dus tekeningen blijven exact staan.",
+    "en": "Margin button: lesson scales down and shifts aside without reflow, so ink stays exactly in place.",
+    "es": "Margen: la lección se reduce y se desplaza sin reajustar el texto.",
+    "de": "Rand-Knopf: Lektion verkleinert und verschoben ohne Umbruch."
+   }
+  },
+  {
+   "v": "20261212e",
+   "notes": {
+    "nl": "Sabbatschool-pen: marge-knop geeft nu lege ruimte links en rechts zonder in te krimpen (zijwaarts schuiven met vinger); plus zoom −/+.",
+    "en": "Sabbath School pen: margin button now adds blank space left/right without shrinking (pan sideways with finger); plus zoom −/+.",
+    "es": "Lápiz: margen sin reducir el texto (desliza de lado) y zoom −/+.",
+    "de": "Stift: Rand ohne Verkleinern (seitlich wischen) und Zoom −/+."
+   }
+  },
+  {
+   "v": "20261212f",
+   "notes": {
+    "nl": "Sabbatschool: in- en uitzoomen met twee vingers (zoals in de studiemodus).",
+    "en": "Sabbath School: pinch to zoom with two fingers (like study mode).",
+    "es": "Escuela Sabática: zoom con dos dedos.",
+    "de": "Sabbatschule: Zoom mit zwei Fingern."
+   }
+  },
+  {
+   "v": "20261212g",
+   "notes": {
+    "nl": "Kaarten openen alleen over het hoofdscherm bij splitscreen (iPad); met studie/Sabbatschool over de Bijbelkant; iPhone volledig scherm.",
+    "en": "Maps open only over the main pane in split view (iPad); over the Bible side with study/Sabbath School; full screen on iPhone.",
+    "es": "Los mapas se abren solo sobre el panel principal en pantalla dividida (iPad).",
+    "de": "Karten öffnen nur über dem Hauptbereich (iPad)."
    }
   }
  ]
