@@ -20946,7 +20946,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261213a';
+var BUILD='20261213b';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -22707,7 +22707,7 @@ var STOP=/\b(is|was|are|were|been|has|had|have|does|did|will|would|should|could|
 window.sdaLead=function(p){try{
  var t=p.textContent;var m=t.match(/^([A-Z“"‘¿¡][^.!?:;\[\]()]{1,50}?)\.(\s+)(?=[A-Z“"‘(\[])/);if(!m)return;
  var lead=m[1].trim();var w=lead.split(/\s+/);
- if(w.length>6||lead.length<3||/\d/.test(lead)||(w.length>1&&(STOP.test(lead)||VERB.test(lead))))return;
+ if(w.length>6||lead.length<3||/\d/.test(lead)||(w.length>4&&(STOP.test(lead)||VERB.test(lead))))return;
  if(w.length<=2&&ABBR.test(w[0]))return;
  var rest=t.slice(m[0].length);
  p.textContent='';var b=document.createElement('b');b.textContent=lead+'.';b.style.cssText='font-weight:800;color:var(--ink,#1b3b4d)';
