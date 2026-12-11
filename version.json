@@ -1,10 +1,10 @@
 {
- "v": "20261211t",
+ "v": "20261211u",
  "notes": {
-  "nl": "\"Mijn notities\" heet nu \"Notities\".",
-  "en": "\"My notes\" renamed \"Notes\".",
-  "es": "\"Mis notas\" ahora \"Notas\".",
-  "de": "\"Meine Notizen\" heißt jetzt \"Notizen\"."
+  "nl": "Correctie: commentaar en intro van Psalmen, Hooglied, Jesaja, Jeremia, Klaagliederen en Ezechiël stonden op de verkeerde plek; nu goed. Nieuw Psalmen-overzicht.",
+  "en": "Fix: Psalms, Isaiah, Jeremiah, Lamentations, Ezekiel data now under the correct books; new Psalms outline.",
+  "es": "Corrección de libros (Salmos, Isaías, Jeremías, Lamentaciones, Ezequiel); nuevo esquema de Salmos.",
+  "de": "Korrektur der Buchzuordnung; neue Psalmen-Übersicht."
  },
  "log": [
   {
@@ -507,6 +507,15 @@
     "en": "Thinner EGW/SDA/AI bar in split screen; split pane can be dragged higher.",
     "es": "Barra EGW/SDA/AI más delgada; panel dividido se puede arrastrar más arriba.",
     "de": "Schmalere EGW/SDA/KI-Leiste; Split-Fenster höher ziehbar."
+   }
+  },
+  {
+   "v": "20261211t",
+   "notes": {
+    "nl": "\"Mijn notities\" heet nu \"Notities\".",
+    "en": "\"My notes\" renamed \"Notes\".",
+    "es": "\"Mis notas\" ahora \"Notas\".",
+    "de": "\"Meine Notizen\" heißt jetzt \"Notizen\"."
    }
   }
  ]
