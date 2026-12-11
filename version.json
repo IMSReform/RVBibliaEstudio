@@ -1,10 +1,10 @@
 {
- "v": "20261211e",
+ "v": "20261211q",
  "notes": {
-  "nl": "Commentaar-tabs: alle namen wit, gekozen tab met donkerblauwe achtergrond.",
-  "en": "Commentary tabs: all names white, selected tab on a darker blue background.",
-  "es": "Pestañas de comentarios: todos los nombres en blanco, la seleccionada sobre fondo azul más oscuro.",
-  "de": "Kommentar-Tabs: alle Namen weiß, die gewählte auf dunklerem Blau."
+  "nl": "Nieuw: SDA-commentaar (Engels) en intro (Engels) voor Psalmen, Jesaja, Jeremia, Klaagliederen en Ezechiël.",
+  "en": "New: SDA Bible Commentary and introductions for Psalms, Isaiah, Jeremiah, Lamentations and Ezekiel.",
+  "es": "Nuevo: Comentario Bíblico ASD e introducciones de Salmos, Isaías, Jeremías, Lamentaciones y Ezequiel.",
+  "de": "Neu: Adventistischer Bibelkommentar und Einleitungen zu Psalmen, Jesaja, Jeremia, Klagelieder und Hesekiel."
  },
  "log": [
   {
@@ -372,6 +372,114 @@
     "en": "New: SDA Bible Commentary on John with introduction.",
     "es": "Nuevo: Comentario Bíblico ASD de Juan con introducción.",
     "de": "Neu: Adventistischer Bibelkommentar zu Johannes mit Einleitung (Englisch)."
+   }
+  },
+  {
+   "v": "20261211e",
+   "notes": {
+    "nl": "Commentaar-tabs: alle namen wit, gekozen tab met donkerblauwe achtergrond.",
+    "en": "Commentary tabs: all names white, selected tab on a darker blue background.",
+    "es": "Pestañas de comentarios: todos los nombres en blanco, la seleccionada sobre fondo azul más oscuro.",
+    "de": "Kommentar-Tabs: alle Namen weiß, die gewählte auf dunklerem Blau."
+   }
+  },
+  {
+   "v": "20261211f",
+   "notes": {
+    "nl": "Nieuw: SDA-commentaar op Matteüs (Engels), intro in het Nederlands, extra onderwerpen onder Achtergrond.",
+    "en": "New: SDA Bible Commentary on Matthew, introduction, and extra topics under Background.",
+    "es": "Nuevo: Comentario Bíblico ASD de Mateo, introducción y temas extra en Antecedentes.",
+    "de": "Neu: Adventistischer Bibelkommentar zu Matthäus, Einleitung und Zusatzthemen unter Hintergrund."
+   }
+  },
+  {
+   "v": "20261211g",
+   "notes": {
+    "nl": "Commentaar-tabbalk: felle turquoise, gekozen tab oranje, dunne donkergrijze lijn.",
+    "en": "Commentary tab bar: vivid teal, selected tab orange, thin dark-grey line.",
+    "es": "Barra de pestañas: turquesa vivo, pestaña seleccionada naranja, línea gris oscura fina.",
+    "de": "Kommentar-Tableiste: kräftiges Türkis, gewählter Tab orange, dünne dunkelgraue Linie."
+   }
+  },
+  {
+   "v": "20261211h",
+   "notes": {
+    "nl": "Achtergrond bij Matteüs toont alleen de eigen onderwerpen (geen heiligdom-kaarten).",
+    "en": "Background for Matthew shows only its own topics (no sanctuary cards).",
+    "es": "Antecedentes de Mateo muestra solo sus propios temas.",
+    "de": "Hintergrund bei Matthäus zeigt nur die eigenen Themen."
+   }
+  },
+  {
+   "v": "20261211i",
+   "notes": {
+    "nl": "Achtergrond: eigen onderwerpen van het boek komen bovenaan, heiligdom-kaarten blijven.",
+    "en": "Background: the book’s own topics appear first, sanctuary cards stay.",
+    "es": "Antecedentes: los temas del libro van primero; las tarjetas del santuario se mantienen.",
+    "de": "Hintergrund: die Themen des Buches zuerst, Heiligtumskarten bleiben."
+   }
+  },
+  {
+   "v": "20261211j",
+   "notes": {
+    "nl": "Nieuw: SDA-commentaar op Markus (Engels), intro in het Nederlands, extra onderwerpen onder Achtergrond.",
+    "en": "New: SDA Bible Commentary on Markus, introduction, and extra topics under Background.",
+    "es": "Nuevo: Comentario Bíblico ASD de Markus, introducción y temas extra en Antecedentes.",
+    "de": "Neu: Adventistischer Bibelkommentar zu Markus, Einleitung und Zusatzthemen unter Hintergrund."
+   }
+  },
+  {
+   "v": "20261211k",
+   "notes": {
+    "nl": "Nieuw: SDA-commentaar op Lukas (Engels), intro in het Nederlands, extra onderwerpen onder Achtergrond.",
+    "en": "New: SDA Bible Commentary on Lukas, introduction, and extra topics under Background.",
+    "es": "Nuevo: Comentario Bíblico ASD de Lukas, introducción y temas extra en Antecedentes.",
+    "de": "Neu: Adventistischer Bibelkommentar zu Lukas, Einleitung und Zusatzthemen unter Hintergrund."
+   }
+  },
+  {
+   "v": "20261211l",
+   "notes": {
+    "nl": "Splitscreen onthoudt de inhoud (vertaling of commentaar en gekozen tab), niet of hij open is.",
+    "en": "Split screen remembers its content (translation or commentary and tab), not whether it is open.",
+    "es": "La pantalla dividida recuerda su contenido (traducción o comentario y pestaña).",
+    "de": "Der geteilte Bildschirm merkt sich den Inhalt (Übersetzung oder Kommentar und Tab)."
+   }
+  },
+  {
+   "v": "20261211m",
+   "notes": {
+    "nl": "Achtergrond: 6 artikelen (tussentestamentaire periode, Romeinse geschiedenis, vroege kerk, evangelieharmonie, middeleeuwse kerk, Patmos) per thema met \"Toon meer\", bij alle NT-boeken.",
+    "en": "Background: 6 articles (between the Testaments, Roman history, early church, gospel harmony, medieval church, Patmos) by theme with \"Show more\", for all NT books.",
+    "es": "Antecedentes: 6 artículos por temas con \"Mostrar más\" en todos los libros del NT.",
+    "de": "Hintergrund: 6 Artikel nach Themen mit \"Mehr anzeigen\" bei allen NT-Büchern."
+   }
+  },
+  {
+   "v": "20261211n",
+   "notes": {
+    "nl": "Gekozen commentaar-tab: donkerblauw.",
+    "en": "Selected commentary tab: dark blue.",
+    "es": "Pestaña de comentario seleccionada: azul oscuro.",
+    "de": "Gewählter Kommentar-Tab: dunkelblau."
+   }
+  },
+  {
+   "v": "20261211o",
+   "notes": {
+    "nl": "Nieuw: SDA-commentaar (Engels) en intro voor Handelingen t/m Openbaring (behalve 2 Tessalonicenzen), extra onderwerpen onder Achtergrond.",
+    "en": "New: SDA Bible Commentary and introductions for Acts through Revelation (except 2 Thessalonians), extra topics under Background.",
+    "es": "Nuevo: Comentario Bíblico ASD e introducciones de Hechos a Apocalipsis (excepto 2 Tesalonicenses), temas extra en Antecedentes.",
+    "de": "Neu: Adventistischer Bibelkommentar und Einleitungen von Apostelgeschichte bis Offenbarung (außer 2. Thessalonicher), Zusatzthemen unter Hintergrund."
+   }
+  },
+  {
+   "v": "20261211p",
+   "notes": {
+    "nl": "Nederlandse intro (titel, auteurschap, setting, thema) voor Handelingen t/m Openbaring.",
+    "en": "Dutch introductions for Acts to Revelation.",
+    "es": "Introducciones en neerlandés de Hechos a Apocalipsis.",
+    "de": "Niederländische Einleitungen für Apostelgeschichte bis Offenbarung."
    }
   }
  ]
