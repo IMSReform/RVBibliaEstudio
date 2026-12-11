@@ -1,10 +1,10 @@
 {
- "v": "20261210y",
+ "v": "20261211a",
  "notes": {
-  "nl": "Update-melding toont nu alle wijzigingen sinds jouw laatste update.",
-  "en": "The update notice now lists all changes since your last update.",
-  "es": "El aviso de actualización muestra ahora todos los cambios desde tu última actualización.",
-  "de": "Die Update-Meldung zeigt jetzt alle Änderungen seit deinem letzten Update."
+  "nl": "Commentaar in de splitscreen (EGW, SDA, AI, notities) als doorlopende tekst; opties in de header; EGW-citaten hebben eigen titels; instellingen overzichtelijker.",
+  "en": "Commentary in the split screen (EGW, SDA, AI, notes) as continuous text; options in the header; EGW quotes have their own titles; tidier settings.",
+  "es": "Comentarios en la pantalla dividida (EGW, SDA, IA, notas) como texto continuo; opciones en el encabezado; las citas de EGW tienen títulos propios; ajustes más ordenados.",
+  "de": "Kommentare im Split-Screen (EGW, SDA, KI, Notizen) als Fließtext; Optionen in der Kopfzeile; EGW-Zitate haben eigene Titel; übersichtlichere Einstellungen."
  },
  "log": [
   {
@@ -319,6 +319,24 @@
    "en": "• Bible maps: 15 new story maps (e.g. Gideon, Samson, Deborah, Elisha, Joshua at Gibeon, Jesus and the Samaritan woman, Emmaus, Antioch)",
    "es": "• Mapas bíblicos: 15 nuevos mapas de relatos (Gedeón, Sansón, Débora, Eliseo, Josué en Gabaón, Jesús y la samaritana, Emaús, Antioquía)",
    "de": "• Bibelkarten: 15 neue Geschichtenkarten (u. a. Gideon, Simson, Debora, Elisa, Josua bei Gibeon, Jesus und die Samariterin, Emmaus, Antiochia)"
+  },
+  {
+   "v": "20261210y",
+   "notes": {
+    "nl": "Update-melding toont nu alle wijzigingen sinds jouw laatste update.",
+    "en": "The update notice now lists all changes since your last update.",
+    "es": "El aviso de actualización muestra ahora todos los cambios desde tu última actualización.",
+    "de": "Die Update-Meldung zeigt jetzt alle Änderungen seit deinem letzten Update."
+   }
+  },
+  {
+   "v": "20261210z",
+   "notes": {
+    "nl": "Pen/Apple Pencil in de SSL, de SSL onthoudt je les, lettertype Serif/Sans-serif en keuze voor de splitscreen-knop in de instellingen.",
+    "en": "Pencil support in the SSL, the SSL remembers your lesson, Serif/Sans-serif font and a split-screen button option in settings.",
+    "es": "Lápiz en la ELS, la ELS recuerda tu lección, tipo de letra Serif/Sans-serif y opción del botón de pantalla dividida en los ajustes.",
+    "de": "Stift in der SSL, die SSL merkt sich deine Lektion, Schriftart Serif/Sans-serif und Option für die Split-Screen-Taste in den Einstellungen."
+   }
   }
  ]
 }
