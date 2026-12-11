@@ -991,6 +991,8 @@ body.dark .split-pane-trans{
 }
 .split-pane-ref{display:none}
 .split-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:20px;background:var(--paper2);will-change:scroll-position}
+.sc-vref{color:var(--c1,#0d4f6c)}
+body.dark .sc-vref{color:var(--teal2)}
 body.dark .split-trans-menu{background:rgba(28,68,82,.92);border-color:rgba(255,255,255,.12)}
 .split-trans-menu{
  position:fixed;
@@ -12896,7 +12898,7 @@ function renderSplitCmnt(vDiv,bi,ci){
  var last=-1;
  items.forEach(function(it){
  if(it.vi!==last){
- var h=mk('div','');h.style.cssText='margin:'+(last<0?'0':'18px')+' 0 4px;font-size:12px;font-weight:800;color:var(--teal2);font-family:Gilroy,sans-serif;letter-spacing:.3px';
+ var h=mk('div','sc-vref');h.style.cssText='margin:'+(last<0?'0':'18px')+' 0 4px;font-size:12px;font-weight:800;font-family:Gilroy,sans-serif;letter-spacing:.3px';
  h.textContent=locBookName(bi)+' '+(ci+1)+':'+(it.vi+1);body.appendChild(h);last=it.vi;
  }
  if(it.title){var t=mk('div','');t.style.cssText='font-size:13px;font-weight:800;color:var(--teal2);text-transform:uppercase;letter-spacing:.8px;margin:10px 0 3px;font-family:Gilroy,sans-serif';t.textContent=it.title;body.appendChild(t);}
