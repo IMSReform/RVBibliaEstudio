@@ -20547,7 +20547,7 @@ window.showBibleMap=function(ids,anchor){
   st.zf=initZoom();st.zf0=st.zf;
   buildHdr();buildChips();paint(true);gotoStep(st.step,false,true);
  }
- function exitStory(){stopPlay();st.mode='map';st.story=null;card.style.display='none';st.mk=pickMap(placeIds);st.zf=initZoom();st.zf0=st.zf;buildHdr();buildChips();paint(true);}
+ function exitStory(){stopPlay();st.cardMin=false;card.style.cssText='position:absolute;left:12px;bottom:34px;right:12px;max-width:560px;z-index:4;display:none';st.mode='map';st.story=null;card.style.display='none';st.mk=pickMap(placeIds);st.zf=initZoom();st.zf0=st.zf;buildHdr();buildChips();paint(true);}
  function stopPlay(){if(st.play){clearInterval(st.play);st.play=null;}}
  function gotoStep(i,fromUser,first){
   var S=st.story.s;if(i<0||i>=S.length)return;
@@ -20564,11 +20564,45 @@ window.showBibleMap=function(ids,anchor){
   var box=E('div','background:rgba(38,38,38,.96);color:#fff;border-radius:16px;padding:14px 16px 10px;box-shadow:0 8px 28px rgba(0,0,0,.45);font-size:15.5px;line-height:1.45');
   var head=E('div','display:flex;align-items:center;gap:8px;margin-bottom:6px');
   head.appendChild(E('div','width:24px;height:24px;border-radius:50%;background:#1f7fdc;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:0 0 auto',String(st.step+1)));
-  head.appendChild(E('div','font-size:12px;font-weight:700;opacity:.7',(st.step+1)+' / '+S.length));
+  head.appendChild(E('div','font-size:12px;font-weight:700;opacity:.7;flex:1 1 auto',(st.step+1)+' / '+S.length+'   \u2630'));
+  head.style.cssText+=';cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none';
+  var mn=E('button','border:0;border-radius:50%;width:28px;height:28px;font-size:14px;font-weight:800;cursor:pointer;background:rgba(255,255,255,.14);color:#fff;padding:0',st.cardMin?'\u25b4':'\u25be');
+  mn.onpointerdown=function(e){e.stopPropagation();};mn.onclick=function(e){e.stopPropagation();st.cardMin=!st.cardMin;showCard();};
+  var xb=E('button','border:0;border-radius:50%;width:28px;height:28px;font-size:14px;font-weight:800;cursor:pointer;background:rgba(255,255,255,.14);color:#fff;padding:0','\u2715');
+  xb.setAttribute('aria-label',T.close);xb.onpointerdown=function(e){e.stopPropagation();};xb.onclick=function(e){e.stopPropagation();exitStory();};
+  head.appendChild(mn);head.appendChild(xb);
+  head.onpointerdown=function(e){
+   var wr=wrap.getBoundingClientRect(),cr=card.getBoundingClientRect(),dx=e.clientX-cr.left,dy=e.clientY-cr.top;
+   card.style.left=(cr.left-wr.left)+'px';card.style.top=(cr.top-wr.top)+'px';card.style.right='auto';card.style.bottom='auto';card.style.width=cr.width+'px';
+   try{head.setPointerCapture(e.pointerId);}catch(_){}
+   head.style.cursor='grabbing';
+   head.onpointermove=function(ev){var nx=ev.clientX-wr.left-dx,ny=ev.clientY-wr.top-dy;nx=Math.max(0,Math.min(wr.width-cr.width,nx));ny=Math.max(0,Math.min(wr.height-60,ny));card.style.left=nx+'px';card.style.top=ny+'px';};
+   head.onpointerup=head.onpointercancel=function(){head.onpointermove=null;head.style.cursor='grab';};
+  };
   box.appendChild(head);
+  if(st.cardMin){card.appendChild(box);return;}
   box.appendChild(E('div','',fillTxt(s.t[LI[L]],L)));
   var lk=E('a','display:inline-block;margin-top:6px;color:#79b6ff;font-weight:700;text-decoration:none;cursor:pointer',refText(s.ref,L));
   lk.onclick=function(){var r=s.ref;stopPlay();panel.remove();gotoRef(r);};box.appendChild(lk);
+  try{
+   var pid=s.at,pn=pid?((pid.charAt(0)==='w')?D.wt[+pid.slice(1)].n[LI[L]]:(PID[pid]?PID[pid].n[LI[L]]:null)):null,pc=pid?coordsOf(pid,'Israel')||coordsOf(pid,st.mk):null;
+   if(pn){
+    var pr=E('div','display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px');
+    function lb(txt,url){var a=E('a','border-radius:12px;padding:5px 11px;font-size:12.5px;font-weight:700;text-decoration:none;background:rgba(255,255,255,.14);color:#fff',txt);a.href=url;a.target='_blank';a.rel='noopener';return a;}
+    var q=encodeURIComponent(pn);
+    pr.appendChild(lb('\ud83d\udccd Google Maps',pc?'https://www.google.com/maps/search/?api=1&query='+pc[0]+','+pc[1]:'https://www.google.com/maps/search/?api=1&query='+q));
+    pr.appendChild(lb('\ud83d\udcf7 '+({nl:"Foto's",es:'Fotos',en:'Photos',de:'Fotos'}[L]||'Photos'),'https://www.google.com/search?tbm=isch&q='+q));
+    box.appendChild(pr);
+    var ph=E('div','margin-top:8px;display:none;gap:10px;align-items:center;font-size:12.5px;line-height:1.35');box.appendChild(ph);
+    var wl=({nl:'nl',es:'es',en:'en',de:'de'}[L]||'en'),key=wl+':'+pn;
+    var W=window._wikiCache=window._wikiCache||{};
+    function showW(r){if(!r||!r.th)return;ph.style.display='flex';ph.innerHTML='';var im=E('img','width:84px;height:84px;object-fit:cover;border-radius:10px;flex:0 0 auto');im.src=r.th;im.alt=r.t;ph.appendChild(im);var tx=E('div','');tx.appendChild(E('div','font-weight:800',r.t));var a=E('a','color:#79b6ff;font-weight:700;text-decoration:none','Wikipedia \u2197');a.href=r.u;a.target='_blank';a.rel='noopener';tx.appendChild(a);ph.appendChild(tx);}
+    if(W[key]!==undefined)showW(W[key]);
+    else if(navigator.onLine!==false){
+     fetch('https://'+wl+'.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=pageimages&piprop=thumbnail&pithumbsize=300&gsrsearch='+q).then(function(r){return r.json();}).then(function(j){var pg=j&&j.query&&j.query.pages,k=pg&&Object.keys(pg)[0],o=k&&pg[k],r=(o&&o.thumbnail)?{t:o.title,th:o.thumbnail.source,u:'https://'+wl+'.wikipedia.org/?curid='+o.pageid}:null;W[key]=r;if(st.step===S.indexOf(s))showW(r);}).catch(function(){});
+    }
+   }
+  }catch(e){}
   var ctr=E('div','display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.15)');
   function cb(txt,fn,dis){var b=E('button','border:0;border-radius:14px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;background:rgba(255,255,255,.14);color:#fff;'+(dis?'opacity:.35;':''),txt);if(!dis)b.onclick=fn;return b;}
   ctr.appendChild(cb('‹ '+T.prev,function(){gotoStep(st.step-1,true);},st.step===0));
@@ -20961,7 +20995,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261214r';
+var BUILD='20261214s';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
