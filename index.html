@@ -20961,7 +20961,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261214m';
+var BUILD='20261214n';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -22994,7 +22994,7 @@ function openPop(idxs,bi,ci,vi){
  var cur=0,dfOn=false;
  function draw(){
   var d=D[idxs[cur]],h='';
-  h+='<div class="sh"><div class="st"><span class="tg '+typeOf(d)+'">'+t(typeOf(d))+'</span>'+esc(ttl(d))+'</div><button class="sdf'+(dfOn?' on':'')+'">'+t('diff')+'</button><button class="sx" aria-label="'+t('close')+'">✕</button></div>';
+  h+='<div class="sh"><div class="st"><span class="tg '+typeOf(d)+'">'+t(typeOf(d))+'</span>'+esc(ttl(d))+'</div>'+(window.SYNCMP&&window.SYNCMP[d[0]]?'<button class="sdf">'+t('diff')+'</button>':'')+'<button class="sx" aria-label="'+t('close')+'">✕</button></div>';
   if(idxs.length>1){h+='<div class="ch">'+idxs.map(function(i,k){return '<button data-k="'+k+'" class="'+(k===cur?'on':'')+'">'+esc(ttl(D[i]))+'</button>';}).join('')+'</div>';}
   for(var g=0;g<4;g++){
    h+='<div class="row"><div class="gn">'+esc(gname(g))+'</div>';
@@ -23005,15 +23005,15 @@ function openPop(idxs,bi,ci,vi){
    h+='<div class="tx" style="display:none" data-gx="'+g+'"></div></div>';
   }
   try{var sm=window.SYNSUM&&window.SYNSUM[d[0]];if(sm){var li=L()==='nl'?0:L()==='es'?1:2;h+='<div class="sum"><div class="sl">'+({nl:'Samenvatting: de evangeliën samengevoegd',es:'Resumen: los evangelios combinados',en:'Summary: the Gospels combined'}[L()]||'Summary: the Gospels combined')+'</div>'+esc(sm[li])+'</div>';}}catch(e){}
-  h+='<div class="bt">'+(window.SYNCMP&&window.SYNCMP[d[0]]?'<button class="bt-cmp">'+({nl:'Vergelijking',es:'Comparación',en:'Comparison'}[L()]||'Comparison')+'</button>':'')+'<button class="bt-tab">'+t('tab')+'</button></div>';
+  h+='<div class="bt">'+'<button class="bt-tab">'+t('tab')+'</button></div>';
   pop.innerHTML=h;pop.classList.add('on');
   pop.querySelector('.sx').onclick=close;
   [].forEach.call(pop.querySelectorAll('.ch button'),function(b){b.onclick=function(){cur=+b.dataset.k;draw();};});
   pop.querySelector('.bt-tab').onclick=function(){openTab(D[idxs[cur]]);};
-  var bc=pop.querySelector('.bt-cmp');if(bc)bc.onclick=function(){openCmp(D[idxs[cur]]);};
+  
   [].forEach.call(pop.querySelectorAll('.pill.cur'),function(b){var r=b.closest('.row');if(r)r.classList.add('cur');});
   pop.classList.toggle('df',dfOn);
-  pop.querySelector('.sdf').onclick=function(){dfOn=!dfOn;this.classList.toggle('on',dfOn);pop.classList.toggle('df',dfOn);};
+  var sdf=pop.querySelector('.sdf');if(sdf)sdf.onclick=function(){openCmp(D[idxs[cur]]);};
   function mark(){var bx=[].slice.call(pop.querySelectorAll('.tx')).filter(function(x){return x._o;}),cnt={};
    bx.forEach(function(x){var seen={};x._o.forEach(function(o){words(o.t).forEach(function(w){seen[w]=1;});});Object.keys(seen).forEach(function(w){cnt[w]=(cnt[w]||0)+1;});});
    bx.forEach(function(x){var body=x._o.map(function(o){var tx=esc(o.t).replace(/[^\s<>&;]+/g,function(w){var k=w.toLowerCase().replace(/[^a-zà-ÿ0-9]/g,'');return (k.length>=4&&cnt[k]===1)?'<span class="u">'+w+'</span>':w;});return '<sup>'+(o.c!==x._p.c1?o.c+':':'')+o.v+'</sup>'+tx;}).join(' ');
@@ -23059,7 +23059,7 @@ function openTab(d){
  (function(){var fs=18;try{fs=parseInt(localStorage.getItem('rbSynFs'))||18;}catch(e){}
   function ap(){fs=Math.max(12,Math.min(34,fs));tab.style.setProperty('--synfs',fs+'px');try{localStorage.setItem('rbSynFs',fs);}catch(e){}}
   ap();document.getElementById('synFm').onclick=function(){fs-=2;ap();};document.getElementById('synFp').onclick=function(){fs+=2;ap();};})();
- document.getElementById('synDf').onclick=function(){this.classList.toggle('on');tab.classList.toggle('df');};
+ (function(){var b=document.getElementById('synDf');if(window.SYNCMP&&window.SYNCMP[d[0]])b.onclick=function(){openCmp(d);};else b.style.display='none';})();
  var G=document.getElementById('synG');
  Promise.all(cols.map(function(c){return c.ref?rangeText(c.g,c.ref).then(function(o){c.items=o;}):0;})).then(function(){
   var parts=[],anc=null;
