@@ -1,12 +1,16 @@
 {
- "v": "20261214k",
+ "v": "20261214l",
  "notes": {
-  "nl": "Sabbatschool: schrijfvak met de Pencil via +; oude pen en zijwaarts schuiven uit.",
-  "en": "Sabbath School: writing box with Pencil via +; old pen and side scrolling off.",
-  "es": "Escuela Sabática: cuadro de escritura con Pencil mediante +; lápiz antiguo y desplazamiento lateral desactivados.",
-  "de": "Verse antippen; Parallelen"
+  "nl": "Parallellen: nieuwe knop \"Vergelijking\" met tabel van verschillen tussen de evangeliën + samenvatting.",
+  "en": "Parallels: new \"Comparison\" button with a table of differences between the Gospels + summary.",
+  "es": "Paralelos: nuevo botón \"Comparación\" con tabla de diferencias entre los evangelios + resumen.",
+  "de": "Parallelen: neue Schaltfläche \"Vergleich\" mit Tabelle der Unterschiede zwischen den Evangelien + Zusammenfassung."
  },
  "log": [
+  {
+   "v": "20261214l",
+   "nl": "Parallellen: nieuwe knop \"Vergelijking\" met tabel van verschillen tussen de evangeliën + samenvatting."
+  },
   {
    "v": "20261213o",
    "nl": "EGW-citaat Marcus 5:6 (DA 337.3) op de juiste plek"
