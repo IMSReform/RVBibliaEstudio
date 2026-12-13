@@ -20960,7 +20960,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261213o';
+var BUILD='20261213p';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -22821,6 +22821,58 @@ b.onclick=function(e){e.stopPropagation();var p=stack.pop();if(!p){show();return
  try{if(window._mainCmnt&&window._mainCmnt.get()!==p.src)window._mainCmnt.set(p.src);}catch(x){}
  renderChapter();show();};
 setTimeout(function(){last={bi:CUR.bi,ci:CUR.ci,src:src()};},800);
+})();</script>
+<script>/*ADDGUT*/(function(){
+var tb=document.getElementById('tbarScroll');if(!tb||typeof CUR==='undefined')return;
+function T(nl,en,es,de){var l=(typeof LANG!=='undefined'?LANG:'en');return l==='nl'?nl:l==='es'?es:l==='de'?de:en;}
+var st=document.createElement('style');
+st.textContent='body.addgut .vrow{padding-left:46px!important}'+
+'body.addgut .vrow::before{content:"+";position:absolute;left:8px;top:50%;margin-top:-11px;width:22px;height:22px;line-height:21px;text-align:center;border-radius:50%;border:1.5px solid var(--teal2,#22a39a);color:var(--teal2,#22a39a);font:600 16px/20px -apple-system,system-ui,sans-serif;opacity:.55;pointer-events:none}'+
+'body.addgut .vrow.ag-on::before{background:var(--teal2,#22a39a);color:#fff;opacity:1}'+
+'body.addgut .vrow.ag-in{background:rgba(34,163,154,.14)!important}'+
+'#agBar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:9000;display:none;align-items:center;gap:4px;background:#1c2b2a;color:#fff;border-radius:24px;padding:5px 6px 5px 14px;box-shadow:0 4px 18px rgba(0,0,0,.35);font:600 13px -apple-system,system-ui,sans-serif;max-width:94vw}'+
+'#agBar.on{display:flex}#agBar button{border:none;border-radius:18px;padding:9px 14px;font:inherit;cursor:pointer;color:#fff;background:var(--teal2,#22a39a)}#agBar button.x{background:rgba(255,255,255,.15);padding:9px 12px}#agBar span{margin-right:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
+document.head.appendChild(st);
+var on=false;try{on=localStorage.getItem('rbAddGut')==='1';}catch(e){}
+var b=document.createElement('button');b.id='addGutBtn';b.type='button';
+b.title=T('Toevoeg-knoppen bij de verzen','Add buttons beside verses','Botones de añadir junto a los versículos','Hinzufügen-Knöpfe neben den Versen');
+b.style.cssText='background:none;border:none;cursor:pointer;padding:6px 8px;color:rgba(255,255,255,.85);flex-shrink:0;line-height:1;margin-left:2px;display:flex;align-items:center';
+b.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>';
+tb.insertBefore(b,tb.firstChild);
+var bar=document.createElement('div');bar.id='agBar';
+bar.innerHTML='<span id="agLbl"></span><button type="button" id="agGo"></button><button type="button" class="x" id="agX">✕</button>';
+document.body.appendChild(bar);
+var anc=null,hi=null,ctx=null;
+function paint(){document.querySelectorAll('.vrow.ag-on,.vrow.ag-in').forEach(function(r){r.classList.remove('ag-on');r.classList.remove('ag-in');});
+ if(!anc)return;var lo=Math.min(anc,hi),up=Math.max(anc,hi);
+ document.querySelectorAll('.vrow').forEach(function(r){if(!ctx||r.dataset.vi==null)return;var rb=r.dataset.bi!=null?+r.dataset.bi:CUR.bi,rc=r.dataset.ci!=null?+r.dataset.ci:CUR.ci;if(rb!==ctx.bi||rc!==ctx.ci)return;var v=+r.dataset.vi;if(v>=lo&&v<=up){r.classList.add('ag-in');if(v===anc)r.classList.add('ag-on');}});}
+function clear(){anc=hi=ctx=null;bar.classList.remove('on');paint();}
+function label(){var lo=Math.min(anc,hi),up=Math.max(anc,hi);return locBookName(ctx.bi)+' '+(ctx.ci+1)+':'+(lo+1)+(up>lo?'–'+(up+1):'');}
+function apply(){document.body.classList.toggle('addgut',on);b.style.color=on?'#7fe3d9':'rgba(255,255,255,.85)';if(!on)clear();}
+b.onclick=function(e){e.stopPropagation();on=!on;try{localStorage.setItem('rbAddGut',on?'1':'0');}catch(x){}apply();try{toast(on?T('Toevoeg-knoppen aan','Add buttons on','Botones activados','Hinzufügen an'):T('Toevoeg-knoppen uit','Add buttons off','Botones desactivados','Hinzufügen aus'),1400);}catch(x){}};
+apply();
+document.addEventListener('click',function(e){
+ if(!on)return;var row=e.target.closest&&e.target.closest('.vrow');if(!row||row.dataset.vi==null)return;
+ var rc=row.getBoundingClientRect();if(e.clientX-rc.left>46)return;
+ e.stopPropagation();e.preventDefault();
+ var bi=row.dataset.bi!=null?+row.dataset.bi:CUR.bi,ci=row.dataset.ci!=null?+row.dataset.ci:CUR.ci,vi=+row.dataset.vi;
+ if(anc!=null&&ctx&&ctx.bi===bi&&ctx.ci===ci){if(vi===anc&&hi===anc){clear();return;}hi=vi;}
+ else{ctx={bi:bi,ci:ci};anc=hi=vi;}
+ paint();
+ var g=document.getElementById('agGo');g.textContent='+ '+T('Toevoegen','Add','Añadir','Hinzufügen');
+ document.getElementById('agLbl').textContent=label()+(anc===hi?'  ·  '+T('tik een ander + voor bereik','tap another + for a range','toca otro + para un rango','weiteres + für Bereich'):'');
+ bar.classList.add('on');
+},true);
+document.getElementById('agX').onclick=function(e){e.stopPropagation();clear();};
+document.getElementById('agGo').onclick=function(e){e.stopPropagation();if(anc==null)return;
+ var lo=Math.min(anc,hi),up=Math.max(anc,hi),bi=ctx.bi,ci=ctx.ci,tx=[];
+ document.querySelectorAll('.vrow').forEach(function(r){if(r.dataset.vi==null)return;var rb=r.dataset.bi!=null?+r.dataset.bi:CUR.bi,rc=r.dataset.ci!=null?+r.dataset.ci:CUR.ci;var v=+r.dataset.vi;if(rb===bi&&rc===ci&&v>=lo&&v<=up&&!r._ag){var t=r.querySelector('.vtxt');if(t&&tx.length<=up-lo)tx.push(t.textContent);}});
+ try{window.getSelection().removeAllRanges();}catch(x){}
+ try{_selRange=null;_selText='';}catch(x){}try{_egwSel=null;}catch(x){}
+ vamTarget={bi:bi,ci:ci,vi:lo,viEnd:up>lo?up:null,txt:tx.join(' ')};
+ clear();
+ try{window.topicAddFromVam();}catch(er){}
+};
 })();</script>
 </body>
 </html>
