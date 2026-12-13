@@ -1,10 +1,10 @@
 {
- "v": "20261213p",
+ "v": "20261213t",
  "notes": {
-  "nl": "Nieuw: + knop links van elk vers (toevoegen aan thema/SSL), aan/uit in de balk",
-  "en": "New: + button left of each verse (add to topic/SSL), toggle in the toolbar",
-  "es": "Nuevo: botón + a la izquierda de cada versículo (añadir a tema/SSL)",
-  "de": "Neu: +-Knopf links neben jedem Vers"
+  "nl": "Uitleg (?) bij toevoegmodus en parallelle plaatsen.",
+  "en": "Help (?) for add mode and parallel passages.",
+  "es": "Ayuda (?) para el modo añadir y pasajes paralelos.",
+  "de": "Verse antippen; Parallelen"
  },
  "log": [
   {
