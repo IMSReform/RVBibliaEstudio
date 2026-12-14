@@ -21056,7 +21056,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zu';
+var BUILD='20261215zw';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -23474,5 +23474,67 @@ function now(){until=0;flush();}
 document.addEventListener('focusout',function(e){if(isTF(e.target))setTimeout(now,0);},true);
 document.addEventListener('visibilitychange',function(){if(document.hidden)now();});
 window.addEventListener('pagehide',now);})();</script>
+<script>/*SRCHIPS*/
+(function(){
+var _o=window.renderSearchResults;if(typeof _o!=='function')return;
+function lab(){var l=(typeof LANG!=='undefined')?LANG:'en';
+ return {nl:['Bijbel','Commentaar','SSL'],es:['Biblia','Comentario','SSL'],de:['Bibel','Kommentar','SSL']}[l]||['Bible','Commentary','SSL'];}
+window.renderSearchResults=function(){
+ var r=_o.apply(this,arguments);
+ try{
+  var box=document.getElementById('searchResults');if(!box||!box.classList.contains('on'))return r;
+  var old=box.querySelector('.sr-chips');if(old)old.remove();
+  var hs=box.querySelectorAll('.sr-count');if(!hs.length)return r;
+  var nB=(typeof _srResults!=='undefined'?_srResults.length:0),nC=(typeof _srCm!=='undefined'&&_srCm?_srCm.length:0),nL=(typeof _srLs!=='undefined'&&_srLs?_srLs.length:0);
+  if((nB?1:0)+(nC?1:0)+(nL?1:0)<2)return r;
+  var tg=[],i=0;tg.push(hs[i++]);
+  if(nC)tg.push(hs[i++]);else tg.push(null);
+  if(nL)tg.push(hs[i++]);else tg.push(null);
+  var L=lab(),N=[nB+(nB>=300?'+':''),nC,nL];
+  var bar=document.createElement('div');bar.className='sr-chips';
+  bar.style.cssText='position:sticky;top:0;z-index:5;display:flex;gap:8px;padding:8px 12px;background:var(--paper);border-bottom:1px solid var(--paper2)';
+  tg.forEach(function(h,k){
+   var b=document.createElement('button');b.type='button';
+   b.textContent=L[k]+' ('+N[k]+')';
+   b.style.cssText='flex:1;padding:8px 6px;border-radius:16px;border:1px solid var(--paper3,#ddd);background:'+(h?'rgba(29,158,117,.12)':'transparent')+';color:'+(h?'var(--teal2,#1d9e75)':'var(--ink3,#999)')+';font:700 12px/1 inherit;font-family:inherit;opacity:'+(h?1:.5);
+   b.onclick=function(){if(!h)return;box.scrollTo({top:Math.max(0,h.offsetTop-bar.offsetHeight),behavior:'smooth'});};
+   bar.appendChild(b);
+  });
+  box.insertBefore(bar,box.firstChild);
+ }catch(e){}
+ return r;
+};
+})();
+</script>
+<script>/*EGWCOPY*/
+(function(){
+function attr(txt){
+ txt=String(txt||'').replace(/\s+$/,'');
+ var m=/\(((?:[^()]|\([^()]*\))*)\)\.?$/.exec(txt);if(!m)return '';
+ var x=m[1].replace(/^\s+|\s+$/g,'');if(!x)return '';
+ return x.charAt(0).toUpperCase()+x.slice(1);
+}
+function wrap(){
+ var o=window.vamCopy;if(typeof o!=='function'||o._egw)return;
+ window.vamCopy=function(){
+  try{
+   if(typeof _egwSel!=='undefined'&&_egwSel&&_egwSel.p&&typeof vamTarget!=='undefined'&&vamTarget){
+    var at=attr(_egwSel.p._egwText),sel=String(vamTarget.txt||'').trim();
+    if(at&&sel){
+     var txt='“'+sel+'” — '+at;
+     if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){try{toast(T('copy')+'!');}catch(e){}});
+     try{closeVAM();}catch(e){}
+     return;
+    }
+   }
+  }catch(e){}
+  return o.apply(this,arguments);
+ };
+ window.vamCopy._egw=1;
+ try{(0,eval)('vamCopy=window.vamCopy');}catch(e){}
+}
+wrap();
+})();
+</script>
 </body>
 </html>
