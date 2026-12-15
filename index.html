@@ -21222,7 +21222,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzk';
+var BUILD='20261215zzn';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -23596,6 +23596,98 @@ if(!oc._ot){var nr=function(){var r=oc.apply(this,arguments);close();decorate();
  try{renderChapter=nr;}catch(e){}window.renderChapter=nr;}
 window.otParOpen=function(i){openTab(i||0);};
 setTimeout(decorate,700);
+})();
+</script>
+<script>/*NOTEKEYS*/
+(function(){if(window._NK)return;window._NK=1;
+document.addEventListener('keydown',function(e){
+ if(!(e.metaKey||e.ctrlKey)||e.altKey)return;
+ var k=(e.key||'').toLowerCase();var cmd=k==='b'?'bold':k==='u'?'underline':k==='i'?'italic':null;if(!cmd)return;
+ var t=e.target;if(!t||!t.closest)return;var ed=t.closest('.st2-ned');if(!ed)return;
+ e.preventDefault();e.stopPropagation();
+ try{document.execCommand(cmd,false,null);}catch(x){}
+ try{ed.dispatchEvent(new Event('input',{bubbles:true}));}catch(x){}
+},true);
+})();
+</script>
+<script>/*RASHI*/
+(function(){
+if(window._RASHI)return;window._RASHI=1;
+if(typeof renderChapter!=='function'||typeof CUR==='undefined')return;
+var D=[{"r":"19:1-2","d":"1","t":["Arrival at Sinai","Aankomst bij de Sinaï","Llegada al Sinaí"]},{"r":"19:3-6","d":"2","t":["Moses ascends; God's message to the people","Mozes klimt op; Gods boodschap aan het volk","Moisés sube; mensaje de Dios al pueblo"]},{"r":"19:7-8","d":"2","t":["The people answer: all the LORD has spoken we will do","Het volk antwoordt: alles wat de HEER gesproken heeft, zullen wij doen","El pueblo responde: haremos todo lo que Jehová ha dicho"]},{"r":"19:9","d":"3","t":["Moses returns the answer; God will come in a thick cloud","Mozes brengt het antwoord terug; God komt in een dichte wolk","Moisés lleva la respuesta; Dios vendrá en una nube espesa"]},{"r":"19:10-13","d":"4","t":["Sanctification, washing garments, boundary around the mountain","Heiliging, kleren wassen, grens rond de berg","Santificación, lavar vestidos, límite alrededor del monte"]},{"r":"24:1-2","d":"4","t":["Spoken before the Ten Commandments: Moses, Aaron and the elders are called (Rashi on 24:1)","Vóór de Tien Geboden gesproken: Mozes, Aäron en de oudsten worden geroepen (Rashi bij 24:1)","Dicho antes de los Diez Mandamientos: Moisés, Aarón y los ancianos son llamados (Rashi en 24:1)"]},{"r":"24:3-8","d":"5","t":["Covenant ceremony: altar, twelve pillars, blood, 'we will do'","Verbondssluiting: altaar, twaalf stenen, bloed, 'wij zullen doen'","Pacto: altar, doce piedras, sangre, «haremos»"]},{"r":"24:9-11","d":"5","t":["The elders see the God of Israel (placement uncertain)","De oudsten zien de God van Israël (plaats onzeker)","Los ancianos ven al Dios de Israel (lugar incierto)"]},{"r":"19:14-25","d":"6","t":["Moses descends; preparation, thunder, trumpet, warning","Mozes daalt af; voorbereiding, donder, bazuin, waarschuwing","Moisés baja; preparación, truenos, trompeta, advertencia"]},{"r":"20:1-17","d":"6","t":["The Ten Commandments","De Tien Geboden","Los Diez Mandamientos"]},{"r":"20:18-21","d":"6","t":["The people tremble and stand far off","Het volk beeft en blijft op afstand","El pueblo tiembla y se queda lejos"]},{"r":"20:22-23:33","d":"7","t":["Further laws (the Book of the Covenant)","Verdere wetten (het Verbondsboek)","Otras leyes (el Libro del Pacto)"]},{"r":"24:12-18","d":"7","t":["Moses ascends for the stone tablets (40 days)","Mozes klimt de berg op voor de stenen tafelen (40 dagen)","Moisés sube por las tablas de piedra (40 días)"]}],BI=1;
+function L(){var l='en';try{l=LANG;}catch(e){}return l;}
+var S={nl:{sub:'Dit is een uitleg (interpretatie) van Rashi — geen vaststaande volgorde van de tekst',btn:'Sinaï: volgorde volgens Rashi (interpretatie)',ttl:'Sinaï — volgorde volgens Rashi',day:'Dag',sv:'Sivan',go:'Ga naar',back:'↩ terug in de tekst (Exodus-volgorde verspringt)',fwd:'↪ springt vooruit in de tekst',note:'Rashi (bij Ex 24:1) en de Mechilta lezen Ex 24:1-11 als gesproken vóór de Tien Geboden. Veel anderen (o.a. SDA-commentaar, Ramban) lezen Ex 19–20 gewoon achter elkaar. Dagen en enkele plaatsen (zoals 24:9-11) zijn bij benadering.',tx:'In de tekst'},
+es:{sub:'Esta es una interpretación de Rashi — no un orden establecido del texto',btn:'Sinaí: orden según Rashi (interpretación)',ttl:'Sinaí — orden según Rashi',day:'Día',sv:'Siván',go:'Ir a',back:'↩ vuelve atrás en el texto',fwd:'↪ salta adelante en el texto',note:'Rashi (en Éx 24:1) y la Mejilta leen Éx 24:1-11 como dicho antes de los Diez Mandamientos. Otros (p. ej. Comentario ASD, Rambán) leen Éx 19–20 en secuencia. Los días y algunos lugares (como 24:9-11) son aproximados.',tx:'En el texto'},
+de:{sub:'Dies ist eine Auslegung (Interpretation) Raschis — keine feststehende Textreihenfolge',btn:'Sinai: Reihenfolge nach Raschi (Auslegung)',ttl:'Sinai — Reihenfolge nach Raschi',day:'Tag',sv:'Siwan',go:'Gehe zu',back:'↩ zurück im Text',fwd:'↪ springt im Text vor',note:'Raschi (zu 2Mo 24:1) liest 24:1-11 als vor den Zehn Geboten gesprochen. Andere lesen 19–20 fortlaufend. Tage und manche Stellen (z. B. 24:9-11) sind ungefähr.',tx:'Im Text'},
+en:{sub:'This is an interpretation by Rashi — not a fixed order of the text',btn:'Sinai: order according to Rashi (interpretation)',ttl:'Sinai — order according to Rashi',day:'Day',sv:'Sivan',go:'Go to',back:'↩ back in the text',fwd:'↪ jumps forward in the text',note:'Rashi (on Ex 24:1) and the Mekhilta read Ex 24:1-11 as spoken before the Ten Commandments. Others (e.g. SDA Commentary, Ramban) read Ex 19–20 in sequence. Days and some placements (e.g. 24:9-11) are approximate.',tx:'In the text'}};
+function t(k){return (S[L()]||S.en)[k];}
+function ttl(d){var l=L();return l==='nl'?d.t[1]:l==='es'?d.t[2]:d.t[0];}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+var re=/^(\d+):(\d+)(?:-(?:(\d+):)?(\d+))?$/;
+function parse(r){var m=re.exec(r);var c1=+m[1],v1=+m[2],c2=m[3]?+m[3]:c1,v2=m[4]?+m[4]:v1;return {c1:c1,v1:v1,c2:c2,v2:v2};}
+D.forEach(function(d){d.q=parse(d.r);});
+var st=document.createElement('style');
+st.textContent='#rsBtn{display:block;margin:6px auto 10px;padding:7px 14px;border:1px solid #c58b2a;border-radius:18px;background:#fff6e2;color:#8a5a00;font:600 13px/1.2 -apple-system,system-ui,sans-serif;cursor:pointer}'+
+'.rsb{display:inline-block;margin-left:3px;padding:0 4px;border-radius:6px;background:#c58b2a;color:#fff;font:700 9px/14px system-ui;cursor:pointer;vertical-align:super}'+
+'#rsOv{position:fixed;inset:0;z-index:2147483300;background:#f6f3ee;color:#222;overflow:auto;display:none;-webkit-overflow-scrolling:touch;padding-bottom:60px}#rsOv.on{display:block}'+
+'#rsOv .hd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:12px 14px;background:#c58b2a;color:#fff;font:700 16px system-ui}#rsOv .hd span{flex:1}#rsOv .hd small{display:block;margin-top:3px;font:italic 400 12px/1.3 system-ui;opacity:.92}#rsOv .hd button{border:0;background:rgba(255,255,255,.25);color:#fff;font-size:20px;border-radius:50%;width:34px;height:34px}'+
+'#rsOv .nt{margin:12px 14px;font:13px/1.4 system-ui;color:#6b5a3a;background:#fff6e2;border-radius:10px;padding:10px 12px}'+
+'#rsOv .cd{margin:0 14px;background:#fff;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.12);padding:12px 14px}#rsOv .cd.cur{outline:2px solid #c58b2a}'+
+'#rsOv .cd .n{display:flex;gap:8px;align-items:center;font:700 12px system-ui;color:#8a5a00}#rsOv .cd .n b{background:#c58b2a;color:#fff;border-radius:50%;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center}'+
+'#rsOv .cd h4{margin:6px 0;font:700 15px/1.3 system-ui}#rsOv .cd .tx{font:15px/1.5 Georgia,serif;max-height:7.5em;overflow:hidden;position:relative}#rsOv .cd.open .tx{max-height:none}#rsOv .cd sup{color:#999;font-size:10px;margin-right:1px}'+
+'#rsOv .cd .ac{display:flex;gap:14px;margin-top:8px;font:600 13px system-ui;color:#2d7fb8}#rsOv .cd .ac span{cursor:pointer}'+
+'#rsOv .cn{margin:0 14px;text-align:center;padding:8px 0;font:600 12px system-ui;color:#999}#rsOv .cn.bk{color:#c0392b}#rsOv .cn.fw{color:#2d7fb8}#rsOv .cn i{display:block;font-style:normal;font-size:18px;line-height:14px}';
+document.head.appendChild(st);
+var ov=document.createElement('div');ov.id='rsOv';document.body.appendChild(ov);
+var loaded={};
+function getText(d){
+ if(loaded[d.r])return Promise.resolve(loaded[d.r]);
+ var p=d.q,out=[],chain=Promise.resolve();
+ for(var c=p.c1;c<=p.c2;c++)(function(c){chain=chain.then(function(){return Promise.resolve(fetchV(BI,c-1)).then(function(vs){
+  if(!vs)return;var a=(c===p.c1?p.v1:1),b=(c===p.c2?p.v2:vs.length);
+  for(var v=a;v<=b&&v<=vs.length;v++)out.push('<sup>'+(c!==p.c1?c+':':'')+v+'</sup>'+esc(vs[v-1]));});});})(c);
+ return chain.then(function(){return loaded[d.r]=out.join(' ');});
+}
+function jump(d){ov.classList.remove('on');try{goRef({bi:BI,ci:d.q.c1-1,vi:d.q.v1-1});}catch(e){CUR.bi=BI;CUR.ci=d.q.c1-1;renderChapter();}}
+function openOv(focus){
+ var h='<div class="hd"><span>'+esc(t('ttl'))+'<small>'+esc(t('sub'))+'</small></span><button type="button">×</button></div><div class="nt">'+esc(t('note'))+'</div>';
+ D.forEach(function(d,i){
+  if(i>0){var a=D[i-1].q,b=d.q;var pos=function(q){return q.c1*1000+q.v1;};
+   var cls=pos(b)<pos(a)?'bk':(pos(b)>pos(a)+0&&(b.c1>a.c2||b.c1===a.c2&&b.v1>a.v2+1)&&(b.c1-a.c2>0||b.v1-a.v2>1)?'fw':'');
+   h+='<div class="cn '+cls+'"><i>↓</i>'+(cls==='bk'?esc(t('back')):cls==='fw'?esc(t('fwd')):'')+'</div>';}
+  var cur=(CUR.bi===BI&&(CUR.ci+1>=d.q.c1&&CUR.ci+1<=d.q.c2));
+  h+='<div class="cd'+(i===focus?' cur':'')+'" data-i="'+i+'"><div class="n"><b>'+(i+1)+'</b>'+esc(t('day'))+' '+esc(d.d)+' '+esc(t('sv'))+' · '+esc(bn()+' '+d.r)+'</div><h4>'+esc(ttl(d))+'</h4><div class="tx">…</div><div class="ac"><span class="mo">▾</span><span class="gt">↗ '+esc(t('go'))+'</span></div></div>';
+ });
+ ov.innerHTML=h;ov.classList.add('on');
+ ov.querySelector('.hd button').onclick=function(){ov.classList.remove('on');};
+ [].forEach.call(ov.querySelectorAll('.cd'),function(el){var d=D[+el.dataset.i];
+  getText(d).then(function(x){el.querySelector('.tx').innerHTML=x||'—';});
+  el.querySelector('.mo').onclick=function(){el.classList.toggle('open');this.textContent=el.classList.contains('open')?'▴':'▾';};
+  el.querySelector('.gt').onclick=function(){jump(d);};});
+ var f=ov.querySelector('.cd.cur');if(f)setTimeout(function(){ov.scrollTop=f.offsetTop-70;},50);
+}
+function bn(){try{return locBookName(BI);}catch(e){return 'Exodus';}}
+function decorate(){
+ try{
+  var old=document.getElementById('rsBtn');if(old)old.remove();
+  if(CUR.bi!==BI)return;var c=CUR.ci+1;
+  var rel=[];D.forEach(function(d,i){if(c>=d.q.c1&&c<=d.q.c2)rel.push(i);});
+  if(!rel.length)return;
+  var first=document.getElementById('vrow-0');if(!first||!first.parentNode)return;
+  var b=document.createElement('button');b.id='rsBtn';b.type='button';b.textContent='⏱ '+t('btn');
+  b.onclick=function(){openOv(rel[0]);};first.parentNode.insertBefore(b,first);
+  rel.forEach(function(i){var d=D[i];var vi=(c===d.q.c1?d.q.v1:1)-1;
+   var row=document.getElementById('vrow-'+vi);if(!row)return;var vn=row.querySelector('.vnum');if(!vn)return;
+   var s=document.createElement('span');s.className='rsb';s.textContent=(i+1);
+   s.onclick=function(e){e.stopPropagation();e.preventDefault();openOv(i);};vn.appendChild(s);});
+ }catch(e){}
+}
+var oc=window.renderChapter;
+if(!oc._rs){var nr=function(){var r=oc.apply(this,arguments);ov.classList.remove('on');decorate();return r;};nr._rs=1;nr._ot=oc._ot;nr._syn=oc._syn;
+ for(var k in oc){try{nr[k]=oc[k];}catch(e){}}
+ try{renderChapter=nr;}catch(e){}window.renderChapter=nr;}
+window.rashiOpen=function(){openOv(0);};
+setTimeout(decorate,800);
 })();
 </script>
 <script>/*HELPTIP*/
