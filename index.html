@@ -18228,7 +18228,7 @@ function topics(){if(!settings.topics)settings.topics={};return settings.topics;
 function save(){try{saveSettings();}catch(e){}}
 function gid(){return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
-function refOf(it){var s=locBookName(it.bi)+' '+(it.ci+1)+':'+(it.vi+1);if(it.viEnd!=null&&it.viEnd>it.vi)s+='–'+(it.viEnd+1);return s;}
+function refOf(it){if(it.type==='text')return '';var s=locBookName(it.bi)+' '+(it.ci+1)+':'+(it.vi+1);if(it.viEnd!=null&&it.viEnd>it.vi)s+='–'+(it.viEnd+1);return s;}
 var V={mode:'list',id:null,bi:0,ci:0,sel:null,pending:null,delT:null};
 function panel(){
  var p=ge('topicsPanel');if(p)return p;
@@ -18855,6 +18855,11 @@ body.st-topic .study-topic-btn{display:none}
 #stTopicMenu .stm-row.on{background:var(--paper2,#eef);font-weight:800}
 #stTopicMenu .stm-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #stTopicMenu .stm-s{font-size:12px;opacity:.55}
+.stl-clamp{-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.stl-more{display:block;margin:2px 0 0;padding:4px 0;border:none;background:none;color:#3a9d95;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.stl-ta{display:block;width:100%;box-sizing:border-box;min-height:84px;max-height:400px;resize:vertical;border:1px solid rgba(128,128,128,.35);border-radius:8px;padding:8px;font:inherit;font-size:13px;line-height:1.4;background:var(--paper,#fff);color:inherit}
+.stl-add{display:block;margin:8px 0;padding:8px 12px;width:100%;border:1.5px dashed rgba(128,128,128,.5);border-radius:10px;background:none;color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer;opacity:.8}
+.stl-item.tt .stl-txt{cursor:text}
 </style>
 <script>
 /*TOPICSTUDY*/
@@ -18870,7 +18875,7 @@ function t(k){var l='en';try{if(S[LANG])l=LANG;}catch(e){}return S[l][k]||S.en[k
 function topic(){try{return ACT&&settings.topics&&settings.topics[ACT]||null;}catch(e){return null;}}
 function save(){try{saveSettings();}catch(e){}}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
-function refOf(it){var s=locBookName(it.bi)+' '+(it.ci+1)+':'+(it.vi+1);if(it.viEnd!=null&&it.viEnd>it.vi)s+='–'+(it.viEnd+1);return s;}
+function refOf(it){if(it.type==='text')return '';var s=locBookName(it.bi)+' '+(it.ci+1)+':'+(it.vi+1);if(it.viEnd!=null&&it.viEnd>it.vi)s+='–'+(it.viEnd+1);return s;}
 function inStudy(){return document.body.classList.contains('study-open');}
 /* ---- key overrides: notes, ink and sticky notes live under the topic ---- */
 var oBK=studyBoardKey,oNK=studyNoteKey;
@@ -18921,6 +18926,7 @@ var oAC=studyAddCard;
 studyAddCard=window.studyAddCard=function(bi,ci,vi){if(topic())return addVerse(bi,ci,vi);return oAC.apply(this,arguments);};
 /* ---- jump to the source of an item ---- */
 function jump(it,noSheet){
+ if(it.type==='text')return;
  try{studySaveNote(true);}catch(e){}
  CUR.bi=it.bi;CUR.ci=it.ci;
  try{renderStudyRead();}catch(e){}
@@ -18973,6 +18979,18 @@ renderStudyBoard=window.renderStudyBoard=function(){
  canvas.style.minHeight=maxB+'px';
 };
 /* ---- notes view: list of items above the note ---- */
+var EDIT=null;window._stOpen=window._stOpen||{};
+function L(k){var l='en';try{l=LANG;}catch(e){}var d={nl:{txt:'Tekst',add:'Tekst toevoegen / plakken',ph:'Typ of plak tekst…',more:'Toon meer \u25be',less:'Toon minder \u25b4'},es:{txt:'Texto',add:'A\u00f1adir / pegar texto',ph:'Escribe o pega texto\u2026',more:'Ver m\u00e1s \u25be',less:'Ver menos \u25b4'},de:{txt:'Text',add:'Text hinzuf\u00fcgen / einf\u00fcgen',ph:'Text eingeben oder einf\u00fcgen\u2026',more:'Mehr anzeigen \u25be',less:'Weniger \u25b4'},en:{txt:'Text',add:'Add / paste text',ph:'Type or paste text\u2026',more:'Show more \u25be',less:'Show less \u25b4'}};return (d[l]||d.en)[k];}
+function clampTx(tx,id){
+ tx.style.lineHeight='1.4';
+ var fs=parseFloat(getComputedStyle(tx).fontSize)||13,max=Math.round(fs*1.4*5);
+ if(tx.scrollHeight<=max+6)return;
+ var open=!!window._stOpen[id];
+ var b=document.createElement('button');b.type='button';b.className='stl-more';
+ function ap(){if(open){tx.style.maxHeight='';tx.style.overflow='';tx.classList.remove('stl-clamp');b.textContent=L('less');}else{tx.style.maxHeight=max+'px';tx.style.overflow='hidden';tx.classList.add('stl-clamp');b.textContent=L('more');}}
+ b.onclick=function(e){e.stopPropagation();open=!open;window._stOpen[id]=open;ap();};
+ ap();tx.parentNode.insertBefore(b,tx.nextSibling);
+}
 function list(){
  var box=ge('studyTopicList');var tp=topic();
  if(!box){var np=ge('studyNotePane');if(!np)return;box=el('div');box.id='studyTopicList';var ta=ge('studyNoteTa');np.insertBefore(box,ta);}
@@ -18987,6 +19005,7 @@ function list(){
   var c=el('div','stl-item'+(it.type==='quote'?' tq':''));
   var h=el('div','stl-h');h.appendChild(el('span','stl-ref',refOf(it)));
   if(it.type==='quote')h.appendChild(el('span','stl-tag',t('quote')+(it.src?' · '+it.src:'')));
+  if(it.type==='text'){c.className+=' tt';h.appendChild(el('span','stl-tag',L('txt')));}
   var ac=el('span','stl-acts');
   function ab(sym,ttl,fn,dis){var b=el('button','stl-ab',sym);b.type='button';b.title=ttl;if(dis)b.disabled=true;b.onclick=function(e){e.stopPropagation();fn();};ac.appendChild(b);}
   ab('↗',t('go'),function(){jump(it,false);});
@@ -18994,9 +19013,21 @@ function list(){
   ab('↓','',function(){var a=items[idx+1];items[idx+1]=items[idx];items[idx]=a;tp.ts=Date.now();save();refreshViews();},idx===items.length-1);
   ab('✕','',function(){removeItem(tp,it);});
   h.appendChild(ac);c.appendChild(h);
-  var tx=el('div','study-card-txt stl-txt');tx.appendChild(window._TPtxt(it));tapJump(tx,it);c.appendChild(tx);
-  box.appendChild(c);
+  if(it.type==='text'&&EDIT===it.id){
+   var ta=el('textarea','stl-ta');ta.value=it.txt||'';ta.placeholder=L('ph');
+   ta.oninput=function(){it.txt=ta.value;tp.ts=Date.now();};
+   ta.onblur=function(){it.txt=ta.value;tp.ts=Date.now();EDIT=null;if(!String(it.txt).trim())tp.items=(tp.items||[]).filter(function(x){return x!==it;});save();refreshViews();};
+   c.appendChild(ta);box.appendChild(c);setTimeout(function(){try{ta.focus();}catch(e){}},30);return;
+  }
+  var tx=el('div','study-card-txt stl-txt');tx.appendChild(window._TPtxt(it));
+  if(it.type==='text')tx.addEventListener('click',function(){var s=window.getSelection&&window.getSelection();if(s&&!s.isCollapsed&&String(s).trim())return;EDIT=it.id;list();});
+  else tapJump(tx,it);
+  c.appendChild(tx);
+  box.appendChild(c);clampTx(tx,it.id);
  });
+ var addb=el('button','stl-add','\uff0b '+L('add'));addb.type='button';
+ addb.onclick=function(){var cb=0,cc=0;try{cb=CUR.bi;cc=CUR.ci;}catch(e){}var it={id:'t'+Date.now().toString(36),type:'text',bi:cb,ci:cc,vi:0,txt:''};if(!tp.items)tp.items=[];tp.items.push(it);tp.ts=Date.now();EDIT=it.id;save();list();};
+ box.appendChild(addb);
 }
 function refreshViews(){try{if(_studyBoardOpen)renderStudyBoard();}catch(e){}list();}
 /* ---- chip + menu ---- */
@@ -19498,7 +19529,7 @@ var ACT=null,on=false,board=null,canvas=null,nameIn=null;
 function topics(){if(!settings.topics)settings.topics={};return settings.topics;}
 function tp(){return ACT&&topics()[ACT]||null;}
 function save(){try{saveSettings();}catch(e){}}
-function refOf(it){var s=locBookName(it.bi)+' '+(it.ci+1)+':'+(it.vi+1);if(it.viEnd!=null&&it.viEnd>it.vi)s+='–'+(it.viEnd+1);return s;}
+function refOf(it){if(it.type==='text')return '';var s=locBookName(it.bi)+' '+(it.ci+1)+':'+(it.vi+1);if(it.viEnd!=null&&it.viEnd>it.vi)s+='–'+(it.viEnd+1);return s;}
 function setAct(id){ACT=id;try{localStorage.setItem('rbActiveTopic',id||'');}catch(e){}try{window._TP.V.id=id;}catch(e){}}
 function pick(){
  var id=null;try{id=localStorage.getItem('rbActiveTopic');}catch(e){}
@@ -21056,7 +21087,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zx';
+var BUILD='20261215zy';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
