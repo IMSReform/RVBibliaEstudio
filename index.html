@@ -18460,6 +18460,12 @@ window._TP={addItems:addItems,V:V,render:render,openPanel:openPanel,parseRefInpu
  function open(item){V.pending=item;openPanel('choose');}
  if(isQuote){open({type:'quote',bi:bi,ci:ci,vi:vi,txt:vtxt.replace(/\s+/g,' ').trim()});return;}
  Promise.resolve().then(function(){return fetchV(bi,ci);}).then(function(vs){
+  if(viEnd==null&&vs){/*VRANGE*/
+   var _n=function(s){return String(s||'').toLowerCase().replace(/[^a-z\u00c0-\u024f\u0400-\u04ff]+/g,'');};
+   var _nt=_n(vtxt),_last=vi;
+   for(var j=vi+1;j<vs.length;j++){var _h=_n(vs[j]).slice(0,22);if(_h.length>=8&&_nt.indexOf(_h)>=0)_last=j;else break;}
+   if(_last>vi)viEnd=_last;
+  }
   var end=viEnd==null?vi:viEnd,tx=[];
   if(vs){for(var i=vi;i<=end;i++)if(vs[i]!=null)tx.push(vs[i]);}
   open({type:'verse',bi:bi,ci:ci,vi:vi,viEnd:viEnd,txt:(tx.join(' ')||vtxt)});
@@ -21087,7 +21093,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zy';
+var BUILD='20261215zza';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
