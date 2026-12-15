@@ -21222,7 +21222,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzw';
+var BUILD='20261215zzz';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -23643,7 +23643,13 @@ st.textContent='#rsBtn{display:block;margin:6px auto 10px 0;padding:7px 14px;bor
 '#rsOv .cd.g19{margin-left:12px;margin-right:52px}#rsOv .cd.g20{margin-left:52px;margin-right:12px}#rsOv .cd.g24{margin-left:32px;margin-right:32px}'+
 '#rsOv .cd .n{color:var(--c)}#rsOv .cd .n b{background:var(--c)}#rsOv .cd.cur{outline:2px solid var(--c)}#rsOv .cd .ac{color:var(--c)}'+
 '#rsOv.cut .cd{border:2px dashed var(--c);border-left:2px dashed var(--c);border-radius:4px;box-shadow:none;background:#fffdf7;margin-bottom:6px;padding:8px 12px}#rsOv.cut .cd h4,#rsOv.cut .cd .ac{display:none}#rsOv.cut .cd .tx{max-height:none}#rsOv.cut .cd .n:before{content:"✂";color:var(--c);margin-right:2px}'+
-'#rsOv .hd .cu{font-size:16px}#rsOv .chp{font-style:normal;background:var(--c);color:#fff;border-radius:8px;padding:1px 7px}';
+'#rsOv .hd .cu{font-size:16px}#rsOv .chp{font-style:normal;background:var(--c);color:#fff;border-radius:8px;padding:1px 7px}'+
+'#rsOv .fl{margin:14px 16px 0;font:18px/1.95 Georgia,serif}#rsOv .fl .p{background:color-mix(in srgb,var(--c) 14%,transparent);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:1px 0}'+
+'#rsOv .fl .n{display:inline-block;min-width:22px;height:22px;box-sizing:border-box;padding:0 3px;border-radius:11px;background:var(--c);color:#fff;font:700 12px/22px system-ui;text-align:center;margin:0 5px 0 4px;vertical-align:1px;cursor:pointer}#rsOv .fl sup{color:#888;font-size:10px;margin-right:2px}'+
+'#rsOv .sw{display:flex;border:1px solid #c58b2a;border-radius:20px;overflow:hidden;width:max-content;max-width:calc(100% - 28px);margin:12px 14px 0;font:600 13px system-ui}#rsOv .sw button{border:0;background:#fff6e2;color:#8a5a00;padding:8px 14px;font:inherit}#rsOv .sw button.on{background:#c58b2a;color:#fff}'+
+'#rsOv .st{margin:12px 14px 0;font:17px/1.6 Georgia,serif}#rsOv .sp{border-left:2px solid var(--c);background:color-mix(in srgb,var(--c) 7%,#fff);padding:7px 12px 9px;margin:0 0 2px;border-radius:0 6px 6px 0}'+
+'#rsOv .sp .tg{font:500 11.5px/1.5 system-ui;color:color-mix(in srgb,var(--c) 70%,#555);margin-bottom:3px}#rsOv .sp .tg u{text-decoration:none;font:800 15px/1.2 system-ui;color:var(--c);margin-right:8px}#rsOv .sp .tg b{font-weight:700;color:var(--c);cursor:pointer}#rsOv .sp sup{color:#999;font-size:10px;margin-right:2px}'+
+'#rsOv .rsn{display:inline-block;font:700 10px/16px system-ui;font-style:normal;min-width:16px;text-align:center;border-radius:8px;background:var(--c);color:#fff;margin-right:6px;vertical-align:1px}#rsOv .dt{text-align:center;color:#aaa;font:700 18px/18px system-ui;letter-spacing:6px;margin:4px 0}';
 document.head.appendChild(st);
 var ov=document.createElement('div');ov.id='rsOv';document.body.appendChild(ov);
 var loaded={};
@@ -23658,19 +23664,31 @@ function getText(d){
 function jump(d){ov.classList.remove('on');try{goRef({bi:BI,ci:d.q.c1-1,vi:d.q.v1-1});}catch(e){CUR.bi=BI;CUR.ci=d.q.c1-1;renderChapter();}}
 var CL={19:'Ex 19',20:'Ex 20–23',24:'Ex 24'};
 function CG(d){return d.q.c1===19?19:d.q.c1===24?24:20;}
+var SW={nl:['Aan · volgorde Rashi','Uit · Bijbelse volgorde'],es:['Sí · orden de Rashi','No · orden bíblico'],de:['An · Reihenfolge Raschis','Aus · biblische Reihenfolge'],en:['On · Rashi order','Off · Bible order']};
+var rsOn=true;
 function openOv(focus){
- var h='<div class="hd"><span>'+esc(t('ttl'))+'<small>'+esc(t('sub'))+'</small></span><button type="button" class="cu" title="Knipsels / Recortes / Cut-outs">✂</button><button type="button" class="qq">?</button><button type="button" class="xx">×</button></div><div class="ab" style="display:none">'+esc(t('who'))+'</div><div class="lg"><span class="g19">'+CL[19]+'</span><span class="g20">'+CL[20]+'</span><span class="g24">'+CL[24]+'</span></div><div class="nt">'+esc(t('note'))+'</div>';
- D.forEach(function(d,i){
-  var cur=(CUR.bi===BI&&(CUR.ci+1>=d.q.c1&&CUR.ci+1<=d.q.c2));
-  var g=CG(d);h+='<div class="cd g'+g+(i===focus?' cur':'')+'" data-i="'+i+'"><div class="n"><b>'+(i+1)+'</b><em class="chp">'+esc(CL[g])+'</em>'+esc(t('day'))+' '+esc(d.d)+' '+esc(t('sv'))+' · '+esc(bn()+' '+d.r)+'</div><h4>'+esc(ttl(d))+'</h4><div class="tx">…</div><div class="ac"><span class="mo">▾</span><span class="gt">↗ '+esc(t('go'))+'</span></div></div>';
- });
- ov.innerHTML=h;ov.classList.add('on');
- ov.querySelector('.hd .cu').onclick=function(){ov.classList.toggle('cut');};ov.querySelector('.hd .xx').onclick=function(){ov.classList.remove('on');};ov.querySelector('.hd .qq').onclick=function(){var a=ov.querySelector('.ab');a.style.display=a.style.display==='none'?'block':'none';};
- [].forEach.call(ov.querySelectorAll('.cd'),function(el){var d=D[+el.dataset.i];
-  getText(d).then(function(x){el.querySelector('.tx').innerHTML=x||'—';});
-  el.querySelector('.mo').onclick=function(){el.classList.toggle('open');this.textContent=el.classList.contains('open')?'▴':'▾';};
-  el.querySelector('.gt').onclick=function(){jump(d);};});
- var f=ov.querySelector('.cd.cur');if(f)setTimeout(function(){ov.scrollTop=f.offsetTop-70;},50);
+ var sw=SW[L()]||SW.en;
+ function draw(foc){
+  var idx=D.map(function(d,i){return i;});
+  if(!rsOn)idx.sort(function(x,y){var a=D[x].q,b=D[y].q;return a.c1-b.c1||a.v1-b.v1;});
+  var h='<div class="hd"><span>'+esc(t('ttl'))+'<small>'+esc(t('sub'))+'</small></span><button type="button" class="qq">?</button><button type="button" class="xx">×</button></div><div class="ab" style="display:none">'+esc(t('who'))+'</div>'+
+   '<div class="sw"><button type="button" data-o="1" class="'+(rsOn?'on':'')+'">'+esc(sw[0])+'</button><button type="button" data-o="0" class="'+(rsOn?'':'on')+'">'+esc(sw[1])+'</button></div>'+
+   '<div class="lg"><span class="g19">'+CL[19]+'</span><span class="g20">'+CL[20]+'</span><span class="g24">'+CL[24]+'</span></div><div class="nt">'+esc(t('note'))+'</div><div class="st">';
+  idx.forEach(function(i,k){var d=D[i],g=CG(d);
+   if(!rsOn&&k>0)h+='<div class="dt">· · ·</div>';
+   h+='<div class="sp g'+g+'" data-i="'+i+'"><div class="tg"><u>'+esc(t('day'))+' '+esc(d.d)+'</u>'+(rsOn?'':'<i class="rsn">'+(i+1)+'</i>')+'<b>Éx '+esc(d.r)+'</b> · '+esc(ttl(d))+'</div><div class="tx">…</div></div>';
+  });
+  h+='</div>';
+  ov.innerHTML=h;ov.classList.add('on');
+  ov.querySelector('.hd .xx').onclick=function(){ov.classList.remove('on');};
+  ov.querySelector('.hd .qq').onclick=function(){var a=ov.querySelector('.ab');a.style.display=a.style.display==='none'?'block':'none';};
+  [].forEach.call(ov.querySelectorAll('.sw button'),function(bt){bt.onclick=function(){rsOn=bt.dataset.o==='1';draw(foc);};});
+  [].forEach.call(ov.querySelectorAll('.sp'),function(el){var d=D[+el.dataset.i];
+   getText(d).then(function(x){el.querySelector('.tx').innerHTML=x||'—';});
+   el.querySelector('.tg b').onclick=function(e){e.stopPropagation();jump(d);};});
+  var f=ov.querySelector('.sp[data-i="'+foc+'"]');if(f)setTimeout(function(){ov.scrollTop=f.offsetTop-90;},150);
+ }
+ draw(focus);
 }
 function bn(){try{return locBookName(BI);}catch(e){return 'Exodus';}}
 function decorate(){
