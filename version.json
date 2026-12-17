@@ -1,12 +1,21 @@
 {
  "v": "20261215zzzw",
  "notes": {
-  "nl": "Parallellen: nieuwe knop \"Vergelijking\" met tabel van verschillen tussen de evangeliën + samenvatting.",
-  "en": "Parallels: new \"Comparison\" button with a table of differences between the Gospels + summary.",
-  "es": "Paralelos: nuevo botón \"Comparación\" con tabla de diferencias entre los evangelios + resumen.",
-  "de": "Parallelen: neue Schaltfläche \"Vergleich\" mit Tabelle der Unterschiede zwischen den Evangelien + Zusammenfassung."
+  "nl": "Nieuw: Inzicht (Rashi-volgorde bij de Sinaï, tekstcorrecties met *), kaartinfo te verslepen, klikbare kolomkoppen in de parallellen, ∥-tekens in het midden van het vers, Rashi-scherm met A−/A+ en jouw lettertype, meldingen passen op de iPhone.",
+  "en": "New: Insight (Rashi order at Sinai, text corrections marked with *), draggable map info, clickable column headings in the parallels, ∥ marks centred on the verse, Rashi screen with A−/A+ and your reading font, notifications fit on iPhone.",
+  "es": "Nuevo: Perspectiva (orden de Rashi en el Sinaí, correcciones de texto con *), información del mapa movible, encabezados de columna clicables en los paralelos, signos ∥ centrados en el versículo, pantalla de Rashi con A−/A+ y tu tipo de letra, avisos que caben en el iPhone.",
+  "de": "Neu: Einblick (Raschi-Reihenfolge am Sinai, Textkorrekturen mit *), verschiebbare Karteninfo, anklickbare Spaltenüberschriften in den Parallelen, ∥-Zeichen mittig am Vers, Raschi-Ansicht mit A−/A+ und deiner Schrift, Meldungen passen auf das iPhone."
  },
  "log": [
+  {
+   "v": "20261215",
+   "notes": {
+    "nl": "Parallellen: nieuwe knop \"Vergelijking\" met tabel van verschillen tussen de evangeliën + samenvatting.",
+    "en": "Parallels: new \"Comparison\" button with a table of differences between the Gospels + summary.",
+    "es": "Paralelos: nuevo botón \"Comparación\" con tabla de diferencias entre los evangelios + resumen.",
+    "de": "Parallelen: neue Schaltfläche \"Vergleich\" mit Tabelle der Unterschiede zwischen den Evangelien + Zusammenfassung."
+   }
+  },
   {
    "v": "20261214l",
    "nl": "Parallellen: nieuwe knop \"Vergelijking\" met tabel van verschillen tussen de evangeliën + samenvatting."
