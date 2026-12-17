@@ -1,12 +1,30 @@
 {
- "v": "20261215zzzw",
+ "v": "20261215zzzzb",
  "notes": {
-  "nl": "Nieuw: Inzicht (Rashi-volgorde bij de Sinaï, tekstcorrecties met *), kaartinfo te verslepen, klikbare kolomkoppen in de parallellen, ∥-tekens in het midden van het vers, Rashi-scherm met A−/A+ en jouw lettertype, meldingen passen op de iPhone.",
-  "en": "New: Insight (Rashi order at Sinai, text corrections marked with *), draggable map info, clickable column headings in the parallels, ∥ marks centred on the verse, Rashi screen with A−/A+ and your reading font, notifications fit on iPhone.",
-  "es": "Nuevo: Perspectiva (orden de Rashi en el Sinaí, correcciones de texto con *), información del mapa movible, encabezados de columna clicables en los paralelos, signos ∥ centrados en el versículo, pantalla de Rashi con A−/A+ y tu tipo de letra, avisos que caben en el iPhone.",
-  "de": "Neu: Einblick (Raschi-Reihenfolge am Sinai, Textkorrekturen mit *), verschiebbare Karteninfo, anklickbare Spaltenüberschriften in den Parallelen, ∥-Zeichen mittig am Vers, Raschi-Ansicht mit A−/A+ und deiner Schrift, Meldungen passen auf das iPhone."
+  "nl": "Parallellen NT: keuzelijst om naar elke parallel te springen. Kaart: geen ruimtefoto's meer, foto's in- en uitzoomen, geen stadsknoppen bovenaan, gebieden en stammen passen zich aan de gekozen kaart aan; Rashi-nummers en * in het midden van het vers. Nieuw: Inzicht (Rashi-volgorde bij de Sinaï, tekstcorrecties met *), kaartinfo te verslepen, klikbare kolomkoppen in de parallellen, ∥-tekens in het midden van het vers, Rashi-scherm met A−/A+ en jouw lettertype, meldingen passen op de iPhone.",
+  "en": "NT parallels: dropdown to jump to any parallel. Map: no more space photos, zoomable photos, no city buttons at the top, regions and tribes follow the chosen map; Rashi numbers and * centred on the verse. New: Insight (Rashi order at Sinai, text corrections marked with *), draggable map info, clickable column headings in the parallels, ∥ marks centred on the verse, Rashi screen with A−/A+ and your reading font, notifications fit on iPhone.",
+  "es": "Paralelos NT: lista para saltar a cualquier paralelo. Mapa: sin fotos del espacio, fotos con zoom, sin botones de ciudades arriba, regiones y tribus se ajustan al mapa elegido; números de Rashi y * centrados en el versículo. Nuevo: Perspectiva (orden de Rashi en el Sinaí, correcciones de texto con *), información del mapa movible, encabezados de columna clicables en los paralelos, signos ∥ centrados en el versículo, pantalla de Rashi con A−/A+ y tu tipo de letra, avisos que caben en el iPhone.",
+  "de": "NT-Parallelen: Auswahlliste zum Springen zu jeder Parallele. Karte: keine Weltraumfotos mehr, Fotos zoombar, keine Städte-Schaltflächen oben, Gebiete und Stämme folgen der gewählten Karte; Raschi-Nummern und * mittig am Vers. Neu: Einblick (Raschi-Reihenfolge am Sinai, Textkorrekturen mit *), verschiebbare Karteninfo, anklickbare Spaltenüberschriften in den Parallelen, ∥-Zeichen mittig am Vers, Raschi-Ansicht mit A−/A+ und deiner Schrift, Meldungen passen auf das iPhone."
  },
  "log": [
+  {
+   "v": "20261215",
+   "notes": {
+    "nl": "Kaart: geen ruimtefoto's meer, foto's in- en uitzoomen, geen stadsknoppen bovenaan, gebieden en stammen passen zich aan de gekozen kaart aan; Rashi-nummers en * in het midden van het vers. Nieuw: Inzicht (Rashi-volgorde bij de Sinaï, tekstcorrecties met *), kaartinfo te verslepen, klikbare kolomkoppen in de parallellen, ∥-tekens in het midden van het vers, Rashi-scherm met A−/A+ en jouw lettertype, meldingen passen op de iPhone.",
+    "en": "Map: no more space photos, zoomable photos, no city buttons at the top, regions and tribes follow the chosen map; Rashi numbers and * centred on the verse. New: Insight (Rashi order at Sinai, text corrections marked with *), draggable map info, clickable column headings in the parallels, ∥ marks centred on the verse, Rashi screen with A−/A+ and your reading font, notifications fit on iPhone.",
+    "es": "Mapa: sin fotos del espacio, fotos con zoom, sin botones de ciudades arriba, regiones y tribus se ajustan al mapa elegido; números de Rashi y * centrados en el versículo. Nuevo: Perspectiva (orden de Rashi en el Sinaí, correcciones de texto con *), información del mapa movible, encabezados de columna clicables en los paralelos, signos ∥ centrados en el versículo, pantalla de Rashi con A−/A+ y tu tipo de letra, avisos que caben en el iPhone.",
+    "de": "Karte: keine Weltraumfotos mehr, Fotos zoombar, keine Städte-Schaltflächen oben, Gebiete und Stämme folgen der gewählten Karte; Raschi-Nummern und * mittig am Vers. Neu: Einblick (Raschi-Reihenfolge am Sinai, Textkorrekturen mit *), verschiebbare Karteninfo, anklickbare Spaltenüberschriften in den Parallelen, ∥-Zeichen mittig am Vers, Raschi-Ansicht mit A−/A+ und deiner Schrift, Meldungen passen auf das iPhone."
+   }
+  },
+  {
+   "v": "20261215",
+   "notes": {
+    "nl": "Nieuw: Inzicht (Rashi-volgorde bij de Sinaï, tekstcorrecties met *), kaartinfo te verslepen, klikbare kolomkoppen in de parallellen, ∥-tekens in het midden van het vers, Rashi-scherm met A−/A+ en jouw lettertype, meldingen passen op de iPhone.",
+    "en": "New: Insight (Rashi order at Sinai, text corrections marked with *), draggable map info, clickable column headings in the parallels, ∥ marks centred on the verse, Rashi screen with A−/A+ and your reading font, notifications fit on iPhone.",
+    "es": "Nuevo: Perspectiva (orden de Rashi en el Sinaí, correcciones de texto con *), información del mapa movible, encabezados de columna clicables en los paralelos, signos ∥ centrados en el versículo, pantalla de Rashi con A−/A+ y tu tipo de letra, avisos que caben en el iPhone.",
+    "de": "Neu: Einblick (Raschi-Reihenfolge am Sinai, Textkorrekturen mit *), verschiebbare Karteninfo, anklickbare Spaltenüberschriften in den Parallelen, ∥-Zeichen mittig am Vers, Raschi-Ansicht mit A−/A+ und deiner Schrift, Meldungen passen auf das iPhone."
+   }
+  },
   {
    "v": "20261215",
    "notes": {
