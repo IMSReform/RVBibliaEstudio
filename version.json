@@ -1,9 +1,9 @@
 {
- "v": "20261215zzzzzzzzu",
+ "v": "20261215zzzzzzzzx",
  "notes": {
-  "nl": "Bijbelcitaten in de EGW boeken zijn nu tikbaar (gestippelde lijn): tik om naar het vers te springen. De NL/EN/ES knop reageert nu betrouwbaar en sneller. Instellingen-menu (tandwiel) komt nu boven de EGW boeken.",
-  "en": "Bible quotations in EGW books are now tappable (dotted line): tap to jump to the verse. The NL/EN/ES button is now reliable and faster. Settings menu now appears above the EGW books.",
-  "es": "Las citas bíblicas en los libros de EGW ahora se pueden tocar para ir al versículo. El botón de idioma es más fiable y rápido. El menú de ajustes aparece sobre los libros de EGW.",
+  "nl": "Bijbelcitaten in de EGW boeken zijn nu tikbaar (gestippelde lijn): tik om naar het vers te springen. De NL/EN/ES knop reageert nu betrouwbaar en sneller. Instellingen-menu (tandwiel) komt nu boven de EGW boeken. Tik op een Bijbelverwijzing in een EGW boek: het boek blijft open en de Bijbel verschijnt ernaast. Tik op een Bijbelverwijzing terwijl een EGW boek ernaast open staat: het boek blijft nu open.",
+  "en": "Bible quotations in EGW books are now tappable (dotted line): tap to jump to the verse. The NL/EN/ES button is now reliable and faster. Settings menu now appears above the EGW books. Tapping a Bible reference in an EGW book keeps the book open with the Bible beside it. Tapping a Bible reference while an EGW book is open beside it no longer closes the book.",
+  "es": "Las citas bíblicas en los libros de EGW ahora se pueden tocar para ir al versículo. El botón de idioma es más fiable y rápido. El menú de ajustes aparece sobre los libros de EGW. Al tocar una cita bíblica el libro sigue abierto junto a la Biblia. Al tocar una referencia bíblica, el libro de EGW ya no se cierra.",
   "de": "Bibelzitate in den EGW-Büchern sind antippbar."
  },
  "log": [
