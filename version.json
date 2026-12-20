@@ -1,9 +1,9 @@
 {
- "v": "20261215zzzzzzzzn",
+ "v": "20261215zzzzzzzzq",
  "notes": {
-  "nl": "Bijbelcitaten in de EGW boeken zijn nu tikbaar (gestippelde lijn): tik om naar het vers te springen. De NL/EN/ES knop reageert nu betrouwbaar en sneller.",
-  "en": "Bible quotations in EGW books are now tappable (dotted line): tap to jump to the verse. The NL/EN/ES button is now reliable and faster.",
-  "es": "Las citas bíblicas en los libros de EGW ahora se pueden tocar para ir al versículo. El botón de idioma es más fiable y rápido.",
+  "nl": "Bijbelcitaten in de EGW boeken zijn nu tikbaar (gestippelde lijn): tik om naar het vers te springen. De NL/EN/ES knop reageert nu betrouwbaar en sneller. Instellingen-menu (tandwiel) komt nu boven de EGW boeken.",
+  "en": "Bible quotations in EGW books are now tappable (dotted line): tap to jump to the verse. The NL/EN/ES button is now reliable and faster. Settings menu now appears above the EGW books.",
+  "es": "Las citas bíblicas en los libros de EGW ahora se pueden tocar para ir al versículo. El botón de idioma es más fiable y rápido. El menú de ajustes aparece sobre los libros de EGW.",
   "de": "Bibelzitate in den EGW-Büchern sind antippbar."
  },
  "log": [
