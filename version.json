@@ -1,10 +1,10 @@
 {
- "v": "20261215zzzzzzzzm",
+ "v": "20261215zzzzzzzzn",
  "notes": {
-  "nl": "Verder lezen: onder een Bijbelhoofdstuk staan nu de bijbehorende EGW-hoofdstukken (bijvoorbeeld bij Genesis 1 \"De schepping\"). Tik erop om te lezen. Ook: tabel in tekstvorm met lijnen tussen kolommen. Zoeken in de EGW boeken kan nu in een andere taal (knoppen onder het zoekveld).",
-  "en": "Further reading: below a Bible chapter you now see the related EGW chapters (e.g. at Genesis 1 \"The Creation\"). Tap to read. Also: table text form with lines between columns. Searching EGW books is now possible in another language (buttons under the search box).",
-  "es": "Seguir leyendo: bajo un capítulo bíblico aparecen los capítulos de EGW relacionados. Toca para leer. Ahora se puede buscar en otro idioma.",
-  "de": "Weiterlesen: unter einem Bibelkapitel stehen die passenden EGW-Kapitel."
+  "nl": "Bijbelcitaten in de EGW boeken zijn nu tikbaar (gestippelde lijn): tik om naar het vers te springen. De NL/EN/ES knop reageert nu betrouwbaar en sneller.",
+  "en": "Bible quotations in EGW books are now tappable (dotted line): tap to jump to the verse. The NL/EN/ES button is now reliable and faster.",
+  "es": "Las citas bíblicas en los libros de EGW ahora se pueden tocar para ir al versículo. El botón de idioma es más fiable y rápido.",
+  "de": "Bibelzitate in den EGW-Büchern sind antippbar."
  },
  "log": [
   {
