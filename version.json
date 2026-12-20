@@ -1,12 +1,24 @@
 {
- "v": "20261215zzzzzzzzi",
+ "v": "20261215zzzzzzzzm",
  "notes": {
-  "nl": "Les afdrukken: de lestekst wordt nu echt op 11 pt afgedrukt, met compacte regelafstand (past meer tekst op de pagina). Bestandsnaam met lesnummer, titel en jaar.",
-  "en": "Printing a lesson: the lesson text is now printed at exactly 11 pt with tighter line spacing (more text per page). File name includes lesson number, title and year.",
-  "es": "Imprimir lección: el texto se imprime a 11 pt con menor interlineado.",
-  "de": "Lektion drucken: Text in 11 pt, engerer Zeilenabstand."
+  "nl": "Verder lezen: onder een Bijbelhoofdstuk staan nu de bijbehorende EGW-hoofdstukken (bijvoorbeeld bij Genesis 1 \"De schepping\"). Tik erop om te lezen. Ook: tabel in tekstvorm met lijnen tussen kolommen. Zoeken in de EGW boeken kan nu in een andere taal (knoppen onder het zoekveld).",
+  "en": "Further reading: below a Bible chapter you now see the related EGW chapters (e.g. at Genesis 1 \"The Creation\"). Tap to read. Also: table text form with lines between columns. Searching EGW books is now possible in another language (buttons under the search box).",
+  "es": "Seguir leyendo: bajo un capítulo bíblico aparecen los capítulos de EGW relacionados. Toca para leer. Ahora se puede buscar en otro idioma.",
+  "de": "Weiterlesen: unter einem Bibelkapitel stehen die passenden EGW-Kapitel."
  },
  "log": [
+  {
+   "nl": "De melding \"Nieuwe versie beschikbaar\" staat nu altijd bovenop, ook als EGW boeken open zijn.",
+   "en": "The \"New version available\" banner now always appears on top, even with EGW books open.",
+   "es": "El aviso de nueva versión aparece siempre encima, incluso con los libros de EGW abiertos.",
+   "de": "Update-Hinweis liegt immer oben."
+  },
+  {
+   "nl": "Les afdrukken: de lestekst wordt nu echt op 11 pt afgedrukt, met compacte regelafstand (past meer tekst op de pagina). Bestandsnaam met lesnummer, titel en jaar.",
+   "en": "Printing a lesson: the lesson text is now printed at exactly 11 pt with tighter line spacing (more text per page). File name includes lesson number, title and year.",
+   "es": "Imprimir lección: el texto se imprime a 11 pt con menor interlineado.",
+   "de": "Lektion drucken: Text in 11 pt, engerer Zeilenabstand."
+  },
   {
    "nl": "Les afdrukken / opslaan als pdf: de bestandsnaam bevat nu het lesnummer, de titel en het jaar (bijvoorbeeld \"Les 26 - Waar is toch hun God - 2026\").",
    "en": "Print / save a lesson as PDF: the file name now includes the lesson number, title and year.",
