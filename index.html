@@ -17819,14 +17819,14 @@ st.textContent=
 'body.phn #phMoreBtn{display:flex;align-items:center;justify-content:center;width:28px;height:100%;background:none;border:none;color:rgba(255,255,255,.95);cursor:pointer;flex-shrink:0;padding:0;margin-left:2px}'+
 'body.phn #phMoreBtn svg{width:28px;height:28px;transition:transform .2s}'+
 'body.phn #phMoreBtn.on svg{transform:rotate(180deg)}'+
-'body.phn #tbarScroll>button{padding:6px 4px!important}'+
-'html:has(body.phn){background:var(--paper,#f4f7f6)!important}body.phn{background:var(--paper,#f4f7f6)!important;background-image:none!important}body.phn #phMore{position:fixed;left:14px;right:14px;z-index:55;align-items:center;justify-content:space-around;gap:2px;padding:30px 8px 6px;border-radius:0 0 28px 28px;background:linear-gradient(135deg,rgba(214,232,237,.97),rgba(196,222,229,.97));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 20px rgba(13,79,108,.22)}'+
-'body.phn #outlineBtn{order:-3}body.phn #backNavBtn{order:-2}body.phn #tbarScroll #chapRef{order:0;flex:1 1 auto!important;text-align:center}body.phn #tbarScroll>button:not(#outlineBtn):not(#backNavBtn):not(#chapRef){order:1}'+
+'body.phn #tbarScroll>button{padding:6px 10px!important;margin:0 1px!important}body.phn #tbarScroll{overflow-x:auto!important;-webkit-overflow-scrolling:touch;scroll-padding:0 12px}'+
+'html:has(body.phn){background:var(--paper,#f4f7f6)!important}body.phn{background:var(--paper,#f4f7f6)!important;background-image:none!important}body.phn #phMore{position:fixed;left:14px;right:14px;z-index:55;align-items:center;justify-content:space-around;gap:2px;padding:22px 8px 3px;border-radius:0 0 20px 20px;background:linear-gradient(135deg,rgba(214,232,237,.97),rgba(196,222,229,.97));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 20px rgba(13,79,108,.22)}'+
+'body.phn #outlineBtn{order:-4}body.phn #hlModeBtn{order:-3}body.phn #backNavBtn{order:-2}body.phn #tbarScroll #chapRef{order:0;flex:1 1 auto!important;text-align:center}body.phn #tbarScroll>button:not(#outlineBtn):not(#hlModeBtn):not(#backNavBtn):not(#chapRef){order:1}'+
 'body.phn #lbSet{display:flex!important;align-items:center;justify-content:center;background:none;border:none;color:#fff;cursor:pointer;flex-shrink:0;opacity:.95}'+
 'body.phn #phMore.on{display:flex}'+
-'body.phn #phMore>button{display:flex!important;align-items:center;justify-content:center;width:52px;height:46px;padding:0!important;margin:0!important;background:none!important;border:none!important;color:#0d4f6c!important;opacity:1!important;cursor:pointer;flex-shrink:0;border-radius:12px;font:800 17px Gilroy,sans-serif}'+
-'body.phn #phMore>button svg{width:26px!important;height:26px!important}'+
-'body.phn #phMore>button.strongs-toggle{font-weight:800;font-size:27px!important;line-height:1;font-family:Gilroy,sans-serif!important}'+
+'body.phn #phMore>button{display:flex!important;align-items:center;justify-content:center;width:42px;height:34px;padding:0!important;margin:0!important;background:none!important;border:none!important;color:#0d4f6c!important;opacity:1!important;cursor:pointer;flex-shrink:0;border-radius:12px;font:800 17px Gilroy,sans-serif}'+
+'body.phn #phMore>button svg{width:22px!important;height:22px!important}'+
+'body.phn #phMore>button.strongs-toggle{font-weight:800;font-size:23px!important;line-height:1;font-family:Gilroy,sans-serif!important}'+
 'body.phn #phMore>button.strongs-toggle.on,body.phn #phMore>button.strongs-toggle.active{background:rgba(13,79,108,.16)!important}'+
 'body.phn #settdrop,body.phn #transdrop{top:calc(env(safe-area-inset-top,0px) + 74px)!important}'+
 'body.phn #outlinePopup{top:calc(env(safe-area-inset-top,0px) + 74px)!important}'+
@@ -17839,11 +17839,11 @@ var panel=document.createElement('div');panel.id='phMore';document.body.appendCh
 var more=document.createElement('button');more.id='phMoreBtn';more.type='button';more.setAttribute('aria-label','Meer');
 more.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
 tbar.insertBefore(more,next||null);
-var IDS=['lbAi','ttsBtn','mapHdrBtn','strongsToggle','addGutBtn'],marks={};
-function moveIn(){var gs=g('lbSet');if(gs&&gs.parentNode!==tbs){var gm=document.createComment('phlbSet');gs.parentNode.insertBefore(gm,gs);marks.lbSet=gm;tbs.appendChild(gs);}IDS.forEach(function(id){var e=g(id);if(!e||e.parentNode===panel)return;var m=document.createComment('ph'+id);e.parentNode.insertBefore(m,e);marks[id]=m;panel.appendChild(e);});}
-function moveOut(){var gs=g('lbSet'),gm=marks.lbSet;if(gs&&gm&&gm.parentNode){gm.parentNode.insertBefore(gs,gm);gm.parentNode.removeChild(gm);delete marks.lbSet;}IDS.forEach(function(id){var e=g(id),m=marks[id];if(e&&m&&m.parentNode){m.parentNode.insertBefore(e,m);m.parentNode.removeChild(m);delete marks[id];}});}
+var IDS=['lbAi','ttsBtn','mapHdrBtn','strongsToggle','addGutBtn','presBtn','lbSet'],marks={};
+function moveIn(){if(!g('presBtn')){var pb=document.querySelector('#tbar button[onclick*="openPresentMode"]');if(pb)pb.id='presBtn';}IDS.forEach(function(id){var e=g(id);if(!e||e.parentNode===panel)return;var m=document.createComment('ph'+id);e.parentNode.insertBefore(m,e);marks[id]=m;panel.appendChild(e);});var want=IDS.map(g).filter(function(e){return e&&e.parentNode===panel;}),have=[].slice.call(panel.children);if(want.length!==have.length||want.some(function(e,i){return have[i]!==e;}))want.forEach(function(e){panel.appendChild(e);});}
+function moveOut(){IDS.forEach(function(id){var e=g(id),m=marks[id];if(e&&m&&m.parentNode){m.parentNode.insertBefore(e,m);m.parentNode.removeChild(m);delete marks[id];}});}
 function open(on){
- if(on){var r=tbar.getBoundingClientRect();panel.style.top=(r.bottom-30)+'px';}
+ if(on){var r=tbar.getBoundingClientRect();panel.style.top=(r.bottom-22)+'px';}
  panel.classList.toggle('on',on);more.classList.toggle('on',on);
 }
 more.onclick=function(e){e.stopPropagation();open(!panel.classList.contains('on'));};
@@ -21308,7 +21308,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzq';
+var BUILD='20261215zzzzu';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
