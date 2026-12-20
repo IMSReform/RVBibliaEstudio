@@ -19273,8 +19273,8 @@ try{if(typeof _egwEsVer!=='undefined')_egwEsVer++;}catch(e){}
 function wide(){return window.matchMedia&&window.matchMedia('(min-width:760px)').matches&&!document.body.classList.contains('st2');}
 function curBi(){return (_pickerCtx==='cmnt')?cmntBi:CUR.bi;}
 function seg(mode,bi){var body=ge('pickerBody');var d=mk('div','pick-seg');
-var b1=mk('button',mode==='book'?'on':'');b1.textContent=_X('Choose book','Elegir libro');
-var b2=mk('button',mode==='chap'?'on':'');b2.textContent=_X('Choose chapter','Elegir cap\u00edtulo')+' \u00b7 '+locBookAbbr(BOOKS[bi]);
+var b1=mk('button',mode==='book'?'on':'');b1.textContent=_X('Choose book','Elegir libro','Boek kiezen','Buch w\u00e4hlen');
+var b2=mk('button',mode==='chap'?'on':'');b2.textContent=_X('Choose chapter','Elegir cap\u00edtulo','Hoofdstuk kiezen','Kapitel w\u00e4hlen')+' \u00b7 '+locBookAbbr(BOOKS[bi]);
 b1.onclick=function(){ge('pickerTitle').textContent=T('pick_book');renderPickerBooks();};
 b2.onclick=function(){ge('pickerTitle').textContent=locBookName(BOOKS[bi]);renderPickerChaps(bi);};
 d.appendChild(b1);d.appendChild(b2);var tr=body.querySelector('.tchip-row');if(tr&&tr.parentNode===body)body.insertBefore(d,tr.nextSibling);else body.insertBefore(d,body.firstChild);}
@@ -21311,7 +21311,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzu';
+var BUILD='20261215zzzzzzy';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -24476,6 +24476,7 @@ addBtns();setTimeout(addBtns,500);
 #vamp-more .vam-div{background:rgba(255,255,255,.15)!important}
 #vamp .vam-pill,#vamp .vam-pill-hl{width:34px;height:34px}#vamp .vam-pill-hl{width:24px;height:24px}#vamp .vam-pill svg{width:18px;height:18px}#vamp .vam-st i{width:26px}
 </style>
+<style id="pickstyle">.pick-seg{background:none!important;padding:0!important;gap:6px!important;margin:0 0 12px!important;border-radius:0!important}.pick-seg button{flex:0 0 auto!important;padding:6px 12px!important;border:1px solid var(--paper3,#ccc)!important;border-radius:16px!important;background:var(--paper2,#f3f0ec)!important;color:var(--ink,#222)!important;font:600 12px inherit!important;font-family:inherit!important;box-shadow:none!important}.pick-seg button.on{background:var(--teal2,#1f6f78)!important;border-color:var(--teal2,#1f6f78)!important;color:#fff!important}</style>
 <script>/*EGWREADER*/(function(){
 var AVL=/*AVL*/["es", "en"];
 var LS={es:{lib:'Elena G. de White',back:'\u2190 Libros',cap:'Cap\u00edtulo',sp:'Buscar en el libro\u2026',all:'Todos los libros',one:'Este libro',pg:'p\u00e1g.',none:'Sin resultados',loading:'Cargando\u2026',off:'No se pudo cargar el libro. Comprueba la conexi\u00f3n.',er:'Quitar resaltado',res:'resultados',more:'Mostrando los primeros',two:'Dos idiomas'},
@@ -24515,7 +24516,7 @@ function buildSec(){
  var w=document.createElement('div');w.className='tchip-row egsec';
  var x=document.createElement('button');x.type='button';x.className='tchip'+(egPick?' on':'');
  x.textContent=({es:'Gran Conflicto',en:'Conflict Series',nl:'Conflict-serie'})[LNG]||'Conflict';x.title=SER[LNG]||SER.en;
- x.onclick=function(){egPick='books';if(wideP())window.renderPickerBooks();else narrowBooks()};
+ x.onclick=function(){if(POS&&POS.k){closePicker();openReader(keyFor(LNG,codeOf(POS.k)),POS.ci,0,'resume','main');return}egPick='books';if(wideP())window.renderPickerBooks();else narrowBooks()};
  w.appendChild(x);return w;
 }
 function bookRows(host){
@@ -24776,6 +24777,7 @@ function openReader(k,ci,pi,flash,h){host=h||'main';load(k,function(){ui();P[0].
 function openSplitReader(){
  ui();host='split';mount();var p=q('egPn');
  if(P[0].k&&EG[P[0].k]){showCh(P[0].ci,0);return}
+ if(POS&&POS.k){var pk=keyFor(appLang(),codeOf(POS.k));load(pk,function(){P[0].k=pk;showCh(POS.ci,0,'resume')});return}
  chooser();
 }
 function chooser(k){
@@ -24824,6 +24826,20 @@ var _ss=window.showSearch;if(typeof _ss==='function')window.showSearch=function(
 ['prevCh','nextCh'].forEach(function(n,ix){var f=window[n];if(typeof f==='function')window[n]=function(){if(isOpen&&host==='main'&&P[0].k){var t=P[0].ci+(ix?1:-1);if(t>=0&&t<EG[P[0].k].ch.length){showCh(t,0);q('egBody0').scrollTop=0}return}return f.apply(this,arguments)}});
 var _st=window.setTrans;if(typeof _st==='function')window.setTrans=function(){if(isOpen&&host==='main')closeRd();return _st.apply(this,arguments)};
 var _rc=window.renderChapter;if(typeof _rc==='function')window.renderChapter=function(){if(isOpen&&host==='main'&&hsave&&(CUR.bi!==hsave.b||CUR.ci!==hsave.c))closeRd();return _rc.apply(this,arguments)};window.egwOpenSplit=openSplitReader;
+(function(){var _rm=window.renderMore;if(typeof _rm!=='function')return;
+function openSer(){setLang(appLang());if(isOpen&&host==='main')closeRd();if(isOpen&&host==='split'&&P[0].k){chooser();return}openSplitReader()}
+window.renderMore=function(){var r=_rm.apply(this,arguments);try{var body=document.getElementById('moreBody');if(!body||!body.children.length||body.querySelector('[data-egser]'))return r;
+ var rows=body.children,tpl=rows[rows.length-1],row=tpl.cloneNode(true);row.setAttribute('data-egser','1');
+ var lab={es:'Gran Conflicto',en:'Conflict Series',nl:'Conflict-serie'}[appLang()]||'Conflict';
+ var sub={es:'Serie de Elena G. de White',en:'Ellen G. White series',nl:'Ellen G. White-serie'}[appLang()]||'';
+ row.children[0].innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H19v15H5.5A1.5 1.5 0 0 0 4 19.5z"/><path d="M4 19.5A1.5 1.5 0 0 0 5.5 21H19v-3"/><path d="M12 3v7l2-1.4 2 1.4V3"/></svg>';
+ row.children[1].children[0].textContent=lab;if(row.children[1].children[1])row.children[1].children[1].textContent=sub;
+ row.onclick=function(){try{closeSheet('more')}catch(e){}setTimeout(openSer,50)};
+ row.onmouseenter=function(){this.style.background='var(--paper2)'};row.onmouseleave=function(){this.style.background=''};
+ body.insertBefore(row,tpl)}catch(e){}return r};
+try{(0,eval)('renderMore=window.renderMore')}catch(e){}
+setTimeout(function(){try{window.dispatchEvent(new Event('resize'))}catch(e){}},400);
+})();
 var _ts=window.toggleSplit;if(typeof _ts==='function')window.toggleSplit=function(){if(isOpen&&host==='split')closeRd();return _ts.apply(this,arguments)};
 function addSplitOpt(){var m=document.getElementById('splitMenuCmnt');if(!m)return;setLang(appLang());var lab={es:'Gran Conflicto',en:'Conflict Series',nl:'Conflict-serie'}[LNG]||'Conflict';var o=m.querySelector('[data-egw2]');
  if(!o){o=document.createElement('div');o.className='split-trans-opt';o.setAttribute('data-egw2','1');o.onclick=function(){var mm=document.getElementById('splitTransMenu');if(mm)mm.style.display='none';setLang(appLang());openSplitReader()};var e=m.querySelector('[data-cmnt="egw"]');if(e&&e.nextSibling)m.insertBefore(o,e.nextSibling);else m.appendChild(o)}
