@@ -21311,7 +21311,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzk';
+var BUILD='20261215zzzzzzzo';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -24490,7 +24490,7 @@ var SER={es:'Libros de EGW',en:'EGW books',nl:'EGW boeken'};
 var BIB={es:'G\u00e9nesis,\u00c9xodo,Lev\u00edtico,N\u00fameros,Deuteronomio,Josu\u00e9,Jueces,Rut,1 Samuel,2 Samuel,1 Reyes,2 Reyes,1 Cr\u00f3nicas,2 Cr\u00f3nicas,Esdras,Nehem\u00edas,Ester,Job,Salmos,Proverbios,Eclesiast\u00e9s,Cantares,Isa\u00edas,Jerem\u00edas,Lamentaciones,Ezequiel,Daniel,Oseas,Joel,Am\u00f3s,Abd\u00edas,Jon\u00e1s,Miqueas,Nah\u00fam,Habacuc,Sofon\u00edas,Hageo,Zacar\u00edas,Malaqu\u00edas,Mateo,Marcos,Lucas,Juan,Hechos,Romanos,1 Corintios,2 Corintios,G\u00e1latas,Efesios,Filipenses,Colosenses,1 Tesalonicenses,2 Tesalonicenses,1 Timoteo,2 Timoteo,Tito,Filem\u00f3n,Hebreos,Santiago,1 Pedro,2 Pedro,1 Juan,2 Juan,3 Juan,Judas,Apocalipsis',
 en:'Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,Ruth,1 Samuel,2 Samuel,1 Kings,2 Kings,1 Chronicles,2 Chronicles,Ezra,Nehemiah,Esther,Job,Psalms,Proverbs,Ecclesiastes,Song of Solomon,Isaiah,Jeremiah,Lamentations,Ezekiel,Daniel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,Matthew,Mark,Luke,John,Acts,Romans,1 Corinthians,2 Corinthians,Galatians,Ephesians,Philippians,Colossians,1 Thessalonians,2 Thessalonians,1 Timothy,2 Timothy,Titus,Philemon,Hebrews,James,1 Peter,2 Peter,1 John,2 John,3 John,Jude,Revelation',
 nl:'Genesis,Exodus,Leviticus,Numeri,Deuteronomium,Jozua,Richteren,Ruth,1 Samu\u00ebl,2 Samu\u00ebl,1 Koningen,2 Koningen,1 Kronieken,2 Kronieken,Ezra,Nehemia,Esther,Job,Psalmen,Spreuken,Prediker,Hooglied,Jesaja,Jeremia,Klaagliederen,Ezechi\u00ebl,Dani\u00ebl,Hosea,Jo\u00ebl,Amos,Obadja,Jona,Micha,Nahum,Habakuk,Zefanja,Hagga\u00ef,Zacharia,Maleachi,Matthe\u00fcs,Markus,Lukas,Johannes,Handelingen,Romeinen,1 Korinthe,2 Korinthe,Galaten,Efezi\u00ebrs,Filippenzen,Kolossenzen,1 Tessalonicenzen,2 Tessalonicenzen,1 Timothe\u00fcs,2 Timothe\u00fcs,Titus,Fil\u00e9mon,Hebree\u00ebn,Jakobus,1 Petrus,2 Petrus,1 Johannes,2 Johannes,3 Johannes,Judas,Openbaring'};
-var XN={es:[['salmo',18],['cantar de los cantares',21],['revelacion',65],['hechos de los apostoles',43]],en:[['psalm',18],['song of songs',21],['acts of the apostles',43]],nl:[['psalm',18],['openbaring van johannes',65],['handelingen der apostelen',43]]};
+var XN={es:[['salmo',18],['cantar de los cantares',21],['revelacion',65],['hechos de los apostoles',43]],en:[['psalm',18],['song of songs',21],['acts of the apostles',43]],nl:[['ester',16],['psalm',18],['openbaring van johannes',65],['handelingen der apostelen',43]]};
 var AB='Gen,Exo,Lev,Num,Deu,Jos,Jdg,Rut,1Sa,2Sa,1Ki,2Ki,1Ch,2Ch,Ezr,Neh,Est,Job,Psa,Pro,Ecc,Song,Isa,Jer,Lam,Eze,Dan,Hos,Joe,Amo,Oba,Jon,Mic,Nah,Hab,Zep,Hag,Zec,Mal,Mat,Mar,Luk,Joh,Act,Rom,1Co,2Co,Gal,Eph,Phi,Col,1Th,2Th,1Ti,2Ti,Tit,Phm,Heb,Jam,1Pe,2Pe,1Jo,2Jo,3Jo,Jud,Rev'.split(',');
 var COL=['','#ffd900','#22a39a','#1e82dc','#d040a0','#e0303c'],savedR=null;
 var EG=window.EGWB=window.EGWB||{};
@@ -24646,21 +24646,25 @@ function applyHl(col){
 }
 /* bible references per language */
 var RC={};
+var NLA=[['gen',0],['ex',1],['exod',1],['lev',2],['num',3],['numerie',3],['deut',4],['deutronomium',4],['deuteronoraium',4],['joz',5],['richt',6],['1 sam',8],['2 sam',9],['sam',8],['1 kon',10],['2 kon',11],['1 kron',12],['2 kron',13],['neh',15],['esther',16],['est',16],['ps',18],['psalm',18],['spr',19],['pred',20],['hoogl',21],['jes',22],['jer',23],['jerermia',23],['klaagl',24],['ez',25],['ezech',25],['dan',26],['hos',27],['ob',30],['mi',32],['hab',34],['sefanja',35],['zef',35],['hag',36],['zach',37],['mal',38],['matt',39],['matth',39],['mat',39],['matteus',39],['mattheus',39],['marcus',40],['marc',40],['mar',40],['mare',40],['luc',41],['luk',41],['lucas',41],['joh',42],['hand',43],['rom',44],['romeimem',44],['1 cor',45],['1 kor',45],['1 corinthiers',45],['1 korintiers',45],['1 korinthiers',45],['1 corinthe',45],['2 cor',46],['2 kor',46],['2 corinthiers',46],['2 korintiers',46],['2 korinthiers',46],['2 corinthe',46],['2 korinthe',46],['gal',47],['ef',48],['eph',48],['efez',48],['efeze',48],['efeziers',48],['fil',49],['filip',49],['filipp',49],['phil',49],['philip',49],['philipp',49],['kol',50],['col',50],['colossenzen',50],['1 thess',51],['1 tess',51],['1 thessalonicenzen',51],['1 tessalonicenzen',51],['2 thess',52],['2 tess',52],['2 thessalonicenzen',52],['2 tessalonicenzen',52],['1 tim',53],['1 timoteus',53],['1 timotheus',53],['2 tim',54],['2 timoteus',54],['2 timotheus',54],['2 timotheus',54],['tit',55],['hebr',57],['jac',58],['jak',58],['jacobus',58],['1 petr',59],['2 petr',60],['1 joh',61],['2 joh',62],['3 joh',63],['jud',64],['openb',65]];
 function nz(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
 function esx(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
 function refRe(l){
- if(RC[l])return RC[l];var map={},al=[];
- function add(n,bi){n=nz(n).trim();if(!n||map[n]!==undefined)return;map[n]=bi;al.push(n)}
+ if(RC[l])return RC[l];var map={},al=[],strict={};
+ function add(n,bi,st){n=nz(n).trim();if(!n||map[n]!==undefined)return;map[n]=bi;if(st)strict[n]=1;al.push(n)}
  BIB[l].split(',').forEach(function(n,i){add(n,i)});(XN[l]||[]).forEach(function(x){add(x[0],x[1])});
+ al.slice().forEach(function(n){var m2=/^(\d) (.+)$/.exec(n);if(m2)add(['','i','ii','iii'][+m2[1]]+' '+m2[2],map[n])});
+ if(l==='nl')NLA.forEach(function(x){add(x[0],x[1],1);var m1=/^(\d) (.+)$/.exec(x[0]);if(m1)add(['','i','ii','iii'][+m1[1]]+' '+m1[2],x[1],1)});
  al.sort(function(x,y){return y.length-x.length});
  var parts=al.map(function(n){return esx(n).replace(/^(\d) /,'$1\\s*')});
- return RC[l]={re:new RegExp('(^|[^a-z0-9])('+parts.join('|')+')\\.?\\s+(\\d{1,3})(?:\\s*:\\s*(\\d{1,3})(?:\\s*[\\-\u2013]\\s*(\\d{1,3}))?)?','g'),map:map};
+ return RC[l]={re:new RegExp('(^|[^a-z0-9])('+parts.join('|')+')\\.?\\s+(\\d{1,3})(?:\\s*:\\s*(\\d{1,3})(?:\\s*[\\-\u2013]\\s*(\\d{1,3}))?)?','g'),map:map,strict:strict};
 }
 function findRefs(t,l){
  var out=[];try{var n=nz(t),R=refRe(l),re=R.re,m;re.lastIndex=0;
  while((m=re.exec(n))){var key=m[2],bi=R.map[key];if(bi===undefined){key=key.replace(/\s+/g,' ').replace(/^(\d)(?=[a-z])/,'$1 ');bi=R.map[key]}
-  if(bi===undefined){var kk=Object.keys(R.map).filter(function(x){return x.replace(/\s/g,'')===m[2].replace(/\s/g,'')})[0];bi=R.map[kk]}
+  var kk;if(bi===undefined){kk=Object.keys(R.map).filter(function(x){return x.replace(/\s/g,'')===m[2].replace(/\s/g,'')})[0];bi=R.map[kk]}
   if(bi===undefined)continue;
+  if(!m[4]&&(R.strict[m[2]]||R.strict[key]||(kk&&R.strict[kk])))continue;
   var s0=m.index+m[1].length,e0=m.index+m[0].length;var en=m[5]?+m[5]:0,cm=m[4]?/^\s*,\s*(\d{1,3})(?![\d:])/.exec(n.slice(e0)):null;if(cm&&+cm[1]>Math.max(en,+m[4]))en=+cm[1];out.push([s0,e0,bi,+m[3],m[4]?+m[4]:0,en]);
   var pos=e0,c;
   while((c=/^\s*[;,]\s*(\d{1,3})\s*:\s*(\d{1,3})(?:\s*[\-\u2013]\s*\d{1,3})?/.exec(n.slice(pos)))){var st0=pos+c[0].search(/\d/);out.push([st0,pos+c[0].length,bi,+c[1],+c[2]]);pos+=c[0].length;re.lastIndex=pos}
@@ -24763,7 +24767,7 @@ function mount(){
  var d=q('egwRd'),sp=q('splitPane'),t=host==='split'?sp:document.querySelector('.main');
  if(host==='split'&&typeof splitActive!=='undefined'&&!splitActive)window.toggleSplit();
  if(t&&d.parentNode!==t)t.appendChild(d);
- document.body.classList.toggle('egmain',host==='main');if(sp)sp.classList.toggle('egh',host==='split');
+ document.body.classList.toggle('egmain',host==='main');document.body.classList.toggle('egsplit',host==='split');if(sp)sp.classList.toggle('egh',host==='split');
  if(q('egBb'))q('egBb').style.display='none';
  if(host==='split'&&split){split=false;d.classList.remove('sp');if(q('egSp'))q('egSp').classList.remove('on');P[1].bible=null}
  if(q('egSp'))q('egSp').title=L.two;
@@ -24793,9 +24797,9 @@ function chooser(k){
 }
 function closeRd(){ret=null;savePos();ttsStop();isOpen=false;[].forEach.call(document.querySelectorAll('.vrow.egmark'),function(x){x.classList.remove('egmark')});
  if(hsave){try{var bn2=ge('backNavBtn');if(bn2&&hsave.bd!==undefined)bn2.style.display=hsave.bd;}catch(e){}egStack=[];lastShown=null;try{ge('chapRef').textContent=hsave.r;ge('chSub').textContent=hsave.s;ge('transBtnLbl').textContent=hsave.l;ge('prevBtn').disabled=(CUR.bi===0&&CUR.ci===0);ge('nextBtn').disabled=(CUR.bi===65&&CUR.ci===BOOKS[65].c-1)}catch(e){}hsave=null}
-document.body.classList.remove('egopen','egmain');var sp=q('splitPane');if(sp)sp.classList.remove('egh');var r=q('egwRd');if(r)r.classList.remove('on');
+document.body.classList.remove('egopen','egmain','egsplit');var sp=q('splitPane');if(sp)sp.classList.remove('egh');var r=q('egwRd');if(r)r.classList.remove('on');
  if(host==='split'){try{renderSplit()}catch(e){}}}
-window.egwOpen=openReader;
+window.egwOpen=openReader;window.egwFindRefs=findRefs;
 (function(){var bn=document.getElementById('backNavBtn');if(!bn)return;bn.addEventListener('click',function(e){
  if(!(isOpen&&host==='main'))return;e.stopImmediatePropagation();e.stopPropagation();
  var p=egStack.pop();if(p){goBack=true;P[0].k=p.k;load(p.k,function(){showCh(p.ci,0);q('egBody0').scrollTop=0})}else closeRd();
@@ -24852,7 +24856,7 @@ addSplitOpt();
 var _ea=window._egwApply;if(typeof _ea==='function')window._egwApply=function(t,c){if(_egwSel&&_egwSel.rd){var m={y:1,g:2,b:3,p:4,r:5};applyHl(t==='clear'?0:(m[c]||1));return true}return _ea.apply(this,arguments)};
 injCss2();
 var _hs=window.handleSel;if(typeof _hs==='function')window.handleSel=function(){if(document.body.classList.contains('egopen'))return;return _hs.apply(this,arguments)};
-function injCss2(){var c=document.createElement('style');c.textContent='#egwRd #egBk2{font-size:13px!important;min-width:0!important;padding:0 10px!important;white-space:nowrap;flex:none}#egPn .egback{display:none!important}body:not(.dark) #egwRd,body:not(.dark) #egwRd .egbody{background:#fffef7}body.egopen #vamp{z-index:2000000100!important}body.egopen #vamp-more-wrap,body.egopen .vamp-more-wrap{display:none!important}#splitPane .vrow.fl{animation:egfl 1.6s}body.egmain #mapHdrBtn,body.egmain #strongsToggle,body.egmain #outlineBtn{display:none!important}#egwRd.hm #egS{display:none}.egsel{max-width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--br,#ddd);background:var(--paper2,#f3f1ea);color:var(--ink,#222);font:600 14px inherit;font-family:inherit;margin:0 0 8px}#egSel{display:none!important}.vrow{transition:background .8s,box-shadow .8s}.vrow.egmark{background:rgba(255,213,0,.4)!important;box-shadow:inset 4px 0 0 #ffd500;border-radius:6px}body.egopen #ovr{z-index:2000000050!important}body.egmain .chapter-scroll{display:none!important}#splitPane #egwRd{position:relative;inset:auto;flex:1 1 0;min-width:0;min-height:0}#splitPane.egh>*:not(.split-pane-hdr):not(#egwRd):not(#splitTransMenu):not(#splitDragHandle){display:none!important}#splitPane #egWrap{flex-direction:column}#splitPane .egpane+.egpane{border-left:none;border-top:2px solid var(--teal2,#1a7a8a)}.main[style*="display: flex"] #egwRd{position:relative;inset:auto;flex:1 1 0;min-width:0;min-height:0}';document.head.appendChild(c)}
+function injCss2(){var c=document.createElement('style');c.textContent='body.egsplit #hdrRefR{visibility:hidden}#splitPane.egh .split-pane-hdr,#splitPane.egh #splitTransBtn,#splitPane.egh #splitTransLbl,#splitPane.egh .split-pane-ref{display:none!important}#egwRd #egBk2{font-size:13px!important;min-width:0!important;padding:0 10px!important;white-space:nowrap;flex:none}#egPn .egback{display:none!important}body:not(.dark) #egwRd,body:not(.dark) #egwRd .egbody{background:#fffef7}body.egopen #vamp{z-index:2000000100!important}body.egopen #vamp-more-wrap,body.egopen .vamp-more-wrap{display:none!important}#splitPane .vrow.fl{animation:egfl 1.6s}body.egmain #mapHdrBtn,body.egmain #strongsToggle,body.egmain #outlineBtn{display:none!important}#egwRd.hm #egS{display:none}.egsel{max-width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--br,#ddd);background:var(--paper2,#f3f1ea);color:var(--ink,#222);font:600 14px inherit;font-family:inherit;margin:0 0 8px}#egSel{display:none!important}.vrow{transition:background .8s,box-shadow .8s}.vrow.egmark{background:rgba(255,213,0,.4)!important;box-shadow:inset 4px 0 0 #ffd500;border-radius:6px}body.egopen #ovr{z-index:2000000050!important}body.egmain .chapter-scroll{display:none!important}#splitPane #egwRd{position:relative;inset:auto;flex:1 1 0;min-width:0;min-height:0}#splitPane.egh>*:not(.split-pane-hdr):not(#egwRd):not(#splitTransMenu):not(#splitDragHandle){display:none!important}#splitPane #egWrap{flex-direction:column}#splitPane .egpane+.egpane{border-left:none;border-top:2px solid var(--teal2,#1a7a8a)}.main[style*="display: flex"] #egwRd{position:relative;inset:auto;flex:1 1 0;min-width:0;min-height:0}';document.head.appendChild(c)}
 var _nav=window.navToRef;if(typeof _nav==='function')window.navToRef=function(){if(isOpen)closeRd();return _nav.apply(this,arguments)};
 /* ---- panel: toc / search ---- */
 var scope='one',qT=0;
