@@ -1,12 +1,24 @@
 {
- "v": "20261215zzzzzzzzg",
+ "v": "20261215zzzzzzzzi",
  "notes": {
-  "nl": "EGW boeken naast de les of studiemodus hebben nu een warme perkamentkleur, zodat je ze goed van de les kunt onderscheiden.",
-  "en": "EGW books next to a lesson or study mode now have a warm parchment colour so they stand out from the lesson.",
-  "es": "Los libros de EGW junto a la lección tienen un color pergamino para distinguirlos.",
-  "de": "EGW-Bücher neben der Lektion haben einen Pergamentton."
+  "nl": "Les afdrukken: de lestekst wordt nu echt op 11 pt afgedrukt, met compacte regelafstand (past meer tekst op de pagina). Bestandsnaam met lesnummer, titel en jaar.",
+  "en": "Printing a lesson: the lesson text is now printed at exactly 11 pt with tighter line spacing (more text per page). File name includes lesson number, title and year.",
+  "es": "Imprimir lección: el texto se imprime a 11 pt con menor interlineado.",
+  "de": "Lektion drucken: Text in 11 pt, engerer Zeilenabstand."
  },
  "log": [
+  {
+   "nl": "Les afdrukken / opslaan als pdf: de bestandsnaam bevat nu het lesnummer, de titel en het jaar (bijvoorbeeld \"Les 26 - Waar is toch hun God - 2026\").",
+   "en": "Print / save a lesson as PDF: the file name now includes the lesson number, title and year.",
+   "es": "Imprimir / guardar la lección en PDF: el nombre del archivo incluye número, título y año.",
+   "de": "PDF-Dateiname enthält Lektionsnummer, Titel und Jahr."
+  },
+  {
+   "nl": "EGW boeken naast de les of studiemodus hebben nu een warme perkamentkleur, zodat je ze goed van de les kunt onderscheiden.",
+   "en": "EGW books next to a lesson or study mode now have a warm parchment colour so they stand out from the lesson.",
+   "es": "Los libros de EGW junto a la lección tienen un color pergamino para distinguirlos.",
+   "de": "EGW-Bücher neben der Lektion haben einen Pergamentton."
+  },
   {
    "nl": "EGW boeken: nieuwe taalknop (ES/EN/NL) in de balk van het boek. Wisselt dezelfde plek in het boek naar een andere taal, zonder de taal van de app te veranderen. Ook de taalkeuze bovenaan de boekenlijst.",
    "en": "EGW books: new language button (ES/EN/NL) in the book header. Switches the same spot in the book to another language without changing the app language. Also a language choice at the top of the book list.",
