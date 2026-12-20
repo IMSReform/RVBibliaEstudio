@@ -21311,7 +21311,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzh';
+var BUILD='20261215zzzzzl';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -24339,14 +24339,25 @@ var st=document.createElement('style');st.textContent='@media(min-width:700px){b
 function f(){try{var e=document.getElementById('logoSB'),l=(typeof LANG==='string'?LANG:'es');if(e&&T[l]&&e.textContent!==T[l])e.textContent=T[l];
 var c=document.getElementById('chapRef'),b=document.getElementById('transBtnLbl');if(c&&b){var t=b.textContent.trim();if(innerWidth<700&&t.length>8)t='';if(c.getAttribute('data-tn')!==('· '+t))c.setAttribute('data-tn',t?'· '+t:'')}}catch(x){}}
 f();setInterval(f,800);})();</script><script>/*EGWREADER*/(function(){
-var L={lib:'Elena G. de White',back:'\u2190 Libros',intro:'Introducci\u00f3n',cap:'Cap\u00edtulo',sp:'Buscar en el libro\u2026',all:'Todos los libros',one:'Este libro',pg:'p\u00e1g.',none:'Sin resultados',loading:'Cargando\u2026',off:'No se pudo cargar el libro. Comprueba la conexi\u00f3n.',prev:'Anterior',next:'Siguiente',er:'Quitar resaltado',toc:'Cap\u00edtulos',res:'resultados',more:'Mostrando los primeros'};
-var BK=[['pp','PP','Patriarcas y Profetas'],['pk','PK','Profetas y Reyes'],['da','DA','El Deseado de Todas las Gentes'],['aa','AA','Los Hechos de los Ap\u00f3stoles'],['gc','GC','El Conflicto de los Siglos'],['sc','SC','El camino a Cristo']];
+var LS={es:{lib:'Elena G. de White',back:'\u2190 Libros',cap:'Cap\u00edtulo',sp:'Buscar en el libro\u2026',all:'Todos los libros',one:'Este libro',pg:'p\u00e1g.',none:'Sin resultados',loading:'Cargando\u2026',off:'No se pudo cargar el libro. Comprueba la conexi\u00f3n.',er:'Quitar resaltado',res:'resultados',more:'Mostrando los primeros'},
+en:{lib:'Ellen G. White',back:'\u2190 Books',cap:'Chapter',sp:'Search in the book\u2026',all:'All books',one:'This book',pg:'p.',none:'No results',loading:'Loading\u2026',off:'Could not load the book. Check your connection.',er:'Remove highlight',res:'results',more:'Showing the first'},
+nl:{lib:'Ellen G. White',back:'\u2190 Boeken',cap:'Hoofdstuk',sp:'Zoeken in het boek\u2026',all:'Alle boeken',one:'Dit boek',pg:'blz.',none:'Geen resultaten',loading:'Laden\u2026',off:'Boek laden mislukt. Controleer je verbinding.',er:'Markering wissen',res:'resultaten',more:'De eerste'}};
+var BKS={es:[['pp','PP','Patriarcas y Profetas'],['pk','PK','Profetas y Reyes'],['da','DA','El Deseado de Todas las Gentes'],['aa','AA','Los Hechos de los Ap\u00f3stoles'],['gc','GC','El Conflicto de los Siglos'],['sc','SC','El camino a Cristo']],
+en:[['en_pp','PP','Patriarchs and Prophets'],['en_pk','PK','Prophets and Kings'],['en_da','DA','The Desire of Ages'],['en_aa','AA','The Acts of the Apostles'],['en_gc','GC','The Great Controversy'],['en_sc','SC','Steps to Christ']],
+nl:[['nl_pp','PP','Patriarchen en Profeten'],['nl_pk','PK','Profeten en Koningen'],['nl_da','DA','De Wens der Eeuwen'],['nl_aa','AA','Van Jeruzalem tot Rome'],['nl_gc','GC','De Grote Strijd'],['nl_sc','SC','Schreden naar Christus']]};
+var XN={es:[['salmo',18],['cantares',21],['cantar de los cantares',21],['revelacion',65],['hechos',43],['eclesiastes',20],['proverbios',19],['sofonias',35],['habacuc',34],['abdias',30],['miqueas',32],['jonas',31],['filemon',56],['santiago',58],['judas',64]],
+en:[['psalm',18],['psalms',18],['song of solomon',21],['song of songs',21],['revelation',65],['acts',43],['ecclesiastes',20]],
+nl:[['psalm',18],['psalmen',18],['openbaring',65],['handelingen',43],['hooglied',21],['prediker',20],['spreuken',19]]};
+var L,BK,LNG;
+function appLang(){var l;try{l=LANG}catch(e){}return LS[l]?l:'en'}
+function setLang(l){if(LNG===l)return;LNG=l;L=LS[l];BK=BKS[l];RRE=null}
 var COL=['','#ffd60a','#7ddc6f','#6cc4ff','#ff9ec7','#ffa94d'];
 var EG=window.EGWB=window.EGWB||{};
 function q(i){return document.getElementById(i)}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function lg(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function ls(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+setLang(appLang());
 var HL=lg('egw_hl',{}),POS=lg('egw_pos',null),FS=lg('egw_fs',19);
 var st={k:null,ci:0},isOpen=false,scrT=0;
 function toast2(m){try{toast(m)}catch(e){}}
@@ -24354,7 +24365,7 @@ function load(k,cb){if(EG[k]){cb();return}toast2(L.loading);var s=document.creat
 /* ---- picker ---- */
 var _rpb=window.renderPickerBooks;
 window.renderPickerBooks=function(){
- _rpb.apply(this,arguments);
+ _rpb.apply(this,arguments);setLang(appLang());
  try{if(typeof _pickerCtx!=='undefined'&&_pickerCtx!=='main')return}catch(e){}
  var body=q('pickerBody');if(!body)return;
  var lb=document.createElement('div');lb.className='tlab';lb.textContent=L.lib;body.appendChild(lb);
@@ -24383,7 +24394,7 @@ function injCss(){
  '.egp{margin:0 0 .8em;text-align:left;position:relative}.egp.sub{font-weight:700;font-size:1.05em;margin:1.3em 0 .5em;color:var(--ink2)}'+
  '.egpn::before{content:attr(data-p);position:absolute;left:-2px;transform:translateX(-100%);font:600 10px -apple-system,sans-serif;color:var(--ink3);top:.55em;opacity:.8;user-select:none;-webkit-user-select:none}'+
  '@media(max-width:820px){.egpn::before{position:static;display:inline-block;transform:none;margin-right:5px;vertical-align:super;font-size:9px}}'+
- '.egp mark{color:inherit;border-radius:3px;padding:0}body.dark .egp mark{color:#101c22}.egp.fl{animation:egfl 1.6s}@keyframes egfl{0%,60%{background:rgba(46,196,182,.35)}100%{background:none}}'+
+ '.egref{color:var(--teal);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}.egp mark{color:inherit;border-radius:3px;padding:0}body.dark .egp mark{color:#101c22}.egp.fl{animation:egfl 1.6s}@keyframes egfl{0%,60%{background:rgba(46,196,182,.35)}100%{background:none}}'+
  '.egnav{display:flex;gap:10px;margin-top:26px;font-family:-apple-system,sans-serif}.egnav button{flex:1;padding:12px 8px;border-radius:12px;border:1px solid var(--br);background:var(--paper2);color:var(--ink);font-size:13px;cursor:pointer;font-family:inherit}'+
  '#egPn{display:none;position:absolute;left:0;right:0;top:0;bottom:0;background:var(--paper);overflow-y:auto;padding:calc(env(safe-area-inset-top,0px) + 56px) 14px 30px;z-index:3}#egPn.on{display:block}'+
  '#egPn input{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1px solid var(--br);background:var(--paper2);color:var(--ink);font-size:16px;font-family:inherit;outline:none}'+
@@ -24403,7 +24414,7 @@ function ui(){
  q('egM').onclick=function(){fs(-1)};q('egP').onclick=function(){fs(1)};
  var hb=q('egHb');COL.forEach(function(c,i){var b=document.createElement('button');if(i){b.style.background=c}else{b.className='x';b.title=L.er;b.textContent='\u2715'}b.addEventListener('pointerdown',function(e){e.preventDefault();applyHl(i)});hb.appendChild(b)});
  q('egBody').addEventListener('scroll',function(){clearTimeout(scrT);scrT=setTimeout(savePos,400)},{passive:true});
- q('egCt').addEventListener('click',function(e){var m=e.target.closest&&e.target.closest('mark');var s=getSelection();if(m&&s&&s.isCollapsed){s.selectAllChildren(m)}});
+q('egCt').addEventListener('click',function(e){var rf=e.target.closest&&e.target.closest('.egref');var sl=getSelection();if(rf&&(!sl||sl.isCollapsed)){var r=rf.dataset.r;if(rf.dataset.v==='0'){closeRd();try{navToRef(r)}catch(x){}}else{try{showXP(r,rf)}catch(x){}}return}var m=e.target.closest&&e.target.closest('mark');var s=getSelection();if(m&&s&&s.isCollapsed){s.selectAllChildren(m)}});
  document.addEventListener('selectionchange',function(){if(!isOpen)return;clearTimeout(selT);selT=setTimeout(chkSel,140)});
  fs(0);
 }
@@ -24423,10 +24434,39 @@ function applyHl(col){
  s.removeAllRanges();q('egHb').classList.remove('on');ls('egw_hl',HL);
  ch.forEach(function(p){var i=+p.dataset.i,pa=EG[st.k].ch[st.ci].p[i];p.innerHTML=pInner(i,pa,p.dataset.pn)});
 }
+var AB='Gen,Exo,Lev,Num,Deu,Jos,Jdg,Rut,1Sa,2Sa,1Ki,2Ki,1Ch,2Ch,Ezr,Neh,Est,Job,Psa,Pro,Ecc,Son,Isa,Jer,Lam,Eze,Dan,Hos,Joe,Amo,Oba,Jon,Mic,Nah,Hab,Zep,Hag,Zec,Mal,Mat,Mar,Luk,Joh,Act,Rom,1Co,2Co,Gal,Eph,Phi,Col,1Th,2Th,1Ti,2Ti,Tit,Phm,Heb,Jam,1Pe,2Pe,1Jo,2Jo,3Jo,Jud,Rev'.split(',');
+var RRE=null,RMAP=null;
+function esx(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function refRe(){
+ if(RRE)return RRE;RMAP={};var al=[];
+ function add(n,bi){n=nz(n).trim();if(!n||RMAP[n]!==undefined)return;RMAP[n]=bi;al.push(n)}
+ try{BOOKS.forEach(function(b,i){if(i<66)add(locBookName(b),i)})}catch(e){}
+ (XN[LNG]||[]).forEach(function(x){add(x[0],x[1])});
+ al.sort(function(x,y){return y.length-x.length});
+ var parts=al.map(function(n){return esx(n).replace(/^(\d) /,'$1\\s*')});
+ RRE=new RegExp('(^|[^a-z0-9])('+parts.join('|')+')\\.?\\s+(\\d{1,3})(?:\\s*:\\s*(\\d{1,3})(?:\\s*[\\-\u2013]\\s*\\d{1,3})?)?','g');
+ return RRE;
+}
+function findRefs(t){
+ var out=[];try{var n=nz(t),re=refRe(),m;re.lastIndex=0;
+ while((m=re.exec(n))){var bn=m[2].replace(/(\d)\s+/,'$1 ').replace(/^(\d)(?=[a-z])/,'$1 '),bi=RMAP[m[2]];if(bi===undefined)bi=RMAP[bn];if(bi===undefined){var k=Object.keys(RMAP).filter(function(x){return x.replace(/\s/g,'')===m[2].replace(/\s/g,'')})[0];bi=RMAP[k]}
+  if(bi===undefined)continue;
+  var s0=m.index+m[1].length,e0=m.index+m[0].length;out.push([s0,e0,bi,+m[3],m[4]?+m[4]:0]);
+  var rest=n.slice(e0),c;var pos=e0;
+  while((c=/^\s*[;,]\s*(\d{1,3})\s*:\s*(\d{1,3})(?:\s*[\-\u2013]\s*\d{1,3})?/.exec(n.slice(pos)))){var cs=pos+c[0].indexOf(c[1],c[0].search(/\d/)>=0?0:0);var st0=pos+c[0].search(/\d/);out.push([st0,pos+c[0].length,bi,+c[1],+c[2]]);pos+=c[0].length;re.lastIndex=pos}
+ }}catch(e){}
+ return out;
+}
 function pInner(i,p,pn){
- var t=p[1],rs=(HL[st.k]||{})[st.ci+'-'+i]||[],h=(pn?'<span class="egpn" data-p="'+pn+'"></span>':''),pos=0;
- rs.forEach(function(r){h+=esc(t.slice(pos,r[0]))+'<mark style="background:'+COL[r[2]]+'88">'+esc(t.slice(r[0],r[1]))+'</mark>';pos=r[1]});
- return h+esc(t.slice(pos));
+ var t=p[1],rs=(HL[st.k]||{})[st.ci+'-'+i]||[],h=(pn?'<span class="egpn" data-p="'+pn+'"></span>':''),fr=findRefs(t),cut=[0,t.length];
+ rs.forEach(function(r){cut.push(r[0],r[1])});fr.forEach(function(r){cut.push(r[0],r[1])});
+ cut=cut.filter(function(x,j,a){return x>=0&&x<=t.length&&a.indexOf(x)===j}).sort(function(a,b){return a-b});
+ for(var j=0;j<cut.length-1;j++){var a=cut[j],b=cut[j+1],seg=esc(t.slice(a,b)),mk=null,rf=null;
+  rs.forEach(function(r){if(r[0]<=a&&r[1]>=b)mk=r});fr.forEach(function(r){if(r[0]<=a&&r[1]>=b)rf=r});
+  if(mk)seg='<mark style="background:'+COL[mk[2]]+'88">'+seg+'</mark>';
+  if(rf)seg='<a class="egref" data-r="'+AB[rf[2]]+' '+rf[3]+':'+(rf[4]||1)+'" data-v="'+rf[4]+'">'+seg+'</a>';
+  h+=seg}
+ return h;
 }
 function showCh(ci,pi,flash){
  var b=EG[st.k];ci=Math.max(0,Math.min(b.ch.length-1,ci));st.ci=ci;var c=b.ch[ci],last='',h='';
@@ -24441,9 +24481,10 @@ function showCh(ci,pi,flash){
  savePos();
 }
 function savePos(){if(!isOpen||!st.k)return;POS={k:st.k,ci:st.ci,sc:q('egBody').scrollTop|0};ls('egw_pos',POS)}
-function openReader(k,ci,pi,flash){load(k,function(){ui();st.k=k;isOpen=true;q('egwRd').classList.add('on');q('egPn').classList.remove('on');showCh(ci,pi||0,flash)})}
+function openReader(k,ci,pi,flash){setLang(k.indexOf('en_')===0?'en':k.indexOf('nl_')===0?'nl':'es');load(k,function(){ui();st.k=k;isOpen=true;q('egwRd').classList.add('on');q('egPn').classList.remove('on');showCh(ci,pi||0,flash)})}
 function closeRd(){savePos();isOpen=false;var r=q('egwRd');if(r)r.classList.remove('on');q('egHb').classList.remove('on')}
 window.egwOpen=openReader;
+var _nav=window.navToRef;if(typeof _nav==='function')window.navToRef=function(){if(isOpen)closeRd();return _nav.apply(this,arguments)};
 /* ---- panel: toc / search ---- */
 var scope='one',qT=0;
 function panel(m){
