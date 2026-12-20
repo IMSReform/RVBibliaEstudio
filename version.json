@@ -1,12 +1,21 @@
 {
- "v": "20261215zzzzd",
+ "v": "20261215zzzzm",
  "notes": {
-  "nl": "iPhone: nieuwe kop als pill met grote ‹ ›, pijltje met verborgen knoppen (stem, kaart, Strong, importeren, instellingen), versies en commentaar in de boekkiezer, vloeiende overgang naar de statusbalk, dikkere onderbalk met grotere iconen.",
+  "nl": "iPhone/iPad klein: nieuwe kop als pill met grote ‹ ›, pijltje met verborgen knoppen (stem, kaart, Strong, importeren, instellingen), versies en commentaar in de boekkiezer, vloeiende overgang naar de statusbalk, dikkere onderbalk met grotere iconen.",
   "en": "iPhone: new pill-shaped header with large ‹ ›, a down arrow with hidden buttons (voice, map, Strong's, import, settings), versions and commentary inside the book picker, smooth fade into the status bar, thicker bottom bar with larger icons.",
   "es": "iPhone: nueva cabecera en forma de píldora con ‹ › grandes, flecha con botones ocultos (voz, mapa, Strong, importar, ajustes), versiones y comentario en el selector de libros, transición suave con la barra de estado, barra inferior más gruesa con iconos más grandes.",
   "de": "iPhone: neue Kopfleiste als Pille mit großen ‹ ›, Pfeil mit versteckten Tasten (Vorlesen, Karte, Strong, Import, Einstellungen), Versionen und Kommentar in der Buchauswahl, weicher Übergang zur Statusleiste, höhere untere Leiste mit größeren Symbolen."
  },
  "log": [
+  {
+   "v": "20261215zzzze",
+   "notes": {
+    "nl": "iPhone: nieuwe kop als pill met grote ‹ ›, pijltje met verborgen knoppen (stem, kaart, Strong, importeren, instellingen), versies en commentaar in de boekkiezer, vloeiende overgang naar de statusbalk, dikkere onderbalk met grotere iconen.",
+    "en": "iPhone: new pill-shaped header with large ‹ ›, a down arrow with hidden buttons (voice, map, Strong's, import, settings), versions and commentary inside the book picker, smooth fade into the status bar, thicker bottom bar with larger icons.",
+    "es": "iPhone: nueva cabecera en forma de píldora con ‹ › grandes, flecha con botones ocultos (voz, mapa, Strong, importar, ajustes), versiones y comentario en el selector de libros, transición suave con la barra de estado, barra inferior más gruesa con iconos más grandes.",
+    "de": "iPhone: neue Kopfleiste als Pille mit großen ‹ ›, Pfeil mit versteckten Tasten (Vorlesen, Karte, Strong, Import, Einstellungen), Versionen und Kommentar in der Buchauswahl, weicher Übergang zur Statusleiste, höhere untere Leiste mit größeren Symbolen."
+   }
+  },
   {
    "v": "20261215zzzzb",
    "notes": {
