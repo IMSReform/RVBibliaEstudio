@@ -1,12 +1,18 @@
 {
- "v": "20261215zzzzzzzw",
+ "v": "20261215zzzzzzzx",
  "notes": {
-  "nl": "EGW boeken naast de SSL-les of studiemodus: staan de les of studiemodus open en tik je op EGW boeken, dan verschijnen de boeken links (iPhone: boven) en blijft de les staan. Met de lijn ertussen pas je de schermgrootte aan.",
-  "en": "EGW books next to the SSL lesson or study mode: with a lesson or study mode open, EGW books now open on the left (iPhone: top) and the lesson stays. Drag the line between them to resize.",
-  "es": "Libros de EGW junto a la lección o el modo estudio: con la lección abierta, los libros aparecen a la izquierda (iPhone: arriba) y la lección permanece. Arrastra la línea para ajustar el tamaño.",
-  "de": "EGW-Bücher neben der Lektion."
+  "nl": "Tabel bewerken in een les: elk vers staat nu onder elkaar zodra je op \"Tabel bewerken\" tikt, zodat je makkelijk verzen kunt weghalen of aanpassen.",
+  "en": "Edit table in a lesson: each verse now sits on its own line in edit mode, so it is easy to remove or change verses.",
+  "es": "Editar tabla en una lección: cada versículo aparece en su propia línea en el modo de edición.",
+  "de": "Tabelle bearbeiten: jeder Vers steht im Bearbeitungsmodus in einer eigenen Zeile."
  },
  "log": [
+  {
+   "nl": "EGW boeken naast de SSL-les of studiemodus: staan de les of studiemodus open en tik je op EGW boeken, dan verschijnen de boeken links (iPhone: boven) en blijft de les staan. Met de lijn ertussen pas je de schermgrootte aan.",
+   "en": "EGW books next to the SSL lesson or study mode: with a lesson or study mode open, EGW books now open on the left (iPhone: top) and the lesson stays. Drag the line between them to resize.",
+   "es": "Libros de EGW junto a la lección o el modo estudio: con la lección abierta, los libros aparecen a la izquierda (iPhone: arriba) y la lección permanece. Arrastra la línea para ajustar el tamaño.",
+   "de": "EGW-Bücher neben der Lektion."
+  },
   {
    "nl": "Lessen (SSL): zoeken, lettergrootte en afdrukken zitten nu in één ∨-menu. Nieuwe Opnieuw-knop (redo). Cmd+Z / Cmd+Shift+Z werken in de les.",
    "en": "Lessons (SSL): search, text size and print are now in one ∨ menu. New Redo button. Cmd+Z / Cmd+Shift+Z work in lessons.",
