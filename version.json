@@ -1,12 +1,48 @@
 {
- "v": "20261215zzzzzzzx",
+ "v": "20261215zzzzzzzzg",
  "notes": {
-  "nl": "Tabel bewerken in een les: elk vers staat nu onder elkaar zodra je op \"Tabel bewerken\" tikt, zodat je makkelijk verzen kunt weghalen of aanpassen.",
-  "en": "Edit table in a lesson: each verse now sits on its own line in edit mode, so it is easy to remove or change verses.",
-  "es": "Editar tabla en una lección: cada versículo aparece en su propia línea en el modo de edición.",
-  "de": "Tabelle bearbeiten: jeder Vers steht im Bearbeitungsmodus in einer eigenen Zeile."
+  "nl": "EGW boeken naast de les of studiemodus hebben nu een warme perkamentkleur, zodat je ze goed van de les kunt onderscheiden.",
+  "en": "EGW books next to a lesson or study mode now have a warm parchment colour so they stand out from the lesson.",
+  "es": "Los libros de EGW junto a la lección tienen un color pergamino para distinguirlos.",
+  "de": "EGW-Bücher neben der Lektion haben einen Pergamentton."
  },
  "log": [
+  {
+   "nl": "EGW boeken: nieuwe taalknop (ES/EN/NL) in de balk van het boek. Wisselt dezelfde plek in het boek naar een andere taal, zonder de taal van de app te veranderen. Ook de taalkeuze bovenaan de boekenlijst.",
+   "en": "EGW books: new language button (ES/EN/NL) in the book header. Switches the same spot in the book to another language without changing the app language. Also a language choice at the top of the book list.",
+   "es": "Libros de EGW: botón de idioma (ES/EN/NL) en la barra del libro; cambia el idioma del libro sin cambiar el de la app.",
+   "de": "EGW-Bücher: Sprachknopf im Buchkopf."
+  },
+  {
+   "nl": "EGW boeken openen nu altijd in de taal van de app (Engels als de app op Engels staat).",
+   "en": "EGW books now always open in the app language (English when the app is set to English).",
+   "es": "Los libros de EGW se abren siempre en el idioma de la app.",
+   "de": "EGW-Bücher öffnen in der App-Sprache."
+  },
+  {
+   "nl": "Lessen: de + opent weer gewoon het tekstvenster. Het pen-schrijfvak verschijnt alleen op de iPad als de pen aanstaat. Het schrijfvak heeft nu de gewone app-icoontjes en de ✕ sluit het (leeg: verwijdert het; met tekening: vraagt eerst).",
+   "en": "Lessons: + opens the normal text form again. The pen writing box only appears on iPad with the pen on. It now uses the app icons and ✕ closes it (empty: removes it; with a drawing: asks first).",
+   "es": "Lecciones: + abre el formulario de texto. El cuadro de lápiz solo aparece en iPad con el lápiz activado, con los iconos de la app y ✕ lo cierra.",
+   "de": "Lektionen: + öffnet wieder das Textfeld; das Stiftfeld nur auf dem iPad mit aktivem Stift."
+  },
+  {
+   "nl": "EGW boeken, twee talen: de lijn ertussen is te slepen, en het splitsicoon wisselt tussen naast elkaar, onder elkaar en uit. Markeren werkt weer.",
+   "en": "EGW books, two languages: the line between them is draggable, and the split icon cycles side by side, stacked, off. Highlighting works again.",
+   "es": "Libros de EGW, dos idiomas: la línea es arrastrable y el icono alterna lado a lado, apilado, apagado.",
+   "de": "EGW-Bücher: Trennlinie ziehbar; Symbol wechselt nebeneinander/untereinander/aus."
+  },
+  {
+   "nl": "EGW boeken: markeren (kleuren en onderstrepen) werkt weer. De keuze werd na ongeveer een seconde vergeten, waardoor er niets gemarkeerd werd.",
+   "en": "EGW books: highlighting (colours and underline) works again. The selection was forgotten after about a second, so nothing was marked.",
+   "es": "Libros de EGW: el resaltado vuelve a funcionar.",
+   "de": "EGW-Bücher: Markieren funktioniert wieder."
+  },
+  {
+   "nl": "Tabel bewerken in een les: elk vers staat nu onder elkaar zodra je op \"Tabel bewerken\" tikt, zodat je makkelijk verzen kunt weghalen of aanpassen.",
+   "en": "Edit table in a lesson: each verse now sits on its own line in edit mode, so it is easy to remove or change verses.",
+   "es": "Editar tabla en una lección: cada versículo aparece en su propia línea en el modo de edición.",
+   "de": "Tabelle bearbeiten: jeder Vers steht im Bearbeitungsmodus in einer eigenen Zeile."
+  },
   {
    "nl": "EGW boeken naast de SSL-les of studiemodus: staan de les of studiemodus open en tik je op EGW boeken, dan verschijnen de boeken links (iPhone: boven) en blijft de les staan. Met de lijn ertussen pas je de schermgrootte aan.",
    "en": "EGW books next to the SSL lesson or study mode: with a lesson or study mode open, EGW books now open on the left (iPhone: top) and the lesson stays. Drag the line between them to resize.",
