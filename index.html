@@ -17811,16 +17811,17 @@ st.textContent=
 'body.phn .main{margin-top:calc(-1 * (env(safe-area-inset-top,0px) + 72px))!important}'+
 'body.phn #chapterScroll{padding-top:calc(env(safe-area-inset-top,0px) + 88px)!important}'+
 'body.phn.chrome-hidden .main{margin-top:0!important}body.phn.chrome-hidden #chapterScroll{padding-top:calc(env(safe-area-inset-top,0px) + 16px)!important}'+
-'body.phn #tbar .chnav-btn{padding:0 2px!important;height:100%;display:flex;align-items:center;justify-content:center;width:48px}'+
+'body.phn #tbar .chnav-btn{padding:0 2px!important;height:100%;display:flex;align-items:center;justify-content:center;width:42px}'+
 'body.phn #tbar .chnav-btn svg{width:36px;height:36px;stroke-width:2.6}'+
-'body.phn #tbar #chapRef{font-size:18px!important;min-width:110px!important}'+
+'body.phn #tbar #chapRef{font-size:18px!important;min-width:92px!important}'+
 'body.phn #tbarScroll>button svg{width:23px!important;height:23px!important}'+
 'body.phn #hlModeBtn svg{width:25px!important;height:25px!important}'+
-'body.phn #phMoreBtn{display:flex;align-items:center;justify-content:center;width:42px;height:100%;background:none;border:none;color:rgba(255,255,255,.95);cursor:pointer;flex-shrink:0;padding:0;margin-left:2px}'+
+'body.phn #phMoreBtn{display:flex;align-items:center;justify-content:center;width:36px;height:100%;background:none;border:none;color:rgba(255,255,255,.95);cursor:pointer;flex-shrink:0;padding:0;margin-left:2px}'+
 'body.phn #phMoreBtn svg{width:32px;height:32px;transition:transform .2s}'+
 'body.phn #phMoreBtn.on svg{transform:rotate(180deg)}'+
-'body.phn #tbarScroll>button{padding:6px 7px!important}'+
+'body.phn #tbarScroll>button{padding:6px 4px!important}'+
 'html:has(body.phn){background:var(--paper,#f4f7f6)!important}body.phn{background:var(--paper,#f4f7f6)!important;background-image:none!important}body.phn #phMore{position:fixed;left:14px;right:14px;z-index:55;align-items:center;justify-content:space-around;gap:2px;padding:30px 8px 6px;border-radius:0 0 28px 28px;background:linear-gradient(135deg,rgba(214,232,237,.97),rgba(196,222,229,.97));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 8px 20px rgba(13,79,108,.22)}'+
+'body.phn #lbSet{display:flex!important;align-items:center;justify-content:center;background:none;border:none;color:#fff;cursor:pointer;flex-shrink:0;opacity:.95}'+
 'body.phn #phMore.on{display:flex}'+
 'body.phn #phMore>button{display:flex!important;align-items:center;justify-content:center;width:52px;height:46px;padding:0!important;margin:0!important;background:none!important;border:none!important;color:#0d4f6c!important;opacity:1!important;cursor:pointer;flex-shrink:0;border-radius:12px;font:800 17px Gilroy,sans-serif}'+
 'body.phn #phMore>button svg{width:26px!important;height:26px!important}'+
@@ -17837,9 +17838,9 @@ var panel=document.createElement('div');panel.id='phMore';document.body.appendCh
 var more=document.createElement('button');more.id='phMoreBtn';more.type='button';more.setAttribute('aria-label','Meer');
 more.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
 tbar.insertBefore(more,next||null);
-var IDS=['lbAi','ttsBtn','mapHdrBtn','strongsToggle','addGutBtn','lbSet'],marks={};
-function moveIn(){IDS.forEach(function(id){var e=g(id);if(!e||e.parentNode===panel)return;var m=document.createComment('ph'+id);e.parentNode.insertBefore(m,e);marks[id]=m;panel.appendChild(e);});var ls=g('lbSet');if(ls&&ls.parentNode===panel&&panel.lastElementChild!==ls)panel.appendChild(ls);}
-function moveOut(){IDS.forEach(function(id){var e=g(id),m=marks[id];if(e&&m&&m.parentNode){m.parentNode.insertBefore(e,m);m.parentNode.removeChild(m);delete marks[id];}});}
+var IDS=['lbAi','ttsBtn','mapHdrBtn','strongsToggle','addGutBtn'],marks={};
+function moveIn(){var gs=g('lbSet');if(gs&&gs.parentNode!==tbs){var gm=document.createComment('phlbSet');gs.parentNode.insertBefore(gm,gs);marks.lbSet=gm;tbs.appendChild(gs);}IDS.forEach(function(id){var e=g(id);if(!e||e.parentNode===panel)return;var m=document.createComment('ph'+id);e.parentNode.insertBefore(m,e);marks[id]=m;panel.appendChild(e);});}
+function moveOut(){var gs=g('lbSet'),gm=marks.lbSet;if(gs&&gm&&gm.parentNode){gm.parentNode.insertBefore(gs,gm);gm.parentNode.removeChild(gm);delete marks.lbSet;}IDS.forEach(function(id){var e=g(id),m=marks[id];if(e&&m&&m.parentNode){m.parentNode.insertBefore(e,m);m.parentNode.removeChild(m);delete marks[id];}});}
 function open(on){
  if(on){var r=tbar.getBoundingClientRect();panel.style.top=(r.bottom-30)+'px';}
  panel.classList.toggle('on',on);more.classList.toggle('on',on);
@@ -17853,9 +17854,11 @@ function colorOfBar(){
  return '#0d4f6c';
 }
 var wasPh=null;
-function paint(){
+function fullName(){try{var l=g('transBtnLbl');if(!l||innerWidth<700)return;var it=g('td-'+TRANS),nm=it&&it.querySelector('.td-name');if(!nm)return;var t=nm.textContent.replace(/ \+ Strong.s/,'').trim();if(t&&l.textContent!==t)l.textContent=t;}catch(e){}}
+var _fl=g('transBtnLbl');if(_fl){try{new MutationObserver(fullName).observe(_fl,{childList:true,characterData:true,subtree:true});}catch(e){}}
+function paint(){fullName();
  var ph=innerWidth<700&&innerHeight>=500;
- if(ph!==wasPh){wasPh=ph;document.body.classList.toggle('phn',ph);if(ph)moveIn();else{open(false);moveOut();}}
+ if(ph!==wasPh){wasPh=ph;try{tbs.scrollLeft=0;}catch(e){}document.body.classList.toggle('phn',ph);if(ph)moveIn();else{open(false);moveOut();}}
  if(ph){moveIn();var c=colorOfBar();document.body.style.setProperty('--phc',c);var pc=getComputedStyle(document.body).backgroundColor;var h=hex(pc)||'#f2f2f4';var tc=document.querySelector('meta[name="theme-color"]');if(tc&&h&&tc.content!==h)tc.content=h;}
 }
 addEventListener('resize',paint);addEventListener('orientationchange',function(){setTimeout(paint,250);});
@@ -21304,7 +21307,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzm';
+var BUILD='20261215zzzzp';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
