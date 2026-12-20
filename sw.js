@@ -26,7 +26,7 @@ self.addEventListener('activate', function (e) {
 });
 
 function isData(url) { return /\/data\/[^?]+\.json$/.test(url.pathname); }
-function isAsset(url) { return /\/data\/(maps\/[^?\/]+\.webp|[^?\/]+\.js)$/.test(url.pathname); }
+function isAsset(url) { return /\/data\/(maps\/[^?\/]+\.webp|egwbooks\/[^?\/]+\.js|[^?\/]+\.js)$/.test(url.pathname); }
 
 function networkFirst(req, cacheName, timeoutMs) {
   return new Promise(function (resolve) {

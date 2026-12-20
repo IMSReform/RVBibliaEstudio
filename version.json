@@ -1,12 +1,21 @@
 {
- "v": "20261215zzzzzf",
+ "v": "20261215zzzzzh",
  "notes": {
-  "nl": "iPhone/iPad klein: nieuwe kop als pill met grote ‹ ›, pijltje met verborgen knoppen (stem, kaart, Strong, importeren, instellingen), versies en commentaar in de boekkiezer, vloeiende overgang naar de statusbalk, dikkere onderbalk met grotere iconen.",
-  "en": "iPhone: new pill-shaped header with large ‹ ›, a down arrow with hidden buttons (voice, map, Strong's, import, settings), versions and commentary inside the book picker, smooth fade into the status bar, thicker bottom bar with larger icons.",
-  "es": "iPhone: nueva cabecera en forma de píldora con ‹ › grandes, flecha con botones ocultos (voz, mapa, Strong, importar, ajustes), versiones y comentario en el selector de libros, transición suave con la barra de estado, barra inferior más gruesa con iconos más grandes.",
-  "de": "iPhone: neue Kopfleiste als Pille mit großen ‹ ›, Pfeil mit versteckten Tasten (Vorlesen, Karte, Strong, Import, Einstellungen), Versionen und Kommentar in der Buchauswahl, weicher Übergang zur Statusleiste, höhere untere Leiste mit größeren Symbolen."
+  "nl": "Nieuw: Elena G. de White lezen in de boekkiezer (Patriarcas y Profetas, Profetas y Reyes, El Deseado, Hechos, El Conflicto de los Siglos, Camino a Cristo) met markeren, zoeken en paginanummers. Verder: titel in de taal van de app, vertalingsnaam op grote schermen, minder lege ruimte onderaan de lessen, lange boeknaam in de pill, \"Mis hilos\" verwijderd.",
+  "en": "New: read Ellen G. White in the book picker (Patriarchs and Prophets, Prophets and Kings, The Desire of Ages, Acts of the Apostles, The Great Controversy, Steps to Christ) with highlighting, search and page numbers. Also: app title in the app language, translation name on wide screens, less empty space at the end of lessons, long book names in the pill, \"My Threads\" removed.",
+  "es": "Nuevo: lee a Elena G. de White en el selector de libros (Patriarcas y Profetas, Profetas y Reyes, El Deseado de Todas las Gentes, Los Hechos de los Apóstoles, El Conflicto de los Siglos, El camino a Cristo) con resaltado, búsqueda y números de página. Además: título en el idioma de la app, nombre de la versión en pantallas grandes, menos espacio vacío al final de las lecciones, nombres largos de libro en la píldora; se quitó \"Mis hilos\".",
+  "de": "Neu: Ellen G. White in der Buchauswahl lesen (Patriarchen und Propheten, Propheten und Könige, Das Leben Jesu, Das Wirken der Apostel, Der große Kampf, Der Weg zu Christus) mit Markieren, Suche und Seitenzahlen. Außerdem: Titel in der App-Sprache, Übersetzungsname auf großen Bildschirmen, weniger Leerraum am Ende der Lektionen, lange Buchnamen in der Pille; „Mis hilos“ entfernt."
  },
  "log": [
+  {
+   "v": "20261215zzzzzh",
+   "notes": {
+    "nl": "iPhone/iPad klein: nieuwe kop als pill met grote ‹ ›, pijltje met verborgen knoppen (stem, kaart, Strong, importeren, instellingen), versies en commentaar in de boekkiezer, vloeiende overgang naar de statusbalk, dikkere onderbalk met grotere iconen.",
+    "en": "iPhone: new pill-shaped header with large ‹ ›, a down arrow with hidden buttons (voice, map, Strong's, import, settings), versions and commentary inside the book picker, smooth fade into the status bar, thicker bottom bar with larger icons.",
+    "es": "iPhone: nueva cabecera en forma de píldora con ‹ › grandes, flecha con botones ocultos (voz, mapa, Strong, importar, ajustes), versiones y comentario en el selector de libros, transición suave con la barra de estado, barra inferior más gruesa con iconos más grandes.",
+    "de": "iPhone: neue Kopfleiste als Pille mit großen ‹ ›, Pfeil mit versteckten Tasten (Vorlesen, Karte, Strong, Import, Einstellungen), Versionen und Kommentar in der Buchauswahl, weicher Übergang zur Statusleiste, höhere untere Leiste mit größeren Symbolen."
+   }
+  },
   {
    "v": "20261215zzzze",
    "notes": {
