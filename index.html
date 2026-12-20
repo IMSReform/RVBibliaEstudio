@@ -21311,7 +21311,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzy';
+var BUILD='20261215zzzzzzzb';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -24546,9 +24546,7 @@ window.renderPickerBooks=function(){
  _rpb.apply(this,arguments);setLang(appLang());
  try{if(typeof _pickerCtx!=='undefined'&&_pickerCtx!=='main')return}catch(e){}
  var body=q('pickerBody');if(!body)return;
- var Lc=body.querySelector('.pk-l'),host=Lc||body,sec=buildSec(),first=host.querySelector('.tlab');
- var rows=host.querySelectorAll('.tchip-row'),cr=rows.length>1?rows[1]:null,chip=sec.firstChild;
- if(cr&&cr.firstChild){cr.insertBefore(chip,cr.firstChild.nextSibling)}else host.insertBefore(sec,first||null);
+ var Lc=body.querySelector('.pk-l'),host=Lc||body;
  if(egPick){[].forEach.call(host.querySelectorAll('.book-btn.sel'),function(x){x.classList.remove('sel')});if(Lc&&wideP())fillRight()}
 };
 var _rpc=window.renderPickerChaps;
@@ -24776,7 +24774,7 @@ function openReader(k,ci,pi,flash,h){host=h||'main';load(k,function(){ui();P[0].
  showCh(ci,pi||0,flash)})}
 function openSplitReader(){
  ui();host='split';mount();var p=q('egPn');
- if(P[0].k&&EG[P[0].k]){showCh(P[0].ci,0);return}
+ if(P[0].k&&EG[P[0].k]){showCh(P[0].ci,0,(POS&&POS.k===P[0].k&&POS.ci===P[0].ci)?'resume':0);return}
  if(POS&&POS.k){var pk=keyFor(appLang(),codeOf(POS.k));load(pk,function(){P[0].k=pk;showCh(POS.ci,0,'resume')});return}
  chooser();
 }
