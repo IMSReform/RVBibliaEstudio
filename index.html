@@ -21337,7 +21337,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzl';
+var BUILD='20261215zzzzzzzzzzp';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -24696,7 +24696,7 @@ function toast2(m){try{toast(m)}catch(e){}}
 var pend={};
 var preD={};function egPre(k){if(preD[k])return;preD[k]=1;setTimeout(function(){try{var c=codeOf(k);AVL.forEach(function(l){var k2=keyFor(l,c);if(!has(l,c)||EG[k2]||pend[k2]||preD[k2])return;preD[k2]=1;var s=document.createElement('script');s.src='data/egwbooks/'+k2+'.js';document.head.appendChild(s)})}catch(e){}},2500)}
 function load(k,cb){if(EG[k]){cb();return}if(pend[k]){pend[k].push(cb);return}pend[k]=[cb];toast2(L.loading);var s=document.createElement('script');s.src='data/egwbooks/'+k+'.js';s.onload=function(){var a=pend[k];delete pend[k];a.forEach(function(f){f()})};s.onerror=function(){delete pend[k];toast2(L.off)};document.head.appendChild(s)}
-var SUB={nl:{pp:'Genesis \u2013 Samu\u00ebl',pk:'Koningen tot Maleachi',da:'De evangeli\u00ebn',aa:'Handelingen en de brieven',gc:'Kerkgeschiedenis en Openbaring',sc:'Van zondaar tot toewijding',mb:'Matte\u00fcs 5\u20137',col:'De gelijkenissen van Jezus',mh:'Gezondheid en genezing',lde:'Volgorde van de laatste gebeurtenissen'},en:{pp:'Genesis \u2013 Samuel',pk:'Kings to Malachi',da:'The Gospels',aa:'Acts and the Epistles',gc:'Church history and Revelation',sc:'From sinner to devotion',mb:'Matthew 5\u20137',col:'The parables of Jesus',mh:'Health and healing',lde:'Order of the last events'},es:{pp:'G\u00e9nesis \u2013 Samuel',pk:'Reyes a Malaqu\u00edas',da:'Los Evangelios',aa:'Hechos y las ep\u00edstolas',gc:'Historia de la iglesia y Apocalipsis',sc:'De pecador a la entrega',mb:'Mateo 5\u20137',col:'Las par\u00e1bolas de Jes\u00fas',mh:'Salud y sanidad',lde:'Orden de los \u00faltimos acontecimientos'}};
+var SUB={nl:{pp:'Genesis tot Samu\u00ebl',pk:'Koningen tot Maleachi',da:'De evangeli\u00ebn',aa:'Handelingen en de brieven',gc:'Kerkgeschiedenis en Openbaring',sc:'Van zondaar tot heerlijkheid',mb:'Matte\u00fcs 5\u20137',col:'De gelijkenissen van Jezus',mh:'Gezondheid en genezing',lde:'Volgorde van de laatste gebeurtenissen'},en:{pp:'Genesis to Samuel',pk:'Kings to Malachi',da:'The Gospels',aa:'Acts and the Epistles',gc:'Church history and Revelation',sc:'From sinner to glory',mb:'Matthew 5\u20137',col:'The parables of Jesus',mh:'Health and healing',lde:'Order of the last events'},es:{pp:'G\u00e9nesis a Samuel',pk:'Reyes a Malaqu\u00edas',da:'Los Evangelios',aa:'Hechos y las ep\u00edstolas',gc:'Historia de la iglesia y Apocalipsis',sc:'De pecador a la gloria',mb:'Mateo 5\u20137',col:'Las par\u00e1bolas de Jes\u00fas',mh:'Salud y sanidad',lde:'Orden de los \u00faltimos acontecimientos'}};
 var ORD=['pp','pk','da','aa','gc','col','mb','sc','mh','lde'];
 function bks(l){var o=[];CODES.forEach(function(c,i){if(has(l,c))o.push([keyFor(l,c),c.toUpperCase(),NAMES[l][i+1],((SUB[l]||SUB.en)[c]||'')])});o.sort(function(a,b){return ORD.indexOf(a[1].toLowerCase())-ORD.indexOf(b[1].toLowerCase())});return o}
 /* ---- picker ---- */
@@ -25066,11 +25066,12 @@ function egDivInit(){var w=q('egWrap'),d=q('egwRd');if(!w||!d)return;
    h.addEventListener('pointermove',mv);h.addEventListener('pointerup',up);h.addEventListener('pointercancel',up)});
   h.addEventListener('dblclick',function(){d.style.removeProperty('--egr');try{localStorage.removeItem('egw_ratio')}catch(_){}});}
  if(!d.style.getPropertyValue('--egr')){var v=null;try{v=parseFloat(localStorage.getItem('egw_ratio'))}catch(_){}if(v>=20&&v<=80)d.style.setProperty('--egr',v+'%')}
- try{var hd=document.querySelector('header.hdr');if(d.classList.contains('fx')&&hd&&hd.offsetHeight>0){var hh=hd.getBoundingClientRect().height+'px';if(d.style.getPropertyValue('--ehh')!==hh)d.style.setProperty('--ehh',hh)}else if(d.style.getPropertyValue('--ehh'))d.style.removeProperty('--ehh')}catch(e){}
+ try{var hd=document.querySelector('header.hdr');if(!hd||!hd.offsetHeight){var tb=document.getElementById('tbar');if(tb&&tb.offsetHeight>0)hd=tb}if(d.classList.contains('fx')&&hd&&hd.offsetHeight>0){var hh=hd.getBoundingClientRect().height+'px';if(d.style.getPropertyValue('--ehh')!==hh)d.style.setProperty('--ehh',hh)}else if(d.style.getPropertyValue('--ehh'))d.style.removeProperty('--ehh')}catch(e){}
  var on=!!split&&d.classList.contains('sp');d.classList.toggle('stk',on&&layState==='h');d.classList.toggle('stv',on&&layState==='v');var sb=q('egSp');if(sb)sb.setAttribute('data-lay',on?layState:'')}
 setInterval(function(){try{egDivInit()}catch(e){}},400);
 
 try{new MutationObserver(function(){syncVars()}).observe(document.body,{attributes:true,attributeFilter:['class','style']});new MutationObserver(function(){syncVars()}).observe(document.documentElement,{attributes:true,attributeFilter:['class','style']})}catch(e){}
+(function(){try{var st=document.createElement('style');st.id='egnavcss';st.textContent="html.egp body.chrome-hidden .nav{height:auto!important;min-height:50px!important;opacity:1!important;padding:0 22px!important;pointer-events:auto!important}@media(max-width:699px){html.egp body.chrome-hidden .nav{min-height:58px!important;padding:0 10px!important}}";document.head.appendChild(st)}catch(e){}})();
 function mount(){
  var d=q('egwRd'),sp=q('splitPane'),t=host==='split'?document.documentElement:document.querySelector('.main');
  if(t&&d.parentNode!==t)t.appendChild(d);
