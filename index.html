@@ -21337,7 +21337,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzq';
+var BUILD='20261215zzzzzzzzzzzr';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -25105,7 +25105,7 @@ function mkRows(host,k,go,before){var b=EG[k];if(!b)return;var box=document.crea
    box.appendChild(w)}
   if(ms.length){sec(mkT('bm'));ms.forEach(function(e){row(e,1)})}
   if(rs.length){sec(mkT('rc'));rs.forEach(function(e){row(e,0)})}
-  if(ms.length||rs.length){var ln=document.createElement('div');ln.className='egtocl';box.appendChild(ln);var th=document.createElement('div');th.className='egmh egtoch';th.textContent=mkT('toc');box.appendChild(th)}}
+  if(ms.length||rs.length){var th=document.createElement('div');th.className='egmh egtoch';th.textContent=mkT('toc');box.appendChild(th)}}
  fill()}
 window.EGMKM=function(a,b){a=a||{};b=b||{};var out={};Object.keys(a).concat(Object.keys(b)).forEach(function(k){if(out[k])return;var x=a[k]||{},y=b[k]||{},by={},bm={};
  (x.r||[]).concat(y.r||[]).forEach(function(e){if(!by[e.c]||e.t>by[e.c].t)by[e.c]=e});
@@ -25114,7 +25114,7 @@ window.EGMKM=function(a,b){a=a||{};b=b||{};var out={};Object.keys(a).concat(Obje
  var all=Object.keys(bm).map(function(i){return bm[i]}).sort(function(p,q2){return q2.t-p.t}),live=0,m=[],dead=0;
  all.forEach(function(e){if(e.d){if(dead++<30)m.push(e)}else if(live<3){live++;m.push(e)}});
  out[k]={r:r,m:m}});return out};
-(function(){try{var st=document.createElement('style');st.id='egmkcss';st.textContent='.egtocl{height:4px;border-radius:2px;background:var(--paper3,#ddd8cd);margin:22px 0 6px}.egtoch{padding-top:10px!important}.egmh{font:600 11px -apple-system,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);padding:12px 4px 4px}.egmr{display:flex;align-items:center;border-bottom:1px solid var(--br)}.egmr .egc{border-bottom:none;flex:1;min-width:0}.egmx{background:none;border:none;color:var(--ink3);font-size:22px;line-height:1;padding:8px 14px;cursor:pointer}.egc i{flex:0 0 auto;font-style:normal;color:var(--ink3);font-size:12px}.egc b svg{width:15px;height:15px;vertical-align:-2px}.egp.egbm::after{content:"";position:absolute;top:-3px;right:0;width:12px;height:18px;background:var(--teal);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);opacity:.85;pointer-events:none}';document.head.appendChild(st)}catch(e){}
+(function(){try{var st=document.createElement('style');st.id='egmkcss';st.textContent='.egtocl{height:4px;border-radius:2px;background:var(--paper3,#ddd8cd);margin:22px 0 6px}.egtoch{padding-top:22px!important}.egmh{font:600 11px -apple-system,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);padding:12px 4px 4px}.egmr{display:flex;align-items:center;border-bottom:1px solid var(--br)}.egmr .egc{border-bottom:none;flex:1;min-width:0}.egmx{background:none;border:none;color:var(--ink3);font-size:22px;line-height:1;padding:8px 14px;cursor:pointer}.egc i{flex:0 0 auto;font-style:normal;color:var(--ink3);font-size:12px}.egc b svg{width:15px;height:15px;vertical-align:-2px}.egp.egbm::after{content:"";position:absolute;top:-3px;right:0;width:12px;height:18px;background:var(--teal);clip-path:polygon(0 0,100% 0,100% 100%,50% 72%,0 100%);opacity:.85;pointer-events:none}';document.head.appendChild(st)}catch(e){}
  var t=0;document.addEventListener('scroll',function(e){var n=e.target;if(n&&n.id==='egBody0'){clearTimeout(t);t=setTimeout(mkRecNow,1500)}},true);
  var f=window.vamBookmark;if(typeof f==='function'&&!f._eg){var g=function(){try{if(isOpen&&_egwSel&&_egwSel.rd&&_selRange){var n=_selRange.startContainer,j=paneOfNode(n),el=n&&(n.nodeType===3?n.parentNode:n),pe=el&&el.closest?el.closest('.egp'):null;if(j>=0&&pe&&P[j].k&&!P[j].bible){var on=mkToggle(P[j].k,P[j].ci,+pe.dataset.i);try{closeVAM()}catch(e){}try{toast(mkT(on?'on':'off'))}catch(e){}return}}}catch(e){}return f.apply(this,arguments)};g._eg=1;window.vamBookmark=g}})();
 var dscS=0,dscQ=[];
