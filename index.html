@@ -21317,7 +21317,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzj';
+var BUILD='20261215zzzzzzzzzl';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -25162,5 +25162,70 @@ function egxTab(){
  var sc=window.setCmntSource;if(typeof sc==='function'&&!sc._eg){var h=function(){var r=sc.apply(this,arguments);try{egxTab()}catch(e){}return r};h._eg=1;window.setCmntSource=h}
  setInterval(function(){try{egxTab()}catch(e){}},1500)})();
 })();
-</script></body>
+</script><script id="sdreorg">
+/*SDREORG*/
+(function(){
+var T={disp:{nl:'Uiterlijk',en:'Appearance',es:'Apariencia',de:'Darstellung'},read:{nl:'Lezen',en:'Reading',es:'Lectura',de:'Lesen'},study:{nl:'Studie & iPad',en:'Study & iPad',es:'Estudio e iPad',de:'Studium & iPad'},help:{nl:'Hulp & update',en:'Help & update',es:'Ayuda y actualización',de:'Hilfe & Update'}};
+var HD={nl:'Sectiekoppen',es:'Títulos de sección',de:'Abschnittsüberschriften'};
+var IC={read:'<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',study:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/>'};
+function lg(){try{return typeof LANG!=='undefined'?LANG:'en'}catch(e){return'en'}}
+function grp(id,key){var g=document.getElementById(id);if(g)return g;var d=document.getElementById('settdrop');if(!d)return null;
+ g=document.createElement('details');g.className='sd-grp';g.id=id;
+ g.innerHTML='<summary class="sd-gh"><span class="sd-gi"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[key]+'</svg></span><span class="sd-gt" id="sdgt-'+key+'">'+T[key].en+'</span><span class="sd-gc">&#9662;</span></summary>';
+ return g}
+function sec(sel){var e=typeof sel==='string'?document.getElementById(sel):sel;if(!e)return null;return e.classList&&e.classList.contains('sd-sec')?e:(e.closest&&e.closest('.sd-sec'))}
+function run(){
+ var d=document.getElementById('settdrop');if(!d)return;
+ var disp=document.getElementById('sdg-disp'),ai=document.getElementById('sdg-ai');if(!disp||!ai)return;
+ var rd=grp('sdg-read','read'),st=grp('sdg-study','study'),hp=grp('sdg-help','help');
+ if(!rd.parentNode)d.insertBefore(rd,ai);if(!st.parentNode)d.insertBefore(st,ai);
+ var drive=document.getElementById('sdg-drive');if(!hp.parentNode){if(drive&&drive.nextSibling)d.insertBefore(hp,drive.nextSibling);else d.appendChild(hp)}
+ function put(g,list){list.forEach(function(x){var s=sec(x);if(s&&s.parentNode!==g||(s&&g.lastChild!==s&&false))g.appendChild(s)});
+  list.forEach(function(x){var s=sec(x);if(s&&s.parentNode===g)g.appendChild(s)})}
+ put(disp,['sdLangLbl','darkToggleBtn','thSec']);
+ put(rd,['textSec','fontRow','headToggleBtn','wjToggleBtn']);
+ put(st,['st2LeftTgBtn','palmTgBtn','pullRow']);
+ put(hp,['rbManualSec','sdUpdateLbl']);
+ var cr=document.getElementById('sd-credits-sec');if(cr&&cr.parentNode===d)d.appendChild(cr);
+ ['disp','read','study','help'].forEach(function(k){var e=document.getElementById('sdgt-'+k);var t=T[k][lg()]||T[k].en;if(e&&e.textContent!==t)e.textContent=t});
+ var h=document.getElementById('sdHeadLbl');if(h&&lg()!=='en'&&HD[lg()]&&/^Section headings$/i.test(h.textContent.trim()))h.textContent=HD[lg()];
+}
+var n=0,iv=setInterval(function(){try{run()}catch(e){}if(++n>40)clearInterval(iv)},500);
+setInterval(function(){try{run()}catch(e){}},1500);
+})();
+</script>
+<script id="sdbackup">
+/*SDBACKUP*/
+(function(){
+var L={nl:{t:'Back-up',s:'Back-up opslaan',r:'Back-up terugzetten',h:'Bewaart al je notities, markeringen en instellingen in één bestand. Zet dat bestand ergens veilig (Bestanden, Drive, e-mail).',last:'Laatste back-up: ',none:'Nog geen back-up gemaakt',ok:'Back-up opgeslagen',conf:'Back-up terugzetten? Dit vervangt de huidige notities en instellingen op dit toestel.',bad:'Dit is geen geldig back-upbestand',done:'Hersteld — de app laadt opnieuw',rem:'Tip: maak een back-up van je notities (Instellingen → Hulp & update → Back-up)'},
+en:{t:'Backup',s:'Save backup',r:'Restore backup',h:'Saves all your notes, highlights and settings in one file. Keep that file somewhere safe (Files, Drive, email).',last:'Last backup: ',none:'No backup made yet',ok:'Backup saved',conf:'Restore backup? This replaces the current notes and settings on this device.',bad:'This is not a valid backup file',done:'Restored — the app reloads',rem:'Tip: back up your notes (Settings → Help & update → Backup)'},
+es:{t:'Copia de seguridad',s:'Guardar copia',r:'Restaurar copia',h:'Guarda todas tus notas, marcas y ajustes en un archivo. Guárdalo en un lugar seguro (Archivos, Drive, correo).',last:'Última copia: ',none:'Aún no hay copia',ok:'Copia guardada',conf:'¿Restaurar la copia? Esto reemplaza las notas y ajustes actuales de este dispositivo.',bad:'No es un archivo de copia válido',done:'Restaurado — la app se recarga',rem:'Consejo: haz una copia de tus notas (Ajustes → Ayuda y actualización → Copia)'},
+de:{t:'Sicherung',s:'Sicherung speichern',r:'Sicherung wiederherstellen',h:'Speichert alle Notizen, Markierungen und Einstellungen in einer Datei. Bewahre sie sicher auf (Dateien, Drive, E-Mail).',last:'Letzte Sicherung: ',none:'Noch keine Sicherung',ok:'Sicherung gespeichert',conf:'Sicherung wiederherstellen? Das ersetzt die aktuellen Notizen und Einstellungen auf diesem Gerät.',bad:'Keine gültige Sicherungsdatei',done:'Wiederhergestellt — App lädt neu',rem:'Tipp: Sichere deine Notizen (Einstellungen → Hilfe & Update → Sicherung)'}};
+function lg(){try{return LANG}catch(e){return'en'}}
+function X(){return L[lg()]||L.en}
+var SECRET=/^(aiKey_|rbGd|iqBibleKey|rbAiCache)/;
+function say(m){try{if(typeof toast==='function')return toast(m)}catch(e){}try{alert(m)}catch(e){}}
+function fmt(ts){try{return new Date(+ts).toLocaleDateString()}catch(e){return''}}
+function exp(){try{var o={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(SECRET.test(k)||k==='rbBackupTs')continue;o[k]=localStorage.getItem(k)}
+ var j=JSON.stringify({app:'bible-backup',v:1,ts:Date.now(),host:location.host+location.pathname,data:o});
+ var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));var d=new Date();a.download='bijbel-backup-'+d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+'.json';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},2000);
+ localStorage.setItem('rbBackupTs',String(Date.now()));say(X().ok);upd()}catch(e){say(String(e))}}
+function imp(f){var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result);if(!j||j.app!=='bible-backup'||!j.data)throw 0;if(!confirm(X().conf))return;
+ try{localStorage.setItem('rbPreRestore',localStorage.getItem('rbS2')||'')}catch(e){}
+ Object.keys(j.data).forEach(function(k){if(!SECRET.test(k))localStorage.setItem(k,j.data[k])});say(X().done);setTimeout(function(){location.reload()},900)}catch(e){say(X().bad)}};r.readAsText(f)}
+function upd(){var s=document.getElementById('sdBkSt');if(!s)return;var t=localStorage.getItem('rbBackupTs');s.textContent=t?X().last+fmt(t):X().none;
+ var T=X(),a=document.getElementById('sdBkT'),b1=document.getElementById('sdBkS'),b2=document.getElementById('sdBkR'),h=document.getElementById('sdBkH');if(a){a.textContent=T.t;b1.textContent=T.s;b2.textContent=T.r;h.textContent=T.h}}
+function build(){var hp=document.getElementById('sdg-help');if(!hp||document.getElementById('sdBackupSec'))return;
+ var d=document.createElement('div');d.className='sd-sec';d.id='sdBackupSec';
+ d.innerHTML='<div class="sd-lbl" id="sdBkT"></div><div id="sdBkH" style="font-size:11px;color:var(--ink3);margin:2px 0 8px;line-height:1.5"></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="sd-lb" id="sdBkS" type="button"></button><button class="sd-lb" id="sdBkR" type="button"></button></div><div id="sdBkSt" style="font-size:11px;color:var(--ink3);margin-top:6px"></div><input type="file" id="sdBkF" accept="application/json,.json" style="display:none">';
+ hp.insertBefore(d,hp.children[1]||null);
+ document.getElementById('sdBkS').onclick=exp;document.getElementById('sdBkR').onclick=function(){document.getElementById('sdBkF').click()};
+ document.getElementById('sdBkF').onchange=function(){if(this.files&&this.files[0])imp(this.files[0]);this.value=''};upd()}
+var n=0,iv=setInterval(function(){try{build();upd()}catch(e){}if(++n>60)clearInterval(iv)},700);
+setInterval(function(){try{build();upd()}catch(e){}},3000);
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+setTimeout(function(){try{var t=+localStorage.getItem('rbBackupTs')||0,s=localStorage.getItem('rbS2')||'';if(s.length>3000&&Date.now()-t>14*864e5&&!sessionStorage.getItem('rbBkRem')){sessionStorage.setItem('rbBkRem','1');say(X().rem)}}catch(e){}},25000);
+})();
+</script>
+</body>
 </html>
