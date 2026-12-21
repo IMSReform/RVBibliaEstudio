@@ -21337,7 +21337,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzv';
+var BUILD='20261215zzzzzzzzzzw';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -24740,6 +24740,7 @@ window.renderPickerBooks=function(){
  var body=q('pickerBody');if(!body)return;
  var Lc=body.querySelector('.pk-l'),host=Lc||body;
  if(egPick){[].forEach.call(host.querySelectorAll('.book-btn.sel'),function(x){x.classList.remove('sel')});if(Lc&&wideP())fillRight()}
+ else if(!wideP()){try{pkExtra(body)}catch(e){}}
 };
 var _rpc=window.renderPickerChaps;
 if(typeof _rpc==='function')window.renderPickerChaps=function(){egPick=null;return _rpc.apply(this,arguments)};
@@ -25120,6 +25121,13 @@ function dscLoad(cb){if(window.EGWDESC){cb();return}dscQ.push(cb);if(dscS)return
 function dsc(k,ci){var D=window.EGWDESC;if(!D)return '';var l=langOf(k),c=codeOf(k);if(c==='gc'&&l==='es')return (D.gces&&D.gces[ci])||'';var a=D[c]&&D[c][ci];return a?(a[l==='nl'?0:l==='en'?1:2]||''):''}
 function dscFill(host,k){dscLoad(function(){host.querySelectorAll('.egc[data-ci],.egc[data-i]').forEach(function(x){var i=x.dataset.ci!=null?x.dataset.ci:x.dataset.i,t=dsc(k,+i);var nz1=function(z){return String(z).toLowerCase().replace(/[^a-z0-9\u00c0-\u024f]+/g,'')},ti=x.querySelector('span');if(t&&ti&&nz1(t)===nz1(ti.textContent))t='';if(t&&!x.querySelector('em')){var e=document.createElement('em');e.textContent=t;x.appendChild(e);x.classList.add('hd')}})})}
 (function(){try{var st=document.createElement('style');st.id='egdcss';st.textContent='.egc.hd em{flex:0 1 46%;font-style:normal;color:var(--ink3);font-size:12px;line-height:1.3;text-align:right}@media(max-width:560px){.egc.hd{flex-wrap:wrap;padding:9px 4px;row-gap:0}.egc.hd span{flex:1 1 70%}.egc.hd em{flex:1 0 100%;text-align:left;margin-left:40px;margin-top:-3px;font-size:11.5px}}';document.head.appendChild(st)}catch(e){}})();
+var PKT={nl:{ss:'Sabbatschool-lessen',w:'Ellen G. White'},en:{ss:'Sabbath School lessons',w:'Ellen G. White'},es:{ss:'Lecciones de Escuela Sab\u00e1tica',w:'Elena G. de White'}};
+function pkExtra(body){if(body.querySelector('.egpkx'))return;var l=appLang(),T2=PKT[l]||PKT.en,bs=bks(l),w=document.createElement('div');w.className='egpkx';
+ if(bs.length){var lab=document.createElement('div');lab.className='tlab';lab.textContent=T2.w;w.appendChild(lab);var g=document.createElement('div');g.className='book-grid';
+  bs.forEach(function(x){var t=document.createElement('button');t.type='button';t.className='book-btn';t.textContent=x[1];t.title=x[2];t.onclick=function(){closePicker();openSplitReader();load(x[0],function(){chooser(x[0])})};g.appendChild(t)});w.appendChild(g)}
+ if(typeof window.openLessons==='function'){var lb=document.createElement('div');lb.className='tlab';lb.textContent=(typeof T==='function'&&T('lessons_ss'))||'';lb.textContent=T2.ss;w.appendChild(lb);var g2=document.createElement('div');g2.className='book-grid';var t2=document.createElement('button');t2.type='button';t2.className='book-btn';t2.style.gridColumn='1/-1';t2.textContent=T2.ss;t2.onclick=function(){closePicker();window.openLessons()};g2.appendChild(t2);w.appendChild(g2)}
+ body.appendChild(w)}
+(function(){try{var st=document.createElement('style');st.id='egpkcss';st.textContent='@media(max-width:699px){html.st2h body.st2 .modal-sheet{max-height:calc(var(--st2h,54dvh) - 14px)!important;min-height:0!important}html.st2h body.st2 .sheet{max-height:calc(var(--st2h,54dvh) - 96px)!important}}html.st2h body.chrome-hidden .nav{height:auto!important;min-height:50px!important;opacity:1!important;padding:0 22px!important;pointer-events:auto!important}@media(max-width:699px){html.st2h body.chrome-hidden .nav{min-height:58px!important;padding:0 10px!important}}';document.head.appendChild(st)}catch(e){}})();
 function mount(){
  var d=q('egwRd'),sp=q('splitPane'),t=host==='split'?document.documentElement:document.querySelector('.main');
  if(t&&d.parentNode!==t)t.appendChild(d);
