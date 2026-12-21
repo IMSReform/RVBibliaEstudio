@@ -6176,7 +6176,7 @@ function buildAC(el,vi,bi,ci,txt){
  panes[1].appendChild(egwContainer);
  } else {
  // Try fetching from EGW writings API
- var _egwPh=mk('p','ph');_egwPh.textContent=T('egw_ph');panes[1].appendChild(_egwPh);
+ var _egwPh=mk('p','ph');_egwPh.textContent=T('egw_ph');
  var _egwFetchBtn=mk('button','');
  _egwFetchBtn.style.cssText='margin-top:8px;font-size:12px;color:var(--teal2);background:none;border:1px solid var(--teal2);border-radius:20px;padding:4px 12px;cursor:pointer;font-weight:700';
  _egwFetchBtn.textContent=_X('Search EGW Writings','Buscar en los escritos de EGW');
@@ -6186,7 +6186,7 @@ function buildAC(el,vi,bi,ci,txt){
  var _url='https://egwwritings.org/search?q='+encodeURIComponent(_query)+'&lang='+(LANG||'en');
  window.open(_url,'_blank');
  };
- panes[1].appendChild(_egwFetchBtn);
+ 
  }
  var _crHost=mk('div','');panes[1].appendChild(_crHost);try{_cristoChips(bi,ci,vi,_crHost);}catch(e){}
  // EGW saved quotes section — full management here
@@ -21337,7 +21337,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzc';
+var BUILD='20261215zzzzzzzzzzh';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -24667,9 +24667,9 @@ var AVL=/*AVL*/["es", "en"];
 var LS={es:{lib:'Elena G. de White',back:'\u2190 Libros',cap:'Cap\u00edtulo',sp:'Buscar en el libro\u2026',all:'Todos los libros',one:'Este libro',pg:'p\u00e1g.',none:'Sin resultados',loading:'Cargando\u2026',off:'No se pudo cargar el libro. Comprueba la conexi\u00f3n.',er:'Quitar resaltado',res:'resultados',more:'Mostrando los primeros',two:'Dos idiomas'},
 en:{lib:'Ellen G. White',back:'\u2190 Books',cap:'Chapter',sp:'Search in the book\u2026',all:'All books',one:'This book',pg:'p.',none:'No results',loading:'Loading\u2026',off:'Could not load the book. Check your connection.',er:'Remove highlight',res:'results',more:'Showing the first',two:'Two languages'},
 nl:{lib:'Ellen G. White',back:'\u2190 Boeken',cap:'Hoofdstuk',sp:'Zoeken in het boek\u2026',all:'Alle boeken',one:'Dit boek',pg:'blz.',none:'Geen resultaten',loading:'Laden\u2026',off:'Boek laden mislukt. Controleer je verbinding.',er:'Markering wissen',res:'resultaten',more:'De eerste',two:'Twee talen'}};
-var NAMES={es:['Pp','Patriarcas y Profetas','Profetas y Reyes','El Deseado de Todas las Gentes','Los Hechos de los Ap\u00f3stoles','El Conflicto de los Siglos','El camino a Cristo','El Discurso Maestro de Jesucristo','El Ministerio de Curaci\u00f3n','Eventos de los \u00daltimos D\u00edas'],en:['','Patriarchs and Prophets','Prophets and Kings','The Desire of Ages','The Acts of the Apostles','The Great Controversy','Steps to Christ','Thoughts From the Mount of Blessing','The Ministry of Healing','Last Day Events'],nl:['','Patriarchen en Profeten','Profeten en Koningen','De Wens der Eeuwen','Van Jeruzalem tot Rome','De Grote Strijd','Schreden naar Christus','Gedachten van de Berg der Zaligsprekingen','','Jezus komt']};
-var CODES=['pp','pk','da','aa','gc','sc','mb','mh','lde'];var NOTNL={mh:1};
-function has(l,c){return !(l==='nl'&&NOTNL[c])}
+var NAMES={es:['Pp','Patriarcas y Profetas','Profetas y Reyes','El Deseado de Todas las Gentes','Los Hechos de los Ap\u00f3stoles','El Conflicto de los Siglos','El camino a Cristo','El Discurso Maestro de Jesucristo','El Ministerio de Curaci\u00f3n','Eventos de los \u00daltimos D\u00edas','Palabras de Vida del Gran Maestro'],en:['','Patriarchs and Prophets','Prophets and Kings','The Desire of Ages','The Acts of the Apostles','The Great Controversy','Steps to Christ','Thoughts From the Mount of Blessing','The Ministry of Healing','Last Day Events','Christ\u2019s Object Lessons'],nl:['','Patriarchen en Profeten','Profeten en Koningen','De Wens der Eeuwen','Van Jeruzalem tot Rome','De Grote Strijd','Schreden naar Christus','Gedachten van de Berg der Zaligsprekingen','','Jezus komt','Lessen uit het leven van alledag']};
+var CODES=['pp','pk','da','aa','gc','sc','mb','mh','lde','col'];var NOTL={mh:{nl:1}};
+function has(l,c){return !(NOTL[c]&&NOTL[c][l])}
 function posKey(){if(!POS||!POS.k)return null;var l=appLang(),c=codeOf(POS.k);return has(l,c)?keyFor(l,c):null}
 var SER={es:'Libros de EGW',en:'EGW books',nl:'EGW boeken'};
 var BIB={es:'G\u00e9nesis,\u00c9xodo,Lev\u00edtico,N\u00fameros,Deuteronomio,Josu\u00e9,Jueces,Rut,1 Samuel,2 Samuel,1 Reyes,2 Reyes,1 Cr\u00f3nicas,2 Cr\u00f3nicas,Esdras,Nehem\u00edas,Ester,Job,Salmos,Proverbios,Eclesiast\u00e9s,Cantares,Isa\u00edas,Jerem\u00edas,Lamentaciones,Ezequiel,Daniel,Oseas,Joel,Am\u00f3s,Abd\u00edas,Jon\u00e1s,Miqueas,Nah\u00fam,Habacuc,Sofon\u00edas,Hageo,Zacar\u00edas,Malaqu\u00edas,Mateo,Marcos,Lucas,Juan,Hechos,Romanos,1 Corintios,2 Corintios,G\u00e1latas,Efesios,Filipenses,Colosenses,1 Tesalonicenses,2 Tesalonicenses,1 Timoteo,2 Timoteo,Tito,Filem\u00f3n,Hebreos,Santiago,1 Pedro,2 Pedro,1 Juan,2 Juan,3 Juan,Judas,Apocalipsis',
@@ -25149,7 +25149,7 @@ function egFr(){var v=document.getElementById('verses');if(!v)return;var o=v.que
  ((window.EGWBIDX||{})[CUR.bi+'-'+CUR.ci]||[]).forEach(function(x){var kk=x[0].toUpperCase()+x[1];if(seenF[kk])return;seenF[kk]=1;l.push(x)});
  if(!l.length)return;var lg=appLang(),li=({es:0,en:1,nl:2})[lg];if(li===undefined)li=1;
  var d=document.createElement('div');d.className='egfr';var h=document.createElement('div');h.className='egfrh';h.textContent=FRT[lg]||FRT.en;d.appendChild(h);
- l.slice(0,6).forEach(function(x){var code=x[0],ci=x[1],lang=has(lg,code)?lg:(has('es',code)?'es':lg),k=keyFor(lang,code),nm=(NAMES[lang]||NAMES.es)[CODES.indexOf(code)+1]||code.toUpperCase();
+ l.slice(0,6).forEach(function(x){var code=x[0],ci=x[1],lang=has(lg,code)?lg:(has('es',code)?'es':(has('en',code)?'en':lg)),k=keyFor(lang,code),nm=(NAMES[lang]||NAMES.es)[CODES.indexOf(code)+1]||code.toUpperCase();
   var b=document.createElement('button');b.type='button';b.className='egfri';var t=(x[3][li]||x[3][1]);b.innerHTML='<b>'+esc(code.toUpperCase())+(x[2]?' '+esc(x[2]):'')+'</b><span>'+esc(t)+'</span><i>'+esc(nm)+'</i>';
   b.onclick=function(){setLang(lang);if(isOpen){closeRd()}load(k,function(){openReader(k,ci,0,0,'split')})};d.appendChild(b)});
  v.appendChild(d)}
@@ -25250,15 +25250,23 @@ function egxRender(){
   per.forEach(function(e){var w=sec(X.v+' '+(e[0]===e[1]?e[0]:e[0]+'\u2013'+e[1]));var seen={};e[2].forEach(function(c){var k=c[0]+c[5];if(seen[k])return;seen[k]=1;w.appendChild(egxChip(c,false))})});
   try{list.scrollTop=0}catch(e){}
  })}
-var XV={nl:'EGW-boeken (SDA Bijbelcommentaar)',en:'EGW books (SDA Bible Commentary)',es:'Libros EGW (Comentario Bíblico ASD)'};
+var XV={nl:'EGW kruisverwijzingen',en:'EGW cross-references',es:'Referencias cruzadas EGW'};
 window.egxVerseChips=function(bi,ci,vi,host){try{egxLoad(function(){
   var D=(window.EGWSDA||{})[bi+'-'+ci]||[],v=vi+1,nv=0;try{nv=(getV(bi,ci)||[]).length}catch(e){}if(!nv)D.forEach(function(e){nv=Math.max(nv,e[1])});
   var seen={},cs=[];D.forEach(function(e){if(e[0]>v||e[1]<v)return;if(e[0]<=2&&e[1]>=Math.max(3,nv*0.8))return;e[2].forEach(function(c){var k=c[0]+c[5];if(seen[k])return;seen[k]=1;cs.push(c)})});
-  if(!cs.length||!host.isConnected&&!host.parentNode)return;
   var l=(typeof LANG!=='undefined'&&XV[LANG])?LANG:'en';
+  var OT=[],OC=[];((window.EGWSDAO||{})[bi+'-'+ci]||[]).forEach(function(e){if(e[0]>v||e[1]<v)return;if(e[0]<=2&&e[1]>=Math.max(3,nv*0.8))OC.push(e[2]);else OT.push(e[2])});
+  if(!cs.length&&!OT.length&&!OC.length||!host.isConnected&&!host.parentNode)return;
+  if(!cs.length){var h0=document.createElement('div');}
   var h=document.createElement('div');h.style.cssText='font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--teal2);margin:0 0 4px;font-family:Gilroy,sans-serif';h.textContent=XV[l];host.appendChild(h);
   var w=document.createElement('div');w.style.cssText='display:flex;flex-wrap:wrap;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid rgba(34,163,154,.2)';host.appendChild(w);
-  cs.forEach(function(c){w.appendChild(egxChip(c,false))})})}catch(e){}};
+  cs.forEach(function(c){w.appendChild(egxChip(c,false))});
+  if(OT.length||OC.length){var LBL={nl:['Ook (zoek zelf in het boek)','Voor het hele hoofdstuk'],en:['Also (look up in the book yourself)','For the whole chapter'],es:['Tambi\u00e9n (busca t\u00fa mismo en el libro)','Para todo el cap\u00edtulo']}[l]||['Also','Chapter'];
+   var oo=document.createElement('div');oo.style.cssText='font-size:12px;line-height:1.5;color:var(--ink3);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(34,163,154,.2)';
+   function ln(t,list){var d=document.createElement('div');d.style.marginTop='3px';var b=document.createElement('b');b.textContent=t+': ';b.style.fontWeight='700';d.appendChild(b);d.appendChild(document.createTextNode(list.join('; ')));oo.appendChild(d)}
+   if(OT.length)ln(LBL[0],OT);if(OC.length)ln(LBL[1],OC);
+   host.appendChild(oo)}
+  if(!cs.length){w.remove();h.remove()}})}catch(e){}};
 function egxTab(){var _o=document.getElementById('csrc-egx');if(_o)_o.remove();return;
  var tabs=document.getElementById('cmntTabs');if(!tabs)return;
  var b=document.getElementById('csrc-egx');
