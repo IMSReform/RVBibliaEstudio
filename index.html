@@ -6154,6 +6154,7 @@ function buildAC(el,vi,bi,ci,txt){
  }
  _rxr(_ar);
  // 1: EGW
+ try{var _xh=mk('div','');panes[1].appendChild(_xh);if(window.egxVerseChips)window.egxVerseChips(bi,ci,vi,_xh)}catch(e){}
  var _egwSrc=((TRANS==='hsv'||TRANS==='sv')&&typeof EGW_NL!=='undefined')?EGW_NL:_egwMerged();var egwTxt=(_egwSrc&&_egwSrc[key])?_egwSrc[key]:'';
  if(egwTxt){
  // Split title from text at "— " separator
@@ -12451,11 +12452,17 @@ function initTextSelection(){
  // We debounce 1200ms — fires only after user stops moving for 1.2s.
  // This avoids interfering with handle dragging.
  var _lastSelText='';
+ var _mDown=false;
+ document.addEventListener('mousedown',function(e){if(e.button===0)_mDown=true},true);
+ document.addEventListener('mouseup',function(){if(!_mDown)return;_mDown=false;clearTimeout(_selTimer);
+  _selTimer=setTimeout(function(){try{var s=window.getSelection();if(!s||s.isCollapsed||!s.rangeCount||!s.toString().trim())return;var t=s.toString().trim(),v=ge('vamp');if(v&&v.classList.contains('on')&&t===_lastSelText)return;_lastSelText=t;handleSel()}catch(e){}},220)},true);
  document.addEventListener('selectionchange',function(){
  if(STRONGS_ON||_spStrSel()) return;
  clearTimeout(_selTimer);
  var sel=window.getSelection();
  if(!sel||sel.isCollapsed||!sel.toString().trim()){_lastSelText='';return;}
+ var _vp=ge('vamp');if(_vp&&_vp.classList.contains('on')&&sel.toString().trim()!==_lastSelText){_vp.classList.remove('on');var _vm=ge('vamp-more');if(_vm)_vm.classList.remove('on');}
+ if(_mDown)return;
  _selTimer=setTimeout(function(){
  try{
  var sel2=window.getSelection();
@@ -21330,7 +21337,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzv';
+var BUILD='20261215zzzzzzzzzy';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -25212,6 +25219,7 @@ function egxChip(c,pl){
  return b}
 function egxOpen(k,ci,pi){
  try{if(typeof closeSheet==='function')closeSheet('cmnt')}catch(e){}
+ try{if(typeof closeSheet==='function')closeSheet('vac')}catch(e){}
  setLang(langOf(k));if(isOpen)closeRd();
  load(k,function(){setTimeout(function(){openReader(k,ci,pi,1,'split')},60)})}
 function egxRender(){
@@ -25232,7 +25240,16 @@ function egxRender(){
   per.forEach(function(e){var w=sec(X.v+' '+(e[0]===e[1]?e[0]:e[0]+'\u2013'+e[1]));var seen={};e[2].forEach(function(c){var k=c[0]+c[5];if(seen[k])return;seen[k]=1;w.appendChild(egxChip(c,false))})});
   try{list.scrollTop=0}catch(e){}
  })}
-function egxTab(){
+var XV={nl:'EGW-boeken (SDA Bijbelcommentaar)',en:'EGW books (SDA Bible Commentary)',es:'Libros EGW (Comentario Bíblico ASD)'};
+window.egxVerseChips=function(bi,ci,vi,host){try{egxLoad(function(){
+  var D=(window.EGWSDA||{})[bi+'-'+ci]||[],v=vi+1,nv=0;try{nv=(getV(bi,ci)||[]).length}catch(e){}if(!nv)D.forEach(function(e){nv=Math.max(nv,e[1])});
+  var seen={},cs=[];D.forEach(function(e){if(e[0]>v||e[1]<v)return;if(e[0]<=2&&e[1]>=Math.max(3,nv*0.8))return;e[2].forEach(function(c){var k=c[0]+c[5];if(seen[k])return;seen[k]=1;cs.push(c)})});
+  if(!cs.length||!host.isConnected&&!host.parentNode)return;
+  var l=(typeof LANG!=='undefined'&&XV[LANG])?LANG:'en';
+  var h=document.createElement('div');h.style.cssText='font-size:10px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--teal2);margin:0 0 4px;font-family:Gilroy,sans-serif';h.textContent=XV[l];host.appendChild(h);
+  var w=document.createElement('div');w.style.cssText='display:flex;flex-wrap:wrap;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid rgba(34,163,154,.2)';host.appendChild(w);
+  cs.forEach(function(c){w.appendChild(egxChip(c,false))})})}catch(e){}};
+function egxTab(){var _o=document.getElementById('csrc-egx');if(_o)_o.remove();return;
  var tabs=document.getElementById('cmntTabs');if(!tabs)return;
  var b=document.getElementById('csrc-egx');
  if(!b){var sda=document.getElementById('csrc-sda');b=document.createElement('button');b.id='csrc-egx';b.type='button';b.style.cssText='flex:1 0 auto;white-space:nowrap;background:none;border:none;border-bottom:2px solid transparent;color:var(--ink3);padding:7px 14px;font-size:12px;cursor:pointer;font-family:inherit;margin-bottom:-2px';b.onclick=function(){setCmntSource('egx')};if(sda&&sda.parentNode)sda.parentNode.insertBefore(b,sda.nextSibling);else tabs.appendChild(b)}
