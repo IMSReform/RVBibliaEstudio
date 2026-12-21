@@ -21337,7 +21337,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzh';
+var BUILD='20261215zzzzzzzzzzl';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -24696,7 +24696,9 @@ function toast2(m){try{toast(m)}catch(e){}}
 var pend={};
 var preD={};function egPre(k){if(preD[k])return;preD[k]=1;setTimeout(function(){try{var c=codeOf(k);AVL.forEach(function(l){var k2=keyFor(l,c);if(!has(l,c)||EG[k2]||pend[k2]||preD[k2])return;preD[k2]=1;var s=document.createElement('script');s.src='data/egwbooks/'+k2+'.js';document.head.appendChild(s)})}catch(e){}},2500)}
 function load(k,cb){if(EG[k]){cb();return}if(pend[k]){pend[k].push(cb);return}pend[k]=[cb];toast2(L.loading);var s=document.createElement('script');s.src='data/egwbooks/'+k+'.js';s.onload=function(){var a=pend[k];delete pend[k];a.forEach(function(f){f()})};s.onerror=function(){delete pend[k];toast2(L.off)};document.head.appendChild(s)}
-function bks(l){var o=[];CODES.forEach(function(c,i){if(has(l,c))o.push([keyFor(l,c),c.toUpperCase(),NAMES[l][i+1]])});return o}
+var SUB={nl:{pp:'Genesis \u2013 Samu\u00ebl',pk:'Koningen tot Maleachi',da:'De evangeli\u00ebn',aa:'Handelingen en de brieven',gc:'Kerkgeschiedenis en Openbaring',sc:'Van zondaar tot toewijding',mb:'Matte\u00fcs 5\u20137',col:'De gelijkenissen van Jezus',mh:'Gezondheid en genezing',lde:'Volgorde van de laatste gebeurtenissen'},en:{pp:'Genesis \u2013 Samuel',pk:'Kings to Malachi',da:'The Gospels',aa:'Acts and the Epistles',gc:'Church history and Revelation',sc:'From sinner to devotion',mb:'Matthew 5\u20137',col:'The parables of Jesus',mh:'Health and healing',lde:'Order of the last events'},es:{pp:'G\u00e9nesis \u2013 Samuel',pk:'Reyes a Malaqu\u00edas',da:'Los Evangelios',aa:'Hechos y las ep\u00edstolas',gc:'Historia de la iglesia y Apocalipsis',sc:'De pecador a la entrega',mb:'Mateo 5\u20137',col:'Las par\u00e1bolas de Jes\u00fas',mh:'Salud y sanidad',lde:'Orden de los \u00faltimos acontecimientos'}};
+var ORD=['pp','pk','da','aa','gc','col','mb','sc','mh','lde'];
+function bks(l){var o=[];CODES.forEach(function(c,i){if(has(l,c))o.push([keyFor(l,c),c.toUpperCase(),NAMES[l][i+1],((SUB[l]||SUB.en)[c]||'')])});o.sort(function(a,b){return ORD.indexOf(a[1].toLowerCase())-ORD.indexOf(b[1].toLowerCase())});return o}
 /* ---- picker ---- */
 var egPick=null;
 function wideP(){try{return window.matchMedia('(min-width:760px)').matches&&!document.body.classList.contains('st2')}catch(e){return false}}
@@ -24709,7 +24711,7 @@ function buildSec(){
  w.appendChild(x);return w;
 }
 function bookRows(host){
- bks(LNG).forEach(function(b){var x=document.createElement('button');x.className='egb';x.innerHTML='<b>'+b[1]+'</b><span>'+esc(b[2])+'</span>';
+ bks(LNG).forEach(function(b){var x=document.createElement('button');x.className='egb';x.innerHTML='<b>'+b[1]+'</b><span>'+esc(b[2])+'</span><i>'+esc(b[3]||'')+'</i>';
   x.onclick=function(){egPick=b[0];load(b[0],function(){if(wideP())window.renderPickerBooks();else{q('pickerTitle').textContent=b[2];chapList(b[0])}})};host.appendChild(x)});
 }
 function chapRows(host,k){
@@ -24752,7 +24754,7 @@ function injCss(){
  if(q('egcss'))return;
  var css=document.createElement('style');css.id='egcss';css.textContent='#pickerBody .pk-r.eg{max-height:calc(92vh - 150px);overflow-y:auto;position:static}.egsec{margin:0}.egback{display:inline-flex;align-items:center;gap:4px;background:none;border:none;color:var(--teal2,#1a7a8a);font:700 14px inherit;font-family:inherit;cursor:pointer;padding:2px 0 8px}'+
  '.egb,.egc{display:flex;align-items:baseline;gap:10px;width:100%;text-align:left;background:none;border:none;border-bottom:1px solid var(--br);padding:12px 4px;font-family:inherit;color:var(--ink);font-size:15px;cursor:pointer}'+
- '.egb b{min-width:34px;color:var(--teal);font-size:13px}.egc b{min-width:30px;color:var(--teal);font-size:13px}.egb span,.egc span{flex:1}'+
+ '.egb b{min-width:34px;color:var(--teal);font-size:13px}.egc b{min-width:30px;color:var(--teal);font-size:13px}.egb span,.egc span{flex:1}.egb i{flex:0 1 38%;font-style:normal;color:var(--ink3);font-size:12px;line-height:1.3;text-align:right}@media(max-width:560px){.egb{flex-wrap:wrap;padding:9px 4px;row-gap:0}.egb span{flex:1 1 60%}.egb i{flex:1 0 100%;text-align:left;margin-left:44px;margin-top:-4px;font-size:11.5px}}'+
  '#egwRd{display:none;position:absolute;inset:0;z-index:50;background:var(--paper);color:var(--ink);flex-direction:column}#egwRd.on{display:flex}'+
  '#egwRd .eh{display:flex;align-items:center;gap:2px;padding:6px 8px;background:linear-gradient(135deg,#0d4f6c,#1a7a8a);color:#fff;position:relative;z-index:4}'+
  'body.dark #egwRd .eh,#egwRd.dk .eh{background:linear-gradient(135deg,#061a22,#0b2e36)}'+
@@ -25096,7 +25098,7 @@ function openSplitReader(){
 }
 function chooser(k){
  ui();var p=q('egPn');p.dataset.m='ch';p.classList.add('on');setLang(appLang());var h='';
- if(!k){h='<div style="font-weight:700;padding:4px 2px 10px">'+(SER[LNG]||SER.en)+'</div>';bks(LNG).forEach(function(b){h+='<button class="egb" data-k="'+b[0]+'"><b>'+b[1]+'</b><span>'+esc(b[2])+'</span></button>'});p.innerHTML=h;
+ if(!k){h='<div style="font-weight:700;padding:4px 2px 10px">'+(SER[LNG]||SER.en)+'</div>';bks(LNG).forEach(function(b){h+='<button class="egb" data-k="'+b[0]+'"><b>'+b[1]+'</b><span>'+esc(b[2])+'</span><i>'+esc(b[3]||'')+'</i></button>'});p.innerHTML=h;
   if(AVL.length>1){var pl=document.createElement('div');pl.className='egpills';AVL.forEach(function(l){var b=document.createElement('button');b.type='button';b.textContent=({es:'Español',en:'English',nl:'Nederlands'})[l]||l.toUpperCase();if(l===LNG)b.className='on';b.onclick=function(){PL=l;try{localStorage.setItem('egw_lang',l)}catch(e){}chooser()};pl.appendChild(b)});p.insertBefore(pl,p.children[1])}
   p.querySelectorAll('.egb').forEach(function(x){x.onclick=function(){load(x.dataset.k,function(){chooser(x.dataset.k)})}})}
  else{h='<button class="egback" type="button">'+L.back+'</button>';EG[k].ch.forEach(function(c,i){h+='<button class="egc" data-i="'+i+'"><b>'+(c.n?(c.r||c.n):'\u00b7')+'</b><span>'+esc(c.t)+'</span></button>'});p.innerHTML=h;
