@@ -294,7 +294,7 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
 .vrow.hl-g{background:rgba(145,250,135,.42)}
 .vrow.hl-b{background:rgba(130,200,255,.42)}
 .vrow.hl-p{background:rgba(250,150,235,.42)}
-body.dark mark.hlm[style*="250,250,105"],body.dark span[style*="250,250,105"]{background:rgba(250,250,105,.26)!important}body.dark mark.hlm[style*="145,250,135"],body.dark span[style*="145,250,135"]{background:rgba(145,250,135,.24)!important}body.dark mark.hlm[style*="130,200,255"],body.dark span[style*="130,200,255"]{background:rgba(130,200,255,.24)!important}body.dark mark.hlm[style*="250,150,235"],body.dark span[style*="250,150,235"]{background:rgba(250,150,235,.24)!important}body.dark mark.hlm[style*="255,140,150"],body.dark span[style*="255,140,150"]{background:rgba(255,140,150,.24)!important}
+body.dark mark[style*="250,250,105"],body.dark mark[style*="250, 250, 105"],body.dark span[style*="250, 250, 105"]{background:rgba(250,250,105,0.26)!important}body.dark mark[style*="145,250,135"],body.dark mark[style*="145, 250, 135"],body.dark span[style*="145, 250, 135"]{background:rgba(145,250,135,0.24)!important}body.dark mark[style*="130,200,255"],body.dark mark[style*="130, 200, 255"],body.dark span[style*="130, 200, 255"]{background:rgba(130,200,255,0.24)!important}body.dark mark[style*="250,150,235"],body.dark mark[style*="250, 150, 235"],body.dark span[style*="250, 150, 235"]{background:rgba(250,150,235,0.24)!important}body.dark mark[style*="255,140,150"],body.dark mark[style*="255, 140, 150"],body.dark span[style*="255, 140, 150"]{background:rgba(255,140,150,0.24)!important}/*DKHL*/body.dark mark.hlm[style*="250,250,105"],body.dark span[style*="250,250,105"]{background:rgba(250,250,105,.26)!important}body.dark mark.hlm[style*="145,250,135"],body.dark span[style*="145,250,135"]{background:rgba(145,250,135,.24)!important}body.dark mark.hlm[style*="130,200,255"],body.dark span[style*="130,200,255"]{background:rgba(130,200,255,.24)!important}body.dark mark.hlm[style*="250,150,235"],body.dark span[style*="250,150,235"]{background:rgba(250,150,235,.24)!important}body.dark mark.hlm[style*="255,140,150"],body.dark span[style*="255,140,150"]{background:rgba(255,140,150,.24)!important}
 .vrow.sel-y .vnum{color:rgba(200,150,0,.9)!important;font-weight:900}
 .vrow.sel-g .vnum{color:rgba(34,163,154,.9)!important;font-weight:900}
 .vrow.sel-b .vnum{color:rgba(30,120,220,.9)!important;font-weight:900}
@@ -1373,11 +1373,11 @@ function _bootSplashDone(){var w=Math.max(0,1100-(Date.now()-window._bootT0));se
  </button>
  <div class="hl-color-sep"></div>
  <div id="hlSwatchesHL" style="display:flex;gap:7px">
- <button class="hl-swatch" id="hlSw-y" data-c="y" onclick="setHlColor('y')" style="background:#ffd500"></button>
- <button class="hl-swatch" id="hlSw-g" data-c="g" onclick="setHlColor('g')" style="background:#22a39a"></button>
- <button class="hl-swatch" id="hlSw-b" data-c="b" onclick="setHlColor('b')" style="background:#1e82dc"></button>
- <button class="hl-swatch" id="hlSw-p" data-c="p" onclick="setHlColor('p')" style="background:#c832a0"></button>
- <button class="hl-swatch" id="hlSw-r" data-c="r" onclick="setHlColor('r')" style="background:#e0303c"></button>
+ <button class="hl-swatch" id="hlSw-y" data-c="y" onclick="setHlColor('y')" style="background:#f5f47f"></button>
+ <button class="hl-swatch" id="hlSw-g" data-c="g" onclick="setHlColor('g')" style="background:#a6f09d"></button>
+ <button class="hl-swatch" id="hlSw-b" data-c="b" onclick="setHlColor('b')" style="background:#9fd3fb"></button>
+ <button class="hl-swatch" id="hlSw-p" data-c="p" onclick="setHlColor('p')" style="background:#f4b0ea"></button>
+ <button class="hl-swatch" id="hlSw-r" data-c="r" onclick="setHlColor('r')" style="background:#f8a8b0"></button>
  </div>
  <div id="hlSwatchesUL" style="display:none;gap:7px">
  <button class="hl-swatch ul-swatch" id="ulSw-y" data-c="y" onclick="setHlColor('y')" style="color:#ffd500"></button>
@@ -1953,11 +1953,11 @@ function _bootSplashDone(){var w=Math.max(0,1100-(Date.now()-window._bootT0));se
  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
  </button>
  <div class="vam-pill-sep"></div>
- <button class="vam-pill" onclick="vamHL('y')" title="Yellow"><div class="vam-pill-hl" style="background:#ffd900"></div></button>
- <button class="vam-pill" onclick="vamHL('g')" title="Green"><div class="vam-pill-hl" style="background:#22a39a"></div></button>
- <button class="vam-pill" onclick="vamHL('b')" title="Blue"><div class="vam-pill-hl" style="background:#1e82dc"></div></button>
- <button class="vam-pill" onclick="vamHL('p')" title="Pink"><div class="vam-pill-hl" style="background:#d040a0"></div></button>
- <button class="vam-pill" onclick="vamHL('r')" title="Red"><div class="vam-pill-hl" style="background:#e0303c"></div></button>
+ <button class="vam-pill" onclick="vamHL('y')" title="Yellow"><div class="vam-pill-hl" style="background:#f5f47f"></div></button>
+ <button class="vam-pill" onclick="vamHL('g')" title="Green"><div class="vam-pill-hl" style="background:#a6f09d"></div></button>
+ <button class="vam-pill" onclick="vamHL('b')" title="Blue"><div class="vam-pill-hl" style="background:#9fd3fb"></div></button>
+ <button class="vam-pill" onclick="vamHL('p')" title="Pink"><div class="vam-pill-hl" style="background:#f4b0ea"></div></button>
+ <button class="vam-pill" onclick="vamHL('r')" title="Red"><div class="vam-pill-hl" style="background:#f8a8b0"></div></button>
  <button class="vam-pill" onclick="vamClearMark()" title="Clear">
  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#aaa" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
  </button>
@@ -21366,7 +21366,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzk';
+var BUILD='20261215zzzzzzzzzzzzzm';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -24787,7 +24787,7 @@ en:'Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,Ruth,1 Samuel,2 S
 nl:'Genesis,Exodus,Leviticus,Numeri,Deuteronomium,Jozua,Richteren,Ruth,1 Samu\u00ebl,2 Samu\u00ebl,1 Koningen,2 Koningen,1 Kronieken,2 Kronieken,Ezra,Nehemia,Esther,Job,Psalmen,Spreuken,Prediker,Hooglied,Jesaja,Jeremia,Klaagliederen,Ezechi\u00ebl,Dani\u00ebl,Hosea,Jo\u00ebl,Amos,Obadja,Jona,Micha,Nahum,Habakuk,Zefanja,Hagga\u00ef,Zacharia,Maleachi,Matthe\u00fcs,Markus,Lukas,Johannes,Handelingen,Romeinen,1 Korinthe,2 Korinthe,Galaten,Efezi\u00ebrs,Filippenzen,Kolossenzen,1 Tessalonicenzen,2 Tessalonicenzen,1 Timothe\u00fcs,2 Timothe\u00fcs,Titus,Fil\u00e9mon,Hebree\u00ebn,Jakobus,1 Petrus,2 Petrus,1 Johannes,2 Johannes,3 Johannes,Judas,Openbaring'};
 var XN={es:[['salmo',18],['cantar de los cantares',21],['revelacion',65],['hechos de los apostoles',43]],en:[['psalm',18],['song of songs',21],['acts of the apostles',43]],nl:[['ester',16],['psalm',18],['openbaring van johannes',65],['handelingen der apostelen',43]]};
 var AB='Gen,Exo,Lev,Num,Deu,Jos,Jdg,Rut,1Sa,2Sa,1Ki,2Ki,1Ch,2Ch,Ezr,Neh,Est,Job,Psa,Pro,Ecc,Song,Isa,Jer,Lam,Eze,Dan,Hos,Joe,Amo,Oba,Jon,Mic,Nah,Hab,Zep,Hag,Zec,Mal,Mat,Mar,Luk,Joh,Act,Rom,1Co,2Co,Gal,Eph,Phi,Col,1Th,2Th,1Ti,2Ti,Tit,Phm,Heb,Jam,1Pe,2Pe,1Jo,2Jo,3Jo,Jud,Rev'.split(',');
-var COL=['','#ffd900','#22a39a','#1e82dc','#d040a0','#e0303c'],savedR=null;
+var COL=['','#ffd900','#22a39a','#1e82dc','#d040a0','#e0303c'],savedR=null;var COLBG=['','rgba(250,250,105,.46)','rgba(145,250,135,.5)','rgba(130,200,255,.5)','rgba(250,150,235,.5)','rgba(255,140,150,.5)','rgba(0,0,0,.14)'];
 var EG=window.EGWB=window.EGWB||{};
 function q(i){return document.getElementById(i)}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
@@ -25055,7 +25055,7 @@ function pInner(k,ci,i,p,pn){
  cut=cut.filter(function(x,j,a){return x>=0&&x<=t.length&&a.indexOf(x)===j}).sort(function(a,b){return a-b});
  for(var j=0;j<cut.length-1;j++){var a=cut[j],b=cut[j+1],seg=esc(t.slice(a,b)),mk=null,rf=null;
   rs.forEach(function(r){if(r[0]<=a&&r[1]>=b)mk=r});fr.forEach(function(r){if(r[0]<=a&&r[1]>=b)rf=r});
-  if(mk)seg=mk[2]>10?'<mark style="background:none;text-decoration:underline;text-decoration-color:'+(['','#e0a800','#22a39a','#1e82dc','#d040a0','#e0303c','currentColor'][mk[2]-10]||'currentColor')+';text-decoration-thickness:2px;text-underline-offset:3px">'+seg+'</mark>':'<mark style="background:'+COL[mk[2]]+'88">'+seg+'</mark>';
+  if(mk)seg=mk[2]>10?'<mark style="background:none;text-decoration:underline;text-decoration-color:'+(['','#e0a800','#22a39a','#1e82dc','#d040a0','#e0303c','currentColor'][mk[2]-10]||'currentColor')+';text-decoration-thickness:2px;text-underline-offset:3px">'+seg+'</mark>':'<mark style="background:'+(COLBG[mk[2]]||COL[mk[2]]+'88')+'">'+seg+'</mark>';
   if(rf)seg='<a class="egref'+(rf[6]?' egq':'')+'" data-r="'+AB[rf[2]]+' '+rf[3]+':'+(rf[4]||1)+'" data-v="'+rf[4]+'" data-e="'+(rf[5]||0)+'">'+seg+'</a>';
   h+=seg}
  return h;
