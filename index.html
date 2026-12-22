@@ -12364,6 +12364,7 @@ function initTextSelection(){
  function handleSel(){
  try{
  if(STRONGS_ON||_spStrSel()) return;
+ try{if(window._egwPane&&document.body.classList.contains('egopen')){var _s0=window.getSelection();if(_s0&&_s0.rangeCount&&window._egwPane(_s0.getRangeAt(0).commonAncestorContainer)>=0)return;}}catch(_e0){}
  var sel=window.getSelection();
  if(!sel||sel.isCollapsed||!sel.toString().trim()) return;
  try{if(sel.rangeCount&&!_selActive)_snapW(sel.getRangeAt(0))}catch(e){}
@@ -18351,17 +18352,17 @@ add();
 if(window._TOPICS)return;window._TOPICS=1;
 function ge(i){return document.getElementById(i);}
 var S={
- en:{topics:'Topics',topicsSub:'Collect verses and quotes from any book',newTopic:'+ New topic',untitled:'New topic',notePh:'Your notes on this topic…',items:'Verses & quotes',addVerse:'+ Add verse',refPh:'e.g. Isa 60:1-3',ok:'Add',del:'Delete topic',delSure:'Tap again to delete',empty:'No topics yet. Create one to gather verses and quotes from different books.',emptyItems:'Nothing here yet. Add a verse, or select text in a verse or commentary and use the topic button.',count1:'item',countN:'items',quote:'Commentary',addTo:'Add to topic',added:'Added to topic ✓',pickBook:'Choose a book',notFound:'Reference not found',addSel:'Add',loading:'Loading…',failed:'Could not load this chapter.',up:'Move up',down:'Move down',rm:'Remove'},
- nl:{topics:'Onderwerpen',topicsSub:'Verzamel verzen en citaten uit elk boek',newTopic:'+ Nieuw onderwerp',untitled:'Nieuw onderwerp',notePh:'Je notities bij dit onderwerp…',items:'Verzen & citaten',addVerse:'+ Vers toevoegen',refPh:'bijv. Jes 60:1-3',ok:'Toevoegen',del:'Onderwerp verwijderen',delSure:'Tik nogmaals om te verwijderen',empty:'Nog geen onderwerpen. Maak er een aan om verzen en citaten uit verschillende boeken te verzamelen.',emptyItems:'Nog niets. Voeg een vers toe, of selecteer tekst in een vers of commentaar en gebruik de onderwerp-knop.',count1:'item',countN:'items',quote:'Commentaar',addTo:'Toevoegen aan onderwerp',added:'Toegevoegd aan onderwerp ✓',pickBook:'Kies een boek',notFound:'Verwijzing niet gevonden',addSel:'Toevoegen',loading:'Laden…',failed:'Dit hoofdstuk kon niet worden geladen.',up:'Omhoog',down:'Omlaag',rm:'Verwijderen'},
- es:{topics:'Temas',topicsSub:'Reúne versículos y citas de cualquier libro',newTopic:'+ Nuevo tema',untitled:'Nuevo tema',notePh:'Tus notas sobre este tema…',items:'Versículos y citas',addVerse:'+ Añadir versículo',refPh:'p. ej. Is 60:1-3',ok:'Añadir',del:'Eliminar tema',delSure:'Toca otra vez para eliminar',empty:'Aún no hay temas. Crea uno para reunir versículos y citas de distintos libros.',emptyItems:'Todavía nada. Añade un versículo, o selecciona texto en un versículo o comentario y usa el botón de tema.',count1:'elemento',countN:'elementos',quote:'Comentario',addTo:'Añadir a un tema',added:'Añadido al tema ✓',pickBook:'Elige un libro',notFound:'Referencia no encontrada',addSel:'Añadir',loading:'Cargando…',failed:'No se pudo cargar este capítulo.',up:'Subir',down:'Bajar',rm:'Quitar'},
- de:{topics:'Themen',topicsSub:'Verse und Zitate aus jedem Buch sammeln',newTopic:'+ Neues Thema',untitled:'Neues Thema',notePh:'Deine Notizen zu diesem Thema…',items:'Verse & Zitate',addVerse:'+ Vers hinzufügen',refPh:'z. B. Jes 60,1-3',ok:'Hinzufügen',del:'Thema löschen',delSure:'Nochmal tippen zum Löschen',empty:'Noch keine Themen. Lege eines an, um Verse und Zitate aus verschiedenen Büchern zu sammeln.',emptyItems:'Noch nichts. Füge einen Vers hinzu, oder markiere Text in einem Vers oder Kommentar und nutze die Themen-Taste.',count1:'Eintrag',countN:'Einträge',quote:'Kommentar',addTo:'Zu Thema hinzufügen',added:'Zum Thema hinzugefügt ✓',pickBook:'Buch wählen',notFound:'Verweis nicht gefunden',addSel:'Hinzufügen',loading:'Laden…',failed:'Dieses Kapitel konnte nicht geladen werden.',up:'Nach oben',down:'Nach unten',rm:'Entfernen'}
+ en:{topics:'Topics',topicsSub:'Collect verses and quotes from any book',newTopic:'+ New topic',untitled:'New topic',notePh:'Your notes on this topic…',items:'Content',addVerse:'+ Add verse',refPh:'e.g. Isa 60:1-3',ok:'Add',del:'Delete topic',delSure:'Tap again to delete',empty:'No topics yet. Create one to gather verses and quotes from different books.',emptyItems:'Nothing here yet. Tap + to write, paste or search — or select text in a verse, commentary or book and use the topic button.',count1:'item',countN:'items',quote:'Commentary',addTo:'Add to topic',added:'Added to topic ✓',pickBook:'Choose a book',notFound:'Reference not found',addSel:'Add',loading:'Loading…',failed:'Could not load this chapter.',up:'Move up',down:'Move down',rm:'Remove',write:'Write',paste:'Paste',find:'Search',pickv:'Pick a verse',textPh:'Write here…',pasteHint:'Paste your text here'},
+ nl:{topics:'Onderwerpen',topicsSub:'Verzamel verzen en citaten uit elk boek',newTopic:'+ Nieuw onderwerp',untitled:'Nieuw onderwerp',notePh:'Je notities bij dit onderwerp…',items:'Inhoud',addVerse:'+ Vers toevoegen',refPh:'bijv. Jes 60:1-3',ok:'Toevoegen',del:'Onderwerp verwijderen',delSure:'Tik nogmaals om te verwijderen',empty:'Nog geen onderwerpen. Maak er een aan om verzen en citaten uit verschillende boeken te verzamelen.',emptyItems:'Nog niets. Tik op + om te schrijven, plakken of zoeken — of selecteer tekst in een vers, commentaar of boek en gebruik de onderwerp-knop.',count1:'item',countN:'items',quote:'Commentaar',addTo:'Toevoegen aan onderwerp',added:'Toegevoegd aan onderwerp ✓',pickBook:'Kies een boek',notFound:'Verwijzing niet gevonden',addSel:'Toevoegen',loading:'Laden…',failed:'Dit hoofdstuk kon niet worden geladen.',up:'Omhoog',down:'Omlaag',rm:'Verwijderen',write:'Schrijven',paste:'Plakken',find:'Zoeken',pickv:'Vers kiezen',textPh:'Schrijf hier…',pasteHint:'Plak hier je tekst'},
+ es:{topics:'Temas',topicsSub:'Reúne versículos y citas de cualquier libro',newTopic:'+ Nuevo tema',untitled:'Nuevo tema',notePh:'Tus notas sobre este tema…',items:'Contenido',addVerse:'+ Añadir versículo',refPh:'p. ej. Is 60:1-3',ok:'Añadir',del:'Eliminar tema',delSure:'Toca otra vez para eliminar',empty:'Aún no hay temas. Crea uno para reunir versículos y citas de distintos libros.',emptyItems:'Todavía nada. Toca + para escribir, pegar o buscar — o selecciona texto en un versículo, comentario o libro y usa el botón de tema.',count1:'elemento',countN:'elementos',quote:'Comentario',addTo:'Añadir a un tema',added:'Añadido al tema ✓',pickBook:'Elige un libro',notFound:'Referencia no encontrada',addSel:'Añadir',loading:'Cargando…',failed:'No se pudo cargar este capítulo.',up:'Subir',down:'Bajar',rm:'Quitar',write:'Escribir',paste:'Pegar',find:'Buscar',pickv:'Elegir versículo',textPh:'Escribe aquí…',pasteHint:'Pega aquí tu texto'},
+ de:{topics:'Themen',topicsSub:'Verse und Zitate aus jedem Buch sammeln',newTopic:'+ Neues Thema',untitled:'Neues Thema',notePh:'Deine Notizen zu diesem Thema…',items:'Inhalt',addVerse:'+ Vers hinzufügen',refPh:'z. B. Jes 60,1-3',ok:'Hinzufügen',del:'Thema löschen',delSure:'Nochmal tippen zum Löschen',empty:'Noch keine Themen. Lege eines an, um Verse und Zitate aus verschiedenen Büchern zu sammeln.',emptyItems:'Noch nichts. Tippe auf +, um zu schreiben, einzufügen oder zu suchen — oder markiere Text und nutze die Themen-Taste.',count1:'Eintrag',countN:'Einträge',quote:'Kommentar',addTo:'Zu Thema hinzufügen',added:'Zum Thema hinzugefügt ✓',pickBook:'Buch wählen',notFound:'Verweis nicht gefunden',addSel:'Hinzufügen',loading:'Laden…',failed:'Dieses Kapitel konnte nicht geladen werden.',up:'Nach oben',down:'Nach unten',rm:'Entfernen',write:'Schreiben',paste:'Einfügen',find:'Suchen',pickv:'Vers wählen',textPh:'Hier schreiben…',pasteHint:'Text hier einfügen'}
 };
 function t(k){var l='en';try{if(S[LANG])l=LANG;}catch(e){}return S[l][k]||S.en[k]||k;}
 function topics(){if(!settings.topics)settings.topics={};return settings.topics;}
 function save(){try{saveSettings();}catch(e){}}
 function gid(){return 't'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
-function refOf(it){if(it.type==='text')return '';var s=locBookName(it.bi)+' '+(it.ci+1)+':'+(it.vi+1);if(it.viEnd!=null&&it.viEnd>it.vi)s+='–'+(it.viEnd+1);return s;}
+function refOf(it){if(it.type==='text'||it.bi==null)return it.ref||'';var s=locBookName(it.bi)+' '+(it.ci+1)+':'+(it.vi+1);if(it.viEnd!=null&&it.viEnd>it.vi)s+='–'+(it.viEnd+1);return s;}
 var V={mode:'list',id:null,bi:0,ci:0,sel:null,pending:null,delT:null};
 function panel(){
  var p=ge('topicsPanel');if(p)return p;
@@ -18451,10 +18452,8 @@ function rTopic(body,title){
  var nm=el('input','tp-name');nm.id='tpName';nm.type='text';nm.value=tp.name||'';nm.placeholder=t('untitled');
  nm.oninput=function(){tp.name=nm.value;tp.ts=Date.now();save();};
  body.appendChild(nm);
- var ta=el('textarea','tp-note');ta.placeholder=t('notePh');ta.value=tp.note||'';ta.rows=4;
- var tm=null;ta.oninput=function(){clearTimeout(tm);tm=setTimeout(function(){tp.note=ta.value;tp.ts=Date.now();save();},300);};
- ta.onblur=function(){tp.note=ta.value;save();};
- body.appendChild(ta);
+ if(tp.note&&String(tp.note).trim()){if(!tp.items)tp.items=[];tp.items.unshift({id:gid(),type:'text',txt:tp.note});tp.note='';tp.ts=Date.now();save();}
+ body.onclick=function(){var m0=body.querySelector('.tp-fabm');if(m0)m0.style.display='none';};
  var hd=el('div','tp-sec',t('items')+' ('+(tp.items||[]).length+')');body.appendChild(hd);
  var ar=el('div','tp-addrow');
  var ab=el('button','tp-primary tp-sm',t('addVerse'));ab.type='button';ab.onclick=function(){V.mode='pickBook';render();};
@@ -18466,23 +18465,29 @@ function rTopic(body,title){
  go.onclick=doRef;inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();doRef();}};
  ar.appendChild(ab);ar.appendChild(inp);ar.appendChild(go);body.appendChild(ar);
  var list=el('div','tp-list');body.appendChild(list);
- var items=tp.items||[];
+ if(!tp.items)tp.items=[];var items=tp.items;
  if(!items.length)list.appendChild(el('div','tp-empty',t('emptyItems')));
  items.forEach(function(it,idx){
-  var c=el('div','tp-item'+(it.type==='quote'?' tp-quote':''));
+  var isT=it.type==='text';
+  var c=el('div','tp-item'+(it.type==='quote'?' tp-quote':'')+(isT?' tp-text':''));c.dataset.iid=it.id;
   c.dataset.tl=it.type==='quote'?'EGW':({nl:'Bijbel',es:'Biblia',en:'Bible',de:'Bibel'}[LANG]||'Bible');
   var h=el('div','tp-ih');
-  h.appendChild(el('span','tp-ref2',refOf(it)));
-  if(it.type==='quote')h.appendChild(el('span','tp-tag',t('quote')+(it.src?' · '+it.src:'')));
+  if(!isT)h.appendChild(el('span','tp-ref2',refOf(it)));
+  if(it.type==='quote'&&it.bi!=null)h.appendChild(el('span','tp-tag',t('quote')+(it.src?' · '+it.src:'')));
   var acts=el('span','tp-acts');
   function ab2(sym,ttl,fn,dis){var b=el('button','tp-ab',sym);b.type='button';b.title=ttl;if(dis)b.disabled=true;b.onclick=function(e){e.stopPropagation();fn();};acts.appendChild(b);}
-  ab2('\u270e',cmTxtP(),function(){cmBox(c,it,tp).focus();});ab2('↗','Go to text',function(){goTo(it);});
+  if(!isT){ab2('\u270e',cmTxtP(),function(){cmBox(c,it,tp).focus();});if(it.bi!=null)ab2('↗','Go to text',function(){goTo(it);});}
   ab2('↑',t('up'),function(){var a=items[idx-1];items[idx-1]=items[idx];items[idx]=a;tp.ts=Date.now();save();render();},idx===0);
   ab2('↓',t('down'),function(){var a=items[idx+1];items[idx+1]=items[idx];items[idx]=a;tp.ts=Date.now();save();render();},idx===items.length-1);
   ab2('✕',t('rm'),function(){items.splice(idx,1);tp.ts=Date.now();save();render();});
   h.appendChild(acts);c.appendChild(h);
-  c.appendChild(window._TPtxt?window._TPtxt(it):el('div','tp-itxt',it.txt||''));
-  if(it.cm)cmBox(c,it,tp);
+  if(isT){var ta0=el('textarea','tp-tx');ta0.value=it.txt||'';ta0.placeholder=t('textPh');ta0.rows=1;
+   var fit0=function(){ta0.style.height='auto';ta0.style.height=(ta0.scrollHeight+2)+'px';};
+   ta0.oninput=function(){it.txt=ta0.value;tp.ts=Date.now();save();fit0();};
+   ta0.onblur=function(){if(!ta0.value.trim()){var k0=items.indexOf(it);if(k0>=0){items.splice(k0,1);tp.ts=Date.now();save();render();}}};
+   c.appendChild(ta0);[0,60,300].forEach(function(d0){setTimeout(fit0,d0);});}
+  else{c.appendChild(window._TPtxt?window._TPtxt(it):el('div','tp-itxt',it.txt||''));
+  if(it.cm)cmBox(c,it,tp);}
   c.onclick=null;
   list.appendChild(c);
  });
@@ -18492,7 +18497,17 @@ function rTopic(body,title){
   dl.textContent=t('delSure');V.delT=setTimeout(function(){V.delT=null;dl.textContent=t('del');},3000);
  };
  body.appendChild(dl);
+ var fw=el('div','tp-fabw'),fb=el('button','tp-fab','+'),mn=el('div','tp-fabm');fb.type='button';fb.setAttribute('aria-label','+');
+ function mi(ic,lb,fn){var b=el('button','tp-fabi',ic+'  '+lb);b.type='button';b.onclick=function(e){e.stopPropagation();mn.style.display='none';fn();};mn.appendChild(b);}
+ mi('\u270E',t('write'),function(){addText('');});
+ mi('\uD83D\uDCCB',t('paste'),function(){try{navigator.clipboard.readText().then(function(x){if(x&&x.trim())addText(x.replace(/\s+$/,''));else{addText('');try{toast(t('pasteHint'));}catch(e){}}}).catch(function(){addText('');try{toast(t('pasteHint'));}catch(e){}});}catch(e){addText('');try{toast(t('pasteHint'));}catch(e2){}}});
+ mi('\uD83D\uDD0D',t('find'),function(){var s0=ge('tpSearch');if(s0){try{s0.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}s0.focus();}});
+ mi('\uD83D\uDCD6',t('pickv'),function(){V.mode='pickBook';render();});
+ fb.onclick=function(e){e.stopPropagation();mn.style.display=(mn.style.display==='flex')?'none':'flex';};
+ fw.appendChild(mn);fw.appendChild(fb);body.appendChild(fw);
 }
+function addText(txt){var tp=topics()[V.id];if(!tp)return;if(!tp.items)tp.items=[];var it={id:gid(),type:'text',txt:txt||''};tp.items.push(it);tp.ts=Date.now();save();render();
+ setTimeout(function(){var x=document.querySelector('#topicsPanel [data-iid="'+it.id+'"] textarea');if(x){try{x.scrollIntoView({block:'center'});}catch(e){}x.focus();}},80);}
 function rPickBook(body,title){
  title.textContent=t('pickBook');
  ['OT','NT'].forEach(function(tt){
@@ -18562,6 +18577,7 @@ function addVerseRange(id,bi,ci,vi,viEnd){
  }).catch(function(){return false;});
 }
 function goTo(it){
+ if(it.bi==null)return;
  closePanel();
  try{if(typeof closeVAM==='function')closeVAM();}catch(e){}
  var studyOpen=document.body.classList.contains('study-open');
@@ -18580,6 +18596,8 @@ function goTo(it){
 }
 window._TP={addItems:addItems,V:V,render:render,openPanel:openPanel,parseRefInput:parseRefInput,newTopic:newTopic};window.topicAddFromVam=function(){
  var vt=null,isQuote=false;
+ var _rd=null;try{if(typeof _egwSel!=='undefined'&&_egwSel&&_egwSel.rd){var _rtx=String(_selText||'').replace(/\s+/g,' ').trim(),_rrf='';try{_rrf=_vamRef()}catch(e){}if(_rtx)_rd={type:'quote',bi:null,ref:_rrf||'EGW',src:'EGW',txt:_rtx};}}catch(e){}
+ if(_rd){try{if(typeof closeVAM==='function')closeVAM();}catch(e){}V.pending=_rd;openPanel('choose');return;}
  try{vt=vamTarget;}catch(e){}
  if(!vt)return;
  try{
@@ -18642,7 +18660,24 @@ if(typeof om==='function'){window.renderMore=renderMore=function(){
  return r;};}
 addVamBtn();addStudyBtn();
 })();
-</script><style>/*TOPICSEARCH*/
+</script><style>/*TPNOTES*/
+body.egopen #topicsPanel,html.egp #topicsPanel,html.lsm #topicsPanel{z-index:2147483646!important}
+#topicsPanel .tp-addrow{display:none!important}
+#topicsPanel .tp-text{padding:6px 10px;background:transparent;border:1px dashed var(--paper3,#ddd);cursor:text}
+#topicsPanel .tp-text:before{display:none!important}
+#topicsPanel .tp-text .tp-ih{margin:0;height:0;overflow:visible;position:relative;z-index:3;justify-content:flex-end}
+#topicsPanel .tp-text .tp-acts{position:absolute;right:-4px;top:-2px;opacity:0;transition:opacity .15s;background:var(--paper,#fff);border-radius:10px}
+#topicsPanel .tp-text:hover .tp-acts,#topicsPanel .tp-text:focus-within .tp-acts{opacity:1}
+@media(pointer:coarse){#topicsPanel .tp-text .tp-acts{opacity:1}}
+#topicsPanel .tp-tx{display:block;width:100%;box-sizing:border-box;border:none;outline:none;background:none;resize:none;overflow:hidden;color:inherit;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.55;padding:4px 50px 4px 0;min-height:30px}
+#topicsPanel .tp-fabw{position:sticky;bottom:6px;height:0;display:flex;justify-content:flex-end;align-items:flex-end;pointer-events:none;z-index:6}
+#topicsPanel .tp-fab{pointer-events:auto;position:absolute;right:0;bottom:0;width:56px;height:56px;border-radius:50%;border:none;background:var(--teal2,#1f6f78);color:#fff;font-size:32px;line-height:1;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;padding:0 0 3px}
+#topicsPanel .tp-fabm{pointer-events:auto;position:absolute;right:0;bottom:66px;display:none;flex-direction:column;min-width:210px;background:var(--paper,#fff);border:1px solid var(--paper3,#ddd);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.28);overflow:hidden}
+#topicsPanel .tp-fabi{border:none;background:none;color:inherit;text-align:left;font:600 15px inherit;font-family:inherit;padding:13px 16px;cursor:pointer;border-top:1px solid rgba(0,0,0,.06)}
+#topicsPanel .tp-fabi:first-child{border-top:none}
+#topicsPanel .tp-fabi:active{background:var(--paper2,#f1f1f1)}
+</style>
+<style>/*TOPICSEARCH*/
 #topicsPanel .tp-searchwrap{margin-bottom:12px}
 #topicsPanel .tp-search{width:100%;flex:none;-webkit-appearance:none;appearance:none}
 #topicsPanel .tp-prev{margin:-4px 0 12px;padding:10px;border-radius:10px;background:var(--paper2,#f6f6f6);border:1px dashed var(--teal2,#1f6f78);font-size:14px;line-height:1.4}#topicsPanel .tp-prev b{color:var(--teal2,#1f6f78)}
@@ -19075,7 +19110,7 @@ function t(k){var l='en';try{if(S[LANG])l=LANG;}catch(e){}return S[l][k]||S.en[k
 function topic(){try{return ACT&&settings.topics&&settings.topics[ACT]||null;}catch(e){return null;}}
 function save(){try{saveSettings();}catch(e){}}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
-function refOf(it){if(it.type==='text')return '';var s=locBookName(it.bi)+' '+(it.ci+1)+':'+(it.vi+1);if(it.viEnd!=null&&it.viEnd>it.vi)s+='–'+(it.viEnd+1);return s;}
+function refOf(it){if(it.type==='text'||it.bi==null)return it.ref||'';var s=locBookName(it.bi)+' '+(it.ci+1)+':'+(it.vi+1);if(it.viEnd!=null&&it.viEnd>it.vi)s+='–'+(it.viEnd+1);return s;}
 function inStudy(){return document.body.classList.contains('study-open');}
 /* ---- key overrides: notes, ink and sticky notes live under the topic ---- */
 var oBK=studyBoardKey,oNK=studyNoteKey;
@@ -19756,7 +19791,7 @@ var ACT=null,on=false,board=null,canvas=null,nameIn=null;
 function topics(){if(!settings.topics)settings.topics={};return settings.topics;}
 function tp(){return ACT&&topics()[ACT]||null;}
 function save(){try{saveSettings();}catch(e){}}
-function refOf(it){if(it.type==='text')return '';var s=locBookName(it.bi)+' '+(it.ci+1)+':'+(it.vi+1);if(it.viEnd!=null&&it.viEnd>it.vi)s+='–'+(it.viEnd+1);return s;}
+function refOf(it){if(it.type==='text'||it.bi==null)return it.ref||'';var s=locBookName(it.bi)+' '+(it.ci+1)+':'+(it.vi+1);if(it.viEnd!=null&&it.viEnd>it.vi)s+='–'+(it.viEnd+1);return s;}
 function setAct(id){ACT=id;try{localStorage.setItem('rbActiveTopic',id||'');}catch(e){}try{window._TP.V.id=id;}catch(e){}}
 function pick(){
  var id=null;try{id=localStorage.getItem('rbActiveTopic');}catch(e){}
@@ -20075,7 +20110,10 @@ var oTA=window.topicAddFromVam;
 window.topicAddFromVam=function(){
  if(on&&!tp()){var nid0=window._TP.newTopic();setAct(nid0);render();}
  if(!on||!tp())return oTA&&oTA.apply(this,arguments);
- var vt=null,isQuote=false;try{vt=vamTarget;}catch(e){}
+ var vt=null,isQuote=false;
+ var _rd=null;try{if(typeof _egwSel!=='undefined'&&_egwSel&&_egwSel.rd){var _rtx=String(_selText||'').replace(/\s+/g,' ').trim(),_rrf='';try{_rrf=_vamRef()}catch(e){}if(_rtx)_rd={type:'quote',bi:null,ref:_rrf||'EGW',src:'EGW',txt:_rtx};}}catch(e){}
+ if(_rd){try{if(typeof closeVAM==='function')closeVAM();}catch(e){}var p0=tp(),it0=_rd;it0.id=gid();var pos0=nextPos();it0.x=pos0.x;it0.y=pos0.y;it0.lay=1;pushUndo();if(!p0.items)p0.items=[];p0.items.push(it0);p0.ts=Date.now();save();render();try{toast(t('added'),1800);}catch(e){}return;}
+ try{vt=vamTarget;}catch(e){}
  if(!vt)return;
  try{var egw=false;try{egw=!!_egwSel;}catch(e){}
   if(egw)isQuote=true;
@@ -21368,7 +21406,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzw';
+var BUILD='20261215zzzzzzzzzzzzzza';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -22661,7 +22699,7 @@ window._addChooser=function(){
  function list(){var l=document.createElement('div');l.style.cssText='overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0';card.appendChild(l);return l;}
  function foot(){var f=btn(T2('x'),close);f.style.cssText+=';text-align:center;color:var(--ink3,#777);font-weight:700';card.appendChild(f);}
  function step1(){card.innerHTML='';head(T2('q'));var l=list();
-  l.appendChild(btn('\uD83D\uDCC1  '+T2('th'),function(){close();try{if(!vamTarget&&snap.vt){vamTarget=snap.vt;_egwSel=snap.eg;_selRange=snap.sr;_selText=snap.st;}}catch(e){}window._topicOnly=true;try{window.topicAddFromVam();}finally{window._topicOnly=false;}}));
+  l.appendChild(btn('\uD83D\uDCC1  '+T2('th'),function(){close();try{if(snap.vt){vamTarget=snap.vt;_egwSel=snap.eg;_selRange=snap.sr;_selText=snap.st;}}catch(e){}window._topicOnly=true;try{window.topicAddFromVam();}finally{window._topicOnly=false;}}));
   l.appendChild(btn('\uD83D\uDCD6  '+T2('ls'),step2));foot();}
  function step2(){card.innerHTML='';head(T2('lq')+' \u2014 '+(typeof packName==='function'?packName(P.id):''),step1);var l=list();
   P.data.lessons.forEach(function(L,i){var lab=L.n+'. '+(L.title||'');l.appendChild(btn(lab,function(){step3(i);},i===cur));});
@@ -24921,7 +24959,8 @@ function ui(){
   });
  });
  [0,1].forEach(function(j){egTouchSel(q('egBody'+j))});
- document.addEventListener('selectionchange',function(){if(!isOpen)return;clearTimeout(selT);selT=setTimeout(chkSel,140)});
+ var egMd=false;document.addEventListener('mousedown',function(e){egMd=!!(e.button===0&&e.target&&e.target.closest&&e.target.closest('#egwRd'))},true);document.addEventListener('mouseup',function(){if(!egMd)return;egMd=false;if(!isOpen)return;clearTimeout(selT);selT=setTimeout(chkSel,60)},true);
+ document.addEventListener('selectionchange',function(){if(!isOpen||egMd)return;clearTimeout(selT);selT=setTimeout(chkSel,140)});
  fs(0);
 }
 var selT=0;
@@ -25318,7 +25357,7 @@ function closeRd(){ret=null;savePos();ttsStop();isOpen=false;try{ls('egw_was',0)
  if(hsave){try{var bn2=ge('backNavBtn');if(bn2&&hsave.bd!==undefined)bn2.style.display=hsave.bd;}catch(e){}egStack=[];lastShown=null;try{ge('chapRef').textContent=hsave.r;ge('chSub').textContent=hsave.s;ge('transBtnLbl').textContent=hsave.l;ge('prevBtn').disabled=(CUR.bi===0&&CUR.ci===0);ge('nextBtn').disabled=(CUR.bi===65&&CUR.ci===BOOKS[65].c-1)}catch(e){}hsave=null}
 document.body.classList.remove('egopen','egmain','egsplit');var sp=q('splitPane');if(sp)sp.classList.remove('egh');var r=q('egwRd');if(r)r.classList.remove('on');
  {var rr=q('egwRd');if(rr&&rr.classList.contains('fx'))exitPane(rr)}}
-window.egwOpen=openReader;window.egwFindRefs=findRefs;
+window.egwOpen=openReader;window._egwPane=paneOfNode;window.egwFindRefs=findRefs;
 (function(){var bn=document.getElementById('backNavBtn');if(!bn)return;bn.addEventListener('click',function(e){
  if(!(isOpen&&host==='main'))return;e.stopImmediatePropagation();e.stopPropagation();
  var p=egStack.pop();if(p){goBack=true;P[0].k=p.k;load(p.k,function(){showCh(p.ci,0);q('egBody0').scrollTop=0})}else closeRd();
