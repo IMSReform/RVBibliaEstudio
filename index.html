@@ -21406,7 +21406,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzze';
+var BUILD='20261215zzzzzzzzzzzzzzf';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -24559,7 +24559,7 @@ vamp2();
 <script>/*LSEND*/(function(){var st=document.createElement("style");st.id="lsendCss";st.textContent="#lsContent{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important}#lsContent>*:last-child{margin-bottom:0!important}#lessonPane{overscroll-behavior:contain}";document.head.appendChild(st);})();</script><script>/*TITLEFIX*/(function(){var T={es:'Biblia de Estudio',nl:'Studiebijbel',de:'Studienbibel',en:'Study Bible'};
 var st=document.createElement('style');st.textContent='@media(min-width:700px){body:not(.phn) #chapRef::after{content:attr(data-tn);font-weight:500;opacity:.75;margin-left:10px;font-size:12px}}';document.head.appendChild(st);
 function f(){try{var e=document.getElementById('logoSB'),l=(typeof LANG==='string'?LANG:'es');if(e&&T[l]&&e.textContent!==T[l])e.textContent=T[l];
-var c=document.getElementById('chapRef'),b=document.getElementById('transBtnLbl');if(c&&b){var t=b.textContent.trim();if(innerWidth<700&&t.length>8)t='';if(c.getAttribute('data-tn')!==('· '+t))c.setAttribute('data-tn',t?'· '+t:'')}}catch(x){}}
+var c=document.getElementById('chapRef'),b=document.getElementById('transBtnLbl');if(c&&b){var t=b.textContent.trim();if(innerWidth<700&&t.length>8)t='';else if(t.length>6&&(innerWidth<1100||document.body.classList.contains('st2'))){var _w=t.split(/\s+/);t=/statenvertaling/i.test(t)?'HSV':/king james/i.test(t)?'KJV':/reina|valera/i.test(t)?'RVR60':/grond|origin|urtext|ursprach/i.test(t)?'Orig':/\bNIV\b/i.test(t)?'NIV':(_w.length>1?_w.map(function(x){return x.charAt(0)}).join('').toUpperCase().slice(0,4):t.slice(0,6))}if(c.getAttribute('data-tn')!==('· '+t))c.setAttribute('data-tn',t?'· '+t:'')}}catch(x){}}
 f();setInterval(f,800);})();</script><script>/*PRESFIX*/(function(){
 if(typeof buildPresentSlides!=='function')return;
 function g(i){return document.getElementById(i)}
