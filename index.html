@@ -290,10 +290,11 @@ body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inse
  -webkit-user-select:none;user-select:none;
  -webkit-touch-callout:none;
 }
-.vrow.hl-y{background:rgba(255,213,0,.18)}
-.vrow.hl-g{background:rgba(34,163,154,.13)}
-.vrow.hl-b{background:rgba(30,120,220,.11)}
-.vrow.hl-p{background:rgba(180,50,150,.11)}
+.vrow.hl-y{background:rgba(250,250,105,.4)}
+.vrow.hl-g{background:rgba(145,250,135,.42)}
+.vrow.hl-b{background:rgba(130,200,255,.42)}
+.vrow.hl-p{background:rgba(250,150,235,.42)}
+body.dark mark.hlm[style*="250,250,105"],body.dark span[style*="250,250,105"]{background:rgba(250,250,105,.26)!important}body.dark mark.hlm[style*="145,250,135"],body.dark span[style*="145,250,135"]{background:rgba(145,250,135,.24)!important}body.dark mark.hlm[style*="130,200,255"],body.dark span[style*="130,200,255"]{background:rgba(130,200,255,.24)!important}body.dark mark.hlm[style*="250,150,235"],body.dark span[style*="250,150,235"]{background:rgba(250,150,235,.24)!important}body.dark mark.hlm[style*="255,140,150"],body.dark span[style*="255,140,150"]{background:rgba(255,140,150,.24)!important}
 .vrow.sel-y .vnum{color:rgba(200,150,0,.9)!important;font-weight:900}
 .vrow.sel-g .vnum{color:rgba(34,163,154,.9)!important;font-weight:900}
 .vrow.sel-b .vnum{color:rgba(30,120,220,.9)!important;font-weight:900}
@@ -6888,7 +6889,7 @@ function renderCristo(){
 
 // ── EGW quote highlighting / underlining (per quote, offsets in its text) ──
 var _egwSel=null;
-var _EGW_HL={y:'rgba(255,213,0,.45)',g:'rgba(34,163,154,.30)',b:'rgba(30,120,220,.25)',p:'rgba(208,64,160,.28)',r:'rgba(224,48,60,.28)'};
+var _EGW_HL={y:'rgba(250,250,105,.46)',g:'rgba(145,250,135,.5)',b:'rgba(130,200,255,.5)',p:'rgba(250,150,235,.5)',r:'rgba(255,140,150,.5)'};
 var _EGW_UL={y:'#ffd900',g:'#22a39a',b:'#1e82dc',p:'#d040a0',r:'#e0303c',k:'#222'};
 function _egwMarks(key,idx){var h=settings.egwHl&&settings.egwHl[key];return (h&&h[idx])||[];}
 function egwPaint(p,text,marks){
@@ -7518,7 +7519,7 @@ function _hlUpdateUndoBtns(){
 // Offsets are measured against the verse's raw text (marks don't change
 // textContent) and the stored text is used to re-find the span if the
 // offsets ever disagree with it, so a mark can never drift onto other words.
-var HL_BG={y:'rgba(238,226,70,.34)',g:'rgba(90,200,70,.26)',b:'rgba(90,150,235,.24)',p:'rgba(210,100,190,.22)',r:'rgba(235,90,100,.22)'};
+var HL_BG={y:'rgba(250,250,105,.46)',g:'rgba(145,250,135,.5)',b:'rgba(130,200,255,.5)',p:'rgba(250,150,235,.5)',r:'rgba(255,140,150,.5)'};
 var UL_COL={y:'rgba(255,180,0,.9)',g:'rgba(34,163,154,.9)',b:'rgba(30,130,220,.95)',r:'rgba(224,48,60,.95)',k:'rgba(34,34,34,.95)'};
 function _hlMarksOf(val){
  if(!val||typeof val==='string')return [];
@@ -12261,6 +12262,10 @@ function init(){
  gdLoadConfig();
  gdHandleCallback();
  if(gdIsAuthed())setTimeout(function(){gdSync(false);},2000);
+ else setTimeout(gdSilentReconnect,1500);
+ document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')setTimeout(gdSilentReconnect,600);});
+ window.addEventListener('online',function(){setTimeout(gdSilentReconnect,600);});
+ setInterval(gdSilentReconnect,4*60000);
  applyOriginalPalette();
  setTimeout(initSplitDrag,300);
  // Daily Text: check on launch and keep checking while app stays open
@@ -14151,6 +14156,7 @@ function gdHandleCallback(){
  localStorage.setItem('rbGdToken',GD.TOKEN);
  localStorage.setItem('rbGdExpiry',GD.TOKEN_EXPIRY);
  GD.STATUS='ok';
+ try{localStorage.setItem('rbGdAuto','1');}catch(e){}
  history.replaceState(null,'',window.location.pathname);
  toast('Google Drive connected ✓');
  gdUpdateUI();
@@ -14160,11 +14166,32 @@ function gdHandleCallback(){
 
 function gdSignOut(){
  GD.TOKEN=null;GD.FILE_ID=null;GD.TOKEN_EXPIRY=0;GD.STATUS='noauth';
- localStorage.removeItem('rbGdToken');localStorage.removeItem('rbGdExpiry');localStorage.removeItem('rbGdFileId');
+ localStorage.removeItem('rbGdToken');localStorage.removeItem('rbGdExpiry');localStorage.removeItem('rbGdFileId');try{localStorage.removeItem('rbGdAuto');}catch(e){}
  toast('Signed out from Google Drive');
  gdUpdateUI();
 }
 
+/*GDSILENT*/
+var _gdTC=null,_gdLastTry=0;
+function gdLoadGIS(){return new Promise(function(res,rej){if(window.google&&google.accounts&&google.accounts.oauth2)return res();var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=function(){res();};s.onerror=function(){rej();};document.head.appendChild(s);});}
+function gdSilentReconnect(){
+ try{
+  if(!GD.CLIENT_ID||!navigator.onLine)return;
+  if(localStorage.getItem('rbGdAuto')!=='1')return;
+  if(GD.TOKEN&&GD.TOKEN_EXPIRY-Date.now()>5*60000)return;
+  if(Date.now()-_gdLastTry<60000)return;_gdLastTry=Date.now();
+  gdLoadGIS().then(function(){
+   if(!_gdTC)_gdTC=google.accounts.oauth2.initTokenClient({client_id:GD.CLIENT_ID,scope:GD.SCOPE,use_fedcm_for_prompt:true,
+    callback:function(r){
+     try{if(!r||r.error||!r.access_token)return;
+      GD.TOKEN=r.access_token;GD.TOKEN_EXPIRY=Date.now()+parseInt(r.expires_in||'3600')*1000;
+      localStorage.setItem('rbGdToken',GD.TOKEN);localStorage.setItem('rbGdExpiry',GD.TOKEN_EXPIRY);
+      GD.STATUS='ok';gdUpdateUI();gdSync(false);}catch(e){}
+    },error_callback:function(){}});
+   _gdTC.requestAccessToken({prompt:''});
+  }).catch(function(){});
+ }catch(e){}
+}
 function gdIsAuthed(){
  return GD.TOKEN&&Date.now()<GD.TOKEN_EXPIRY-30000;
 }
@@ -17055,7 +17082,7 @@ if(typeof _st==='function'){window.setTrans=function(t){var was=S.on;_st.apply(t
 
 /* INTROHL: reflow + highlight for book introductions */
 (function(){
- var COL={y:'rgba(255,213,0,.5)',g:'rgba(34,163,154,.35)',b:'rgba(30,120,220,.3)',p:'rgba(200,50,160,.3)'};
+ var COL={y:'rgba(250,250,105,.46)',g:'rgba(145,250,135,.5)',b:'rgba(130,200,255,.5)',p:'rgba(250,150,235,.5)'};
  function reflow(t){return String(t||'').replace(/[ \t]*\n(?!\n)[ \t]*/g,function(m,off,all){return ' ';}).replace(/\n{2,}/g,'\n\n').replace(/ {2,}/g,' ');}
  function key(bi,sec){return bi+'|'+(sec.title||'');}
  function store(){if(!settings.introHl)settings.introHl={};return settings.introHl;}
@@ -21339,7 +21366,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzh';
+var BUILD='20261215zzzzzzzzzzzzzk';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -21394,7 +21421,7 @@ window.checkForUpdate=check;
 <script id="ss-script">
 (function(){
 var LS_PACKS=[{id:'2026h1',year:2026,file:'ss_2026h1',langs:['nl'],name:{en:'Sabbath School — 2026, 1st half',nl:'Sabbatschool — 2026, 1e helft',es:'Escuela Sabática — 2026, 1.er semestre'}},{id:'2026h2',year:2026,file:'ss_2026h2',name:{en:'Sabbath School — 2026, 2nd half',nl:'Sabbatschool — 2026, 2e helft',es:'Escuela Sabática — 2026, 2.º semestre'}},{id:'2027h1',year:2027,file:'ss_2027h1',dev:true,name:{en:'Sabbath School — 2027, 1st half',nl:'Sabbatschool — 2027, 1e helft',es:'Escuela Sabática — 2027, 1.er semestre'}}];
-var LS_HL={y:'rgba(238,226,70,.38)',g:'rgba(90,200,70,.30)',b:'rgba(90,150,235,.28)',p:'rgba(210,100,190,.26)',r:'rgba(235,90,100,.26)'};function lsHLc(c){if(LS_HL[c])return LS_HL[c];var h=(c||'').replace('#','');if(h.length===6)return 'rgba('+parseInt(h.slice(0,2),16)+','+parseInt(h.slice(2,4),16)+','+parseInt(h.slice(4,6),16)+',.4)';return 'transparent';}
+var LS_HL={y:'rgba(250,250,105,.46)',g:'rgba(145,250,135,.5)',b:'rgba(130,200,255,.5)',p:'rgba(250,150,235,.5)',r:'rgba(255,140,150,.5)'};function lsHLc(c){if(LS_HL[c])return LS_HL[c];var h=(c||'').replace('#','');if(h.length===6)return 'rgba('+parseInt(h.slice(0,2),16)+','+parseInt(h.slice(2,4),16)+','+parseInt(h.slice(4,6),16)+',.4)';return 'transparent';}
 var LS_UL={y:'#d9a400',g:'#1d9e75',b:'#1e78dc',p:'#d040a0',r:'#e0303c'};
 var LS_S={
  menu:{en:'Lessons SS',nl:'Lessen S.S.',es:'Lecciones E.S.'},
