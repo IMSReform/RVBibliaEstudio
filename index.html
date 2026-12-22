@@ -8217,8 +8217,8 @@ function _snapW(r){try{
  if(!r||r.collapsed)return false;
  var W=/[\p{L}\p{N}\u2019'\u02bc]/u,ch=0;
  var sn=r.startContainer,so=r.startOffset,en=r.endContainer,eo=r.endOffset;
- if(sn.nodeType===3){var t=sn.data,o=so;if(o<t.length){var o2=o;while(o2<t.length&&!W.test(t[o2]))o2++;if(o2<t.length){o=o2;while(o>0&&W.test(t[o-1]))o--;if(o!==so){so=o;ch=1}}}}
- if(en.nodeType===3){var t2=en.data,p=eo;var p2=p;while(p2>0&&!W.test(t2[p2-1]))p2--;if(p2>0){p=p2;while(p<t2.length&&W.test(t2[p]))p++;if(p!==eo){eo=p;ch=1}}}
+ if(sn.nodeType===3){var t=sn.data,o=so;if(o<t.length){var o2=o;while(o2<t.length&&/\s/.test(t[o2]))o2++;if(o2<t.length){o=o2;if(W.test(t[o])){while(o>0&&W.test(t[o-1]))o--;}if(o!==so){so=o;ch=1}}}}
+ if(en.nodeType===3){var t2=en.data,p=eo;var p2=p;while(p2>0&&/\s/.test(t2[p2-1]))p2--;if(p2>0){p=p2;if(W.test(t2[p-1])){while(p<t2.length&&W.test(t2[p]))p++;}if(p!==eo){eo=p;ch=1}}}
  if(!ch)return false;
  var n=r.cloneRange();n.setStart(sn,so);n.setEnd(en,eo);
  if(n.collapsed)return false;
@@ -21366,7 +21366,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzm';
+var BUILD='20261215zzzzzzzzzzzzzn';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
