@@ -21406,7 +21406,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzza';
+var BUILD='20261215zzzzzzzzzzzzzzb';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -25470,12 +25470,12 @@ function xt(){var l;try{l=LANG}catch(e){}return XT[l]||XT[appLang()]||XT.en}
 function egxLoad(cb){if(window.EGWSDA){cb();return}var s=document.createElement('script');s.src='data/egwbooks/sdax.js';s.onload=function(){cb()};s.onerror=function(){cb()};document.head.appendChild(s)}
 function egxChip(c,pl){
  var lang=appLang(),CU=c[0],code=CU.toLowerCase(),l2=has(lang,code)?lang:'en';if(AVL.indexOf(l2)<0)l2='en';
- var ci=c[1],pi=c[2];if(l2==='es'){pi=c[3];if(c.length>6)ci=c[6]}else if(l2==='nl'){pi=c[4];if(c.length>6)ci=c[7]}
+ var DC=(CODEL[l2]&&CODEL[l2][code])||CU;var ci=c[1],pi=c[2];if(l2==='es'){pi=c[3];if(c.length>6)ci=c[6]}else if(l2==='nl'){pi=c[4];if(c.length>6)ci=c[7]}
  if(pi<0)pi=0;if(ci<0)ci=0;
  var t=(window.EGWSDAT||{})[CU+c[1]],ti=t?(l2==='es'?t[0]:l2==='nl'?t[2]:t[1]):'';
  var b=document.createElement('button');b.type='button';
  b.style.cssText='border:1px solid var(--paper3,#ddd);background:var(--paper2,#f4f1ea);color:var(--teal2,#0e7c76);border-radius:14px;padding:5px 11px;margin:3px 6px 3px 0;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent';
- b.textContent=pl?(CU+' '+(t&&t[3]?t[3]:'')+' \u00b7 '+ti+(l2!==lang?' '+xt().en:'')):(CU+' '+c[5]+(l2!==lang?' *':''));
+ b.textContent=pl?(DC+' '+(t&&t[3]?t[3]:'')+' \u00b7 '+ti+(l2!==lang?' '+xt().en:'')):(DC+' '+c[5]+(l2!==lang?' *':''));
  if(pl){b.style.display='block';b.style.width='100%';b.style.margin='3px 0';b.style.borderRadius='10px';b.style.padding='9px 12px';b.style.fontWeight='600';b.style.color='var(--ink1,#222)'}
  b.onclick=function(){egxOpen(keyFor(l2,code),ci,pi)};
  return b}
@@ -25516,7 +25516,7 @@ window.egxVerseChips=function(bi,ci,vi,host){try{egxLoad(function(){
   if(OT.length||OC.length){var LBL={nl:['Ook (zoek zelf in het boek)','Voor het hele hoofdstuk'],en:['Also (look up in the book yourself)','For the whole chapter'],es:['Tambi\u00e9n (busca t\u00fa mismo en el libro)','Para todo el cap\u00edtulo']}[l]||['Also','Chapter'];
    var oo=document.createElement('div');oo.style.cssText='font-size:12px;line-height:1.5;color:var(--ink3);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(34,163,154,.2)';
    function ln(t,list){var d=document.createElement('div');d.style.marginTop='3px';var b=document.createElement('b');b.textContent=t+': ';b.style.fontWeight='700';d.appendChild(b);d.appendChild(document.createTextNode(list.join('; ')));oo.appendChild(d)}
-   if(OT.length)ln(LBL[0],OT);if(OC.length)ln(LBL[1],OC);
+   var mc=function(x){var lg=appLang();return String(x).replace(/\b(PP|PK|DA|AA|GC|SC|MB|MH|LDE|COL)\b/g,function(m){var cd=m.toLowerCase();return (has(lg,cd)&&CODEL[lg]&&CODEL[lg][cd])||m})};if(OT.length)ln(LBL[0],OT.map(mc));if(OC.length)ln(LBL[1],OC.map(mc));
    host.appendChild(oo)}
   if(!cs.length){w.remove();h.remove()}})}catch(e){}};
 function egxTab(){var _o=document.getElementById('csrc-egx');if(_o)_o.remove();return;
