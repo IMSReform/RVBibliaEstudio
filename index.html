@@ -7524,7 +7524,7 @@ function _hlUpdateUndoBtns(){
 // textContent) and the stored text is used to re-find the span if the
 // offsets ever disagree with it, so a mark can never drift onto other words.
 /*ULSTYLE*/
-function _ulStyle(c){try{c=String(c||'#222');if(c==='currentColor')c='#222';var svg="<svg xmlns='http://www.w3.org/2000/svg' width='64' height='9' viewBox='0 0 64 9'><path d='M0 4.5C12 4 22 5.1 34 4.7S54 4.2 64 4.5' fill='none' stroke='"+c+"' stroke-width='3.4' stroke-linecap='round'/></svg>";var enc=encodeURIComponent(svg).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29');return "background:url(data:image/svg+xml,"+enc+") repeat-x 0 100%/64px 9px;padding-bottom:3px;text-decoration:none;-webkit-box-decoration-break:clone;box-decoration-break:clone;";}catch(e){return 'text-decoration:underline;text-decoration-thickness:3px;';}}
+function _ulStyle(c){try{c=String(c||'#222');if(c==='currentColor')c='#222';function mk(col){var svg="<svg xmlns='http://www.w3.org/2000/svg' width='64' height='9' viewBox='0 0 64 9'><path d='M0 4.5C12 4 22 5.1 34 4.7S54 4.2 64 4.5' fill='none' stroke='"+col+"' stroke-width='3.4' stroke-linecap='round'/></svg>";return 'url(data:image/svg+xml,'+encodeURIComponent(svg).replace(/'/g,'%27').replace(/\(/g,'%28').replace(/\)/g,'%29')+')'}var u=mk(c),dk=/^(#222|#000|#111|#1a1a1a|rgba\(34,\s*34,\s*34)/i.test(c),tail="padding-bottom:3px;text-decoration:none;-webkit-box-decoration-break:clone;box-decoration-break:clone;";if(dk){if(!document.getElementById('ulkcss')){var st=document.createElement('style');st.id='ulkcss';st.textContent='body.dark,#egwRd.dk{--ulk:'+mk('#e8eef0')+'}';document.head.appendChild(st)}return "background-image:var(--ulk,"+u+");background-repeat:repeat-x;background-position:0 100%;background-size:64px 9px;"+tail}return "background:"+u+" repeat-x 0 100%/64px 9px;"+tail}catch(e){return 'text-decoration:underline;text-decoration-thickness:3px;';}}
 var HL_BG={y:'rgba(252,238,70,.58)',g:'rgba(145,250,135,.5)',b:'rgba(130,200,255,.5)',p:'rgba(250,150,235,.5)',r:'rgba(255,140,150,.5)'};
 var UL_COL={y:'rgba(255,180,0,.9)',g:'rgba(34,163,154,.9)',b:'rgba(30,130,220,.95)',r:'rgba(224,48,60,.95)',k:'rgba(34,34,34,.95)'};
 function _hlMarksOf(val){
@@ -8004,9 +8004,10 @@ function _clearSelHandles(){
  _selHandles=null;
  _handleDragAnchor=null;
 }
+function _bOff(){try{var b=document.body,t=getComputedStyle(b).transform;if(t&&t!=='none'){var r=b.getBoundingClientRect();return [r.left,r.top]}}catch(e){}return [0,0]}
 function _positionSelHandle(el,x,top,height){
- el.style.left=(x-19)+'px';
- el.style.top=top+'px';
+ var _o=_bOff();el.style.left=(x-19-_o[0])+'px';
+ el.style.top=(top-_o[1])+'px';
  el.style.height=height+'px';
 }
 function _adjustSelFromHandle(side,x,y){
@@ -8197,7 +8198,7 @@ function _showRangeOverlay(range){
  var top=Math.max(r.top,clip.top),bot=Math.min(r.bottom,clip.bottom);
  var d=document.createElement('div');
  d.className='range-overlay-box';
- d.style.left=r.left+'px';d.style.top=top+'px';d.style.width=r.width+'px';d.style.height=(bot-top)+'px';
+ var _o=_bOff();d.style.left=(r.left-_o[0])+'px';d.style.top=(top-_o[1])+'px';d.style.width=r.width+'px';d.style.height=(bot-top)+'px';
  document.body.appendChild(d);
  _rangeOverlayEls.push(d);
  }
@@ -8464,7 +8465,7 @@ function initPopupTouchSelect(){
     for(var j=0;j<list.length;j++){
      var q=list[j];if(q.width<1||q.height<1)continue;
      var d=document.createElement('div');d.className='range-overlay-box';
-     d.style.left=q.left+'px';d.style.top=q.top+'px';d.style.width=q.width+'px';d.style.height=q.height+'px';d.style.zIndex=19000;
+     var _o=_bOff();d.style.left=(q.left-_o[0])+'px';d.style.top=(q.top-_o[1])+'px';d.style.width=q.width+'px';d.style.height=q.height+'px';d.style.zIndex=19000;
      document.body.appendChild(d);_rangeOverlayEls.push(d);
     }
    }catch(err){}
@@ -21410,7 +21411,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefh';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefk';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -24988,7 +24989,7 @@ function chkSel(){
  var r=s.getRangeAt(0);try{_snapW(r)}catch(e){}savedR=r.cloneRange();
  try{if(HL_MODE){var cm={y:1,g:2,b:3,p:4,r:5,k:6};applyHl(cm[HL_COLOR]||1,HL_TYPE==='ul');return}}catch(e){}
  var rc=r.getBoundingClientRect(),a=document.createElement('div');
- a.style.cssText='position:fixed;left:'+Math.max(8,rc.left)+'px;top:'+Math.max(8,rc.bottom+4)+'px;width:1px;height:1px;z-index:1';document.body.appendChild(a);
+ a.style.cssText='position:fixed;left:'+(Math.max(8,rc.left)-_bOff()[0])+'px;top:'+(Math.max(8,rc.bottom+4)-_bOff()[1])+'px;width:1px;height:1px;z-index:1';document.body.appendChild(a);
  try{showVAM(0,0,0,s.toString().trim(),a,null);_egwSel={rd:true};egSelOn=true;_selRange=savedR;_selText=s.toString().trim()}catch(e){}
  setTimeout(function(){try{a.remove()}catch(e){}},300);
 }
@@ -25055,7 +25056,7 @@ function egTouchSel(bd){
   savedR=full.cloneRange();_selRange=full.cloneRange();_selText=txt;_egwSel={rd:true};egSelOn=true;
   try{if(HL_MODE){var cm={y:1,g:2,b:3,p:4,r:5,k:6};applyHl(cm[HL_COLOR]||1,HL_TYPE==='ul');return}}catch(x){}
   var rc=full.getBoundingClientRect(),a=document.createElement('div');
-  a.style.cssText='position:fixed;left:'+Math.max(8,rc.left)+'px;top:'+Math.max(8,rc.bottom+4)+'px;width:1px;height:1px;z-index:1';document.body.appendChild(a);
+  a.style.cssText='position:fixed;left:'+(Math.max(8,rc.left)-_bOff()[0])+'px;top:'+(Math.max(8,rc.bottom+4)-_bOff()[1])+'px;width:1px;height:1px;z-index:1';document.body.appendChild(a);
   try{showVAM(0,0,0,txt,a,null);_egwSel={rd:true};egSelOn=true;_selRange=full.cloneRange();_selText=txt}catch(x){}
   paint(full);try{_showSelHandles(full)}catch(x){}try{egPlaceVamp()}catch(x){}
   setTimeout(function(){try{a.remove()}catch(x){}},300)
