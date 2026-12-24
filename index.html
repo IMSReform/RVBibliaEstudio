@@ -8004,9 +8004,10 @@ function _clearSelHandles(){
  _selHandles=null;
  _handleDragAnchor=null;
 }
+function _selOnEgw(r){try{var n=(r||_selRange||{}).commonAncestorContainer,el=n&&(n.nodeType===1?n:n.parentElement);return !!(el&&el.closest&&el.closest('#egwRd'))}catch(e){return false}}
 function _bOff(){try{var b=document.body,t=getComputedStyle(b).transform;if(t&&t!=='none'){var r=b.getBoundingClientRect();return [r.left,r.top]}}catch(e){}return [0,0]}
 function _positionSelHandle(el,x,top,height){
- var _o=_bOff();el.style.left=(x-19-_o[0])+'px';
+ var _eg=_selOnEgw(),_o=_eg?[0,0]:_bOff(),_hh=_eg?document.documentElement:document.body;if(el.parentNode!==_hh){_hh.appendChild(el)}if(_eg)el.style.zIndex='2147483646';el.style.left=(x-19-_o[0])+'px';
  el.style.top=(top-_o[1])+'px';
  el.style.height=height+'px';
 }
@@ -8198,8 +8199,8 @@ function _showRangeOverlay(range){
  var top=Math.max(r.top,clip.top),bot=Math.min(r.bottom,clip.bottom);
  var d=document.createElement('div');
  d.className='range-overlay-box';
- var _o=_bOff();d.style.left=(r.left-_o[0])+'px';d.style.top=(top-_o[1])+'px';d.style.width=r.width+'px';d.style.height=(bot-top)+'px';
- document.body.appendChild(d);
+ var _eg=_selOnEgw(range),_o=_eg?[0,0]:_bOff();d.style.left=(r.left-_o[0])+'px';d.style.top=(top-_o[1])+'px';d.style.width=r.width+'px';d.style.height=(bot-top)+'px';
+ (_eg?document.documentElement:document.body).appendChild(d);
  _rangeOverlayEls.push(d);
  }
 }
@@ -14479,7 +14480,7 @@ function showRefPopup(bi,ci,vi,refText,anchorEl){
  txt.textContent=verseText;popup.appendChild(txt);
  // Go to verse button
  var goBtn=mk('button','');goBtn.style.cssText='font-size:12px;font-weight:700;color:#fff;background:var(--teal2);border:none;border-radius:20px;padding:5px 14px;cursor:pointer;width:100%';
- goBtn.textContent=_X('Go to ','Ir a ')+refText;
+ goBtn.textContent=_X('Go to ','Ir a ','Ga naar ')+refText;
  goBtn.onclick=function(){
  popup.remove();
  closeAllSheets();
@@ -21411,7 +21412,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefs';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefw';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -24961,7 +24962,7 @@ function ui(){
   bd.addEventListener('scroll',function(){clearTimeout(scrT);scrT=setTimeout(savePos,400);if(egSelOn&&!bd._rpq){bd._rpq=requestAnimationFrame(function(){bd._rpq=0;try{if(typeof _repositionSelUI==='function')_repositionSelUI()}catch(e){}})}if(split&&drive===j&&!raf)raf=requestAnimationFrame(function(){raf=0;syncFrom(j)})},{passive:true});
   ct.addEventListener('click',function(e){
    var rf=e.target.closest&&e.target.closest('.egref'),sl=getSelection();
-   if(rf&&(!sl||sl.isCollapsed)){var r=rf.dataset.r;if(host==='main'&&innerWidth<700&&typeof showRefPopup==='function'){var pq=null;try{pq=parseRef(r)}catch(x){}if(pq&&pq.bi!=null){showRefPopup(pq.bi,pq.ci,pq.vi,(typeof _refLoc==='function'?_refLoc(r):r),rf);var rp=document.getElementById('refPopup');if(rp){rp.style.zIndex='2147483647';document.documentElement.appendChild(rp)}return}}if(host==='split'){try{_nav(r)}catch(x){}try{var pr0=parseRef(r);if(pr0)markVerses('#verses',pr0.vi,+rf.dataset.e)}catch(x){}}else{var k0=P[0].k,ci0=P[0].ci,pi0=0,e0=+rf.dataset.e;try{buildOff();var b0=q('egBody0');pi0=Math.max(0,topPara(0,b0.scrollTop+40))}catch(x){}closeRd();setTimeout(function(){openReader(k0,ci0,pi0,0,'split');setTimeout(function(){try{_nav(r)}catch(x){}try{var pr1=parseRef(r);if(pr1)markVerses('#verses',pr1.vi,e0)}catch(x){}},450)},120)}return}
+   if(rf&&(!sl||sl.isCollapsed)){var r=rf.dataset.r;var egGo=function(){if(host==='split'){try{_nav(r)}catch(x){}try{var pr0=parseRef(r);if(pr0)markVerses('#verses',pr0.vi,+rf.dataset.e)}catch(x){}}else{var k0=P[0].k,ci0=P[0].ci,pi0=0,e0=+rf.dataset.e;try{buildOff();var b0=q('egBody0');pi0=Math.max(0,topPara(0,b0.scrollTop+40))}catch(x){}closeRd();setTimeout(function(){openReader(k0,ci0,pi0,0,'split');setTimeout(function(){try{_nav(r)}catch(x){}try{var pr1=parseRef(r);if(pr1)markVerses('#verses',pr1.vi,e0)}catch(x){}},450)},120)}};if(typeof showRefPopup==='function'){var pq=null;try{pq=parseRef(r)}catch(x){}if(pq&&pq.bi!=null){showRefPopup(pq.bi,pq.ci,pq.vi,(typeof _refLoc==='function'?_refLoc(r):r),rf);var rp=document.getElementById('refPopup');if(rp){rp.style.zIndex='2147483647';document.documentElement.appendChild(rp);if(!(host==='main'&&innerWidth<700)){var gbs=rp.querySelectorAll('button'),gb=gbs[gbs.length-1];if(gb)gb.onclick=function(){rp.remove();egGo()}}}return}}egGo();return}
    var m=e.target.closest&&e.target.closest('mark');if(m&&sl&&sl.isCollapsed){sl.selectAllChildren(m);return}
    if(split&&sl&&sl.isCollapsed){var pe=e.target.closest&&e.target.closest('.egp');if(pe)tapPara(j,+pe.dataset.i)}
   });
@@ -25074,9 +25075,7 @@ function egTouchSel(bd){
    return}
   e.preventDefault();fin(t.full)
  },{passive:false});
- var pq=null;var dbg=null;function D(t){try{if(!dbg){dbg=document.createElement('div');dbg.style.cssText='position:fixed;left:6px;bottom:6px;z-index:2147483600;background:#000c;color:#fff;font:11px/1.3 monospace;padding:4px 6px;border-radius:6px;pointer-events:none;max-width:70vw';document.body.appendChild(dbg)}dbg.textContent=t;dbg.style.display='block';clearTimeout(dbg._t);dbg._t=setTimeout(function(){dbg.style.display='none'},4000)}catch(x){}}
- ['pointerdown','pointermove','pointerup','pointercancel'].forEach(function(n){document.addEventListener(n,function(e){if(e.target&&e.target.closest&&e.target.closest('.egp')&&(n!=='pointermove'||!dbg||dbg.textContent.indexOf('pointermove')<0))D('EGW '+n+' '+e.pointerType+' w'+innerWidth+(pq?' pq'+(pq.eng?'E':'w'):' nopq'))},true)});
- document.addEventListener('touchstart',function(e){if(e.target&&e.target.closest&&e.target.closest('.egp'))D('EGW touchstart '+(e.changedTouches[0]&&e.changedTouches[0].touchType)+' w'+innerWidth)},true);
+ var pq=null;
  function pReset(){if(pq){clearTimeout(pq.t);if(pq.cap){try{bd.releasePointerCapture(pq.id)}catch(x){}}pq=null}}
  function pBuild(pt){var a=pq.s,full=document.createRange();
   if(pt.compareBoundaryPoints(Range.START_TO_START,a)<0){full.setStart(pt.startContainer,pt.startOffset);full.setEnd(a.endContainer,a.endOffset)}
