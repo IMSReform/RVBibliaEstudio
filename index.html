@@ -19303,7 +19303,7 @@ function updFab(){
  if(!FAB){FAB=document.createElement('button');FAB.type='button';FAB.className='stl-fab';FAB.id='stFab';FAB.textContent='+';FAB.setAttribute('aria-label',L('add'));FAB.title=L('add');
   FAB.onclick=function(e){e.stopPropagation();if(_studyBoardOpen){try{studyAddNoteCard();}catch(x){}}else addText();};
   document.body.appendChild(FAB);}
- var cl=document.body.classList;var _b2=document.getElementById('st2Board');var _bo=!!(_b2&&_b2.parentNode&&getComputedStyle(_b2).display!=='none');var show=(cl.contains('st2')||cl.contains('study-open'))&&!_bo;
+ var cl=document.body.classList;var _b2=document.getElementById('st2Board');var _bo=!!(_b2&&_b2.parentNode&&getComputedStyle(_b2).display!=='none');var show=((cl.contains('st2')&&!cl.contains('egopen'))||cl.contains('study-open'))&&!_bo;
  FAB.style.display=show?'flex':'none';
 }
 setInterval(function(){try{updFab();}catch(e){}},900);
@@ -21422,7 +21422,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefy';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefA';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -25565,13 +25565,14 @@ function egxChip(c,pl){
  b.style.cssText='border:1px solid var(--paper3,#ddd);background:var(--paper2,#f4f1ea);color:var(--teal2,#0e7c76);border-radius:14px;padding:5px 11px;margin:3px 6px 3px 0;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent';
  b.textContent=pl?(DC+' '+(t&&t[3]?t[3]:'')+' \u00b7 '+ti+(l2!==lang?' '+xt().en:'')):(DC+' '+c[5]+(l2!==lang?' *':''));
  if(pl){b.style.display='block';b.style.width='100%';b.style.margin='3px 0';b.style.borderRadius='10px';b.style.padding='9px 12px';b.style.fontWeight='600';b.style.color='var(--ink1,#222)'}
- b.onclick=function(){egxOpen(keyFor(l2,code),ci,pi)};
+ b.onclick=function(){egxOpen(keyFor(l2,code),ci,pi,l2==='en'?c[5]:0)};
  return b}
-function egxOpen(k,ci,pi){
+function egxPg(k,ci,pg){try{var n=parseInt(pg,10);if(!n)return 0;var ps=EG[k].ch[ci].p,best=0;for(var i=0;i<ps.length;i++){var v=parseInt(ps[i]&&ps[i][0],10);if(v===n)return i;if(v&&v<n)best=i}return best}catch(e){return 0}}
+function egxOpen(k,ci,pi,pg){
  try{if(typeof closeSheet==='function')closeSheet('cmnt')}catch(e){}
  try{if(typeof closeSheet==='function')closeSheet('vac')}catch(e){}
  setLang(langOf(k));if(isOpen)closeRd();
- load(k,function(){setTimeout(function(){openReader(k,ci,pi,1,'split')},60)})}
+ load(k,function(){if(!pi&&pg)pi=egxPg(k,ci,pg);setTimeout(function(){openReader(k,ci,pi,1,'split')},60)})}
 function egxRender(){
  var list=document.getElementById('cmntList');if(!list)return;var X=xt();
  try{var si=document.getElementById('cmntSearchInp');if(si)si.value='';var sr=document.getElementById('cmntSearchResults');if(sr){sr.style.display='none';sr.innerHTML=''}var cc=document.getElementById('cmntSearchCount');if(cc)cc.textContent='';var btn=document.getElementById('cmntChapBtn');if(btn)btn.textContent=locBookName(cmntBi)+' '+(cmntCi+1)}catch(e){}
