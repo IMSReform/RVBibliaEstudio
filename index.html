@@ -1297,6 +1297,16 @@ body.chrome-hidden {
 <style id="backrnd">#tbar #backNavBtn,#tbarScroll>#backNavBtn,#backNavBtn{box-sizing:border-box!important;width:28px!important;height:28px!important;min-width:28px!important;min-height:28px!important;max-width:28px!important;max-height:28px!important;flex:0 0 28px!important;aspect-ratio:1/1!important;align-self:center!important;padding:0!important;line-height:0!important;border-radius:50%!important;justify-content:center!important;align-items:center!important}#backNavBtn svg{width:14px!important;height:14px!important;flex:none}</style>
 <script id="ihfix">(function(){function f(){var h=Math.round(window.innerHeight),r=document.documentElement;if(r.getAttribute("data-ih")!=String(h)){r.setAttribute("data-ih",h);r.style.setProperty("--ih",h+"px")}}try{if(navigator.maxTouchPoints>0&&(/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==="MacIntel"))document.documentElement.classList.add("iostouch")}catch(e){}f();addEventListener("resize",f);addEventListener("orientationchange",f);setInterval(f,600)})();</script>
 <style id="ihcss">@media(min-width:700px){body.st2{height:var(--ih,100dvh)!important;max-height:var(--ih,100dvh)!important}html.iostouch body.st2 .nav{bottom:calc(46px + max(0px,var(--safe) - 18px))!important}}</style>
+<style id="lsbarfit">html #lsBar{padding:3px 5px!important;border-radius:30px!important;gap:0!important;box-shadow:0 4px 14px rgba(0,0,0,.35)!important}
+html #lsBar .ls-r1,html #lsBar .ls-r2{gap:2px!important}
+html #lsBar .ls-r2{padding-top:0!important;margin-top:0!important}
+html #lsBar button[data-c],html #lsBar button[data-w]{width:20px!important;height:20px!important;margin:5px!important;box-sizing:border-box}
+html #lsBar .ls-ic{width:30px!important;height:30px!important}
+html #lsBar .ls-ic svg{width:18px!important;height:18px!important}
+html #lsBar .ls-st{width:30px!important;height:26px!important}
+html #lsBar .ls-b{font-size:16px!important;width:30px!important;padding:0!important}
+html #lsBar .ls-x,html #lsBar .ls-n{width:30px!important;padding:0!important;font-size:16px!important}
+html #lsBar .ls-sep{height:18px!important;margin:0 2px!important}</style>
 </head>
 <body>
 <div id="boot-splash" style="position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(160deg,#0d4f6c 0%,#1a7a8a 55%,#2ec4b6 100%);transition:opacity .4s ease;padding-top:env(safe-area-inset-top,0px)">
@@ -21412,7 +21422,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefw';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefy';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -22794,7 +22804,7 @@ function lsHookTopic(){
  };
 }
 function lsShowLib(){
- ensureUI();try{lsSearchClose();lsInkSet(false);var _sv=ge2('lsInk');if(_sv)_sv.firstChild.innerHTML='';}catch(e){}var m=ge2('lessonMode');m.classList.add('lsl');lsView='lib';try{st().open=false;}catch(e){}
+ ensureUI();try{lsSearchClose();lsInkSet(false);var _sv=ge2('lsInk');if(_sv)_sv.firstChild.innerHTML='';}catch(e){}var m=ge2('lessonMode');m.classList.add('lsl');lsView='lib';try{var _c=ge2('lsClose');if(_c){_c.innerHTML='&#10005;';_c.title=T('close')}}catch(e){}try{st().open=false;}catch(e){}
  ge2('lsPickLbl').textContent=LANG==='es'?'Lecciones de Escuela Sabática':(LANG==='nl'?'Sabbatschool-lessen':'Sabbath School Lessons');
  ge2('lsPickList').style.display='none';
  var box=ge2('lsContent');box.innerHTML='';
@@ -23049,7 +23059,7 @@ function lsAutoMarks(){
 function renderLesson(){
  try{lsDevEnsure();}catch(e){}
  try{lsAutoMarks();}catch(e){}
- lsView='lesson';ge2('lessonMode').classList.remove('lsl');
+ lsView='lesson';ge2('lessonMode').classList.remove('lsl');try{var _c=ge2('lsClose');if(_c){_c.innerHTML='&#8592;';_c.title=(LANG==='nl'?'Terug':LANG==='es'?'Volver':'Back')}}catch(e){}
  try{lsHInit();}catch(e){}
  try{var _s0=st();_s0.open=true;_s0.pack=pack.id;_s0.cur=cur;lsPerSave();clearTimeout(window._lsSvT);window._lsSvT=setTimeout(function(){try{saveSettings();}catch(e){}},250);if(!window._lsPH){window._lsPH=1;var _fl=function(){try{if(lsView==='lesson'){st().sc=ge2('lessonPane').scrollTop;}saveSettings();}catch(e){}};window.addEventListener('pagehide',_fl);document.addEventListener('visibilitychange',function(){if(document.hidden)_fl();});}if(!window._lsScH){window._lsScH=1;document.addEventListener('pointerdown',function(e){var l=ge2('lsPickList');if(!l||l.style.display!=='block')return;if(e.target.closest&&(e.target.closest('#lsPickList')||e.target.closest('#lsPick')))return;l.style.display='none';},true);var _tm=null;ge2('lessonPane').addEventListener('scroll',function(){if(lsView!=='lesson')return;clearTimeout(_tm);_tm=setTimeout(function(){st().sc=ge2('lessonPane').scrollTop;lsSave();lsPerSave();},400);},{passive:true});}}catch(e){}
  var L=pack.data.lessons[cur],box=ge2('lsContent'),pane=ge2('lessonPane'),sc=pane.scrollTop;
