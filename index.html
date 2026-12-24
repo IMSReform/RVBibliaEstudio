@@ -6928,10 +6928,15 @@ function egwPaint0(p,text,marks){
  }
 }
 function mkEgwBody(text,idx,key){
+ var _src='';try{var _m=String(text).match(/^([\s\S]*?\S)\s*\(([^()]{3,160})\)\.?\s*$/);if(_m&&!/\d+\s*:\s*\d+/.test(_m[2])&&/[A-Za-z]{2}/.test(_m[2])&&/[,\d]/.test(_m[2])){text=_m[1];_src=_m[2]}}catch(e){}
  var p=document.createElement('p');p.className='egw-body';
  p.dataset.egwk=key;p.dataset.egwi=String(idx);p._egwText=text;
  egwPaint(p,text,_egwMarks(key,idx));
- return p;
+ if(!_src)return p;
+ var w=document.createElement('div');w.appendChild(p);
+ var s=document.createElement('div');s.className='egw-src';s.textContent=_src;
+ s.style.cssText='font-size:11.5px;color:var(--ink3);margin:-4px 0 10px;font-family:Roboto,system-ui,sans-serif;-webkit-user-select:text;user-select:text';
+ w.appendChild(s);return w;
 }
 function _egwApply(kind,col){ // kind: 'hl'|'ul'|'clear'
  var sel=_egwSel;if(!sel)return false;
@@ -21423,7 +21428,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefD';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefF';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -23075,6 +23080,7 @@ function renderLesson(){
  else{var _pb=_pre.querySelector('.ls-plus');if(_pb){var _po=_pb.onclick;_pb.onclick=function(){_pre.classList.add('ls-open');_po();};}}
  var dayIdx=0;(L.blocks||[]).forEach(function(b,i){
   lsLabel(box,i===0?'t':String(i-1));
+  if((b.t==='p'||b.t==='e')&&!b.src&&typeof b.x==='string'){var _cm=b.x.match(/^([\s\S]*?\S)\s*\(([^()]{3,90}(?:blz|bl|p|pp|pág|págs|pag|page|pages|S|Seite)\.?\s*\d[\d\s\-\u2013,]*)\)\s*$/i);if(_cm){b.x=_cm[1];b.src=_cm[2];if(b.t==='p')b.t='e'}}
   var key=L.n+':'+i;
   if(b.t==='h'){var hd=mkEl('div','ls-day ls-dayname',b.k==='key'?T('intro'):b.x);box.appendChild(hd);if(!b.k){lsDevPill(hd,L,dayIdx++);}}
   else if(b.t==='p'){var p=mkEl('div','ls-txt',b.x);p.dataset.k=key;p._t=b.x;p.style.margin='8px 0';box.appendChild(p);paintEl(p);}
