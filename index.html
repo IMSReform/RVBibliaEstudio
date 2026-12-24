@@ -8277,7 +8277,7 @@ function initTextDragSelect(rootId){
  }
  function engage(tp,r0){
  var _ov=ge('vamp');
- if(_ov&&_ov.classList.contains('on'))closeVAM(); // a new selection retires the old one and its handles
+ try{if(typeof lsSelClear==='function')lsSelClear()}catch(x){}if(_ov&&_ov.classList.contains('on'))closeVAM(); // a new selection retires the old one and its handles
  tp.startRange=r0.cloneRange();
  tp.rect=tp.vtxt.getBoundingClientRect();
  tp.engaged=true;
@@ -21411,7 +21411,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefq';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefs';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -22562,6 +22562,7 @@ function lsSelInit(){
   var el=e.target.closest&&e.target.closest('.ls-txt[data-k]');
   if(!el){if(lsSel)lsSelClear();return;}
   if(lsSel)lsSelClear();
+  try{var _v=ge('vamp');if(_v&&_v.classList.contains('on'))closeVAM()}catch(er){}
   var t={el:el,pid:e.pointerId,x:e.clientX,y:e.clientY,engaged:false,full:null};
   try{box.setPointerCapture(t.pid);}catch(er){}
   t.timer=setTimeout(function(){
@@ -25052,13 +25053,13 @@ function egTouchSel(bd){
   var sty=t.touchType==='stylus',s0=null;if(sty){try{s0=egPt(t.clientX,t.clientY);if(s0&&!bd.contains(s0.startContainer))s0=null}catch(x){s0=null}}
   tp={id:t.identifier,x:t.clientX,y:t.clientY,eng:false,w:null,full:null,sty:sty,s0:s0};
   tp.t=setTimeout(function(){if(!tp||tp.eng||tp.sty)return;var r0=egPt(tp.x,tp.y);if(!r0||!bd.contains(r0.startContainer)){tp=null;return}
-   tp.eng=true;tp.w=egWord(r0.cloneRange());tp.full=tp.w.cloneRange();try{if(typeof closeVAM==='function')closeVAM()}catch(x){}
+   tp.eng=true;tp.w=egWord(r0.cloneRange());tp.full=tp.w.cloneRange();try{if(typeof closeVAM==='function')closeVAM()}catch(x){}try{if(typeof lsSelClear==='function')lsSelClear()}catch(x){}
    try{if(navigator.vibrate)navigator.vibrate(8)}catch(x){}paint(tp.full)},420)
  },{passive:true});
  bd.addEventListener('touchmove',function(e){
   if(!tp)return;var t=e.touches[0];for(var ti=0;ti<e.touches.length;ti++)if(e.touches[ti].identifier===tp.id)t=e.touches[ti];
   if(!tp.eng){var mv=Math.hypot(t.clientX-tp.x,t.clientY-tp.y);
-   if(tp.sty&&tp.s0&&mv>6){tp.eng=true;clearTimeout(tp.t);tp.w=tp.s0.cloneRange();tp.w.collapse(true);tp.full=tp.w.cloneRange();try{if(typeof closeVAM==='function')closeVAM()}catch(x){}try{getSelection().removeAllRanges()}catch(x){}}
+   if(tp.sty&&tp.s0&&mv>6){tp.eng=true;clearTimeout(tp.t);tp.w=tp.s0.cloneRange();tp.w.collapse(true);tp.full=tp.w.cloneRange();try{if(typeof closeVAM==='function')closeVAM()}catch(x){}try{if(typeof lsSelClear==='function')lsSelClear()}catch(x){}try{getSelection().removeAllRanges()}catch(x){}}
    else{if(mv>16)reset();return}}
   e.preventDefault();
   var br=bd.getBoundingClientRect();if(t.clientY>br.bottom-48)bd.scrollTop+=10;else if(t.clientY<br.top+48)bd.scrollTop-=10;
@@ -25073,7 +25074,9 @@ function egTouchSel(bd){
    return}
   e.preventDefault();fin(t.full)
  },{passive:false});
- var pq=null;
+ var pq=null;var dbg=null;function D(t){try{if(!dbg){dbg=document.createElement('div');dbg.style.cssText='position:fixed;left:6px;bottom:6px;z-index:2147483600;background:#000c;color:#fff;font:11px/1.3 monospace;padding:4px 6px;border-radius:6px;pointer-events:none;max-width:70vw';document.body.appendChild(dbg)}dbg.textContent=t;dbg.style.display='block';clearTimeout(dbg._t);dbg._t=setTimeout(function(){dbg.style.display='none'},4000)}catch(x){}}
+ ['pointerdown','pointermove','pointerup','pointercancel'].forEach(function(n){document.addEventListener(n,function(e){if(e.target&&e.target.closest&&e.target.closest('.egp')&&(n!=='pointermove'||!dbg||dbg.textContent.indexOf('pointermove')<0))D('EGW '+n+' '+e.pointerType+' w'+innerWidth+(pq?' pq'+(pq.eng?'E':'w'):' nopq'))},true)});
+ document.addEventListener('touchstart',function(e){if(e.target&&e.target.closest&&e.target.closest('.egp'))D('EGW touchstart '+(e.changedTouches[0]&&e.changedTouches[0].touchType)+' w'+innerWidth)},true);
  function pReset(){if(pq){clearTimeout(pq.t);if(pq.cap){try{bd.releasePointerCapture(pq.id)}catch(x){}}pq=null}}
  function pBuild(pt){var a=pq.s,full=document.createRange();
   if(pt.compareBoundaryPoints(Range.START_TO_START,a)<0){full.setStart(pt.startContainer,pt.startOffset);full.setEnd(a.endContainer,a.endOffset)}
@@ -25086,12 +25089,12 @@ function egTouchSel(bd){
   pq={id:e.pointerId,x:e.clientX,y:e.clientY,eng:false,s:null,full:null,sty:e.pointerType==='pen',cap:false,t:0,w0:r0};
   try{bd.setPointerCapture(e.pointerId);pq.cap=true}catch(x){}
   pq.t=setTimeout(function(){if(!pq||pq.eng)return;pq.eng=true;var w=egWord(pq.w0.cloneRange());pq.s=w;pq.full=w.cloneRange();
-   try{if(typeof closeVAM==='function')closeVAM()}catch(x){}try{if(navigator.vibrate)navigator.vibrate(8)}catch(x){}paint(pq.full)},420)
+   try{if(typeof closeVAM==='function')closeVAM()}catch(x){}try{if(typeof lsSelClear==='function')lsSelClear()}catch(x){}try{if(navigator.vibrate)navigator.vibrate(8)}catch(x){}paint(pq.full)},420)
  },{passive:true});
  bd.addEventListener('pointermove',function(e){
   if(!pq||e.pointerId!==pq.id)return;
   if(!pq.eng){var dx=e.clientX-pq.x,dy=e.clientY-pq.y,adx=Math.abs(dx),ady=Math.abs(dy);
-   if((adx>10&&adx>ady*1.15)||(pq.sty&&Math.hypot(dx,dy)>6)){clearTimeout(pq.t);pq.eng=true;pq.s=pq.w0.cloneRange();pq.s.collapse(true);pq.full=pq.s.cloneRange();try{if(typeof closeVAM==='function')closeVAM()}catch(x){}try{getSelection().removeAllRanges()}catch(x){}}
+   if((adx>10&&adx>ady*1.15)||(pq.sty&&Math.hypot(dx,dy)>6)){clearTimeout(pq.t);pq.eng=true;pq.s=pq.w0.cloneRange();pq.s.collapse(true);pq.full=pq.s.cloneRange();try{if(typeof closeVAM==='function')closeVAM()}catch(x){}try{if(typeof lsSelClear==='function')lsSelClear()}catch(x){}try{getSelection().removeAllRanges()}catch(x){}}
    else if(ady>10&&ady>adx*1.3){pReset();return}
    else return}
   e.preventDefault();
