@@ -14291,13 +14291,29 @@ function gdBackupLocal(){
  }catch(e){}
 }
 // Restore user data from Drive object - MERGES with what is on this device (never replaces it)
+/*G3MERGE*/
+function _g3eq(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+function _g3arr(L,R,B){L=Array.isArray(L)?L:[];R=Array.isArray(R)?R:[];B=Array.isArray(B)?B:[];var s=function(a){var o={};a.forEach(function(x){o[JSON.stringify(x)]=1});return o},l=s(L),r=s(R),b=s(B),out=[],seen={};
+ L.concat(R).forEach(function(x){var k=JSON.stringify(x);if(seen[k])return;seen[k]=1;var iL=k in l,iR=k in r,iB=k in b;if((iL&&iR)||(iL&&!iB)||(iR&&!iB))out.push(x)});return out}
+function _g3obj(L,R,B,hasBase,arr){L=_gdIsObj(L)?L:{};R=_gdIsObj(R)?R:{};B=_gdIsObj(B)?B:{};var out={},keys={};
+ [L,R,B].forEach(function(o){Object.keys(o).forEach(function(k){keys[k]=1})});
+ Object.keys(keys).forEach(function(k){var l=L[k],r=R[k],b=B[k],hl=k in L,hr=k in R,hb=hasBase&&(k in B),v;
+  if(arr){if(hl&&hr||(hl&&!hb)||(hr&&!hb)||(hl&&hb)||(hr&&hb)){v=_g3arr(l,r,hb?b:[]);if(!v.length)return;out[k]=v}return}
+  if(!hasBase){v=hl?l:r}
+  else if(hl&&hr){v=_g3eq(l,b)?r:l}
+  else if(hl&&!hr){if(hb&&_g3eq(l,b))return;v=l}
+  else{if(hb&&_g3eq(r,b))return;v=r}
+  out[k]=v});return out}
+function _gdSaveBase(){try{var o={};['bookmarks','highlights','notes','egwQuotes','xrefStar'].forEach(function(k){o[k]=settings[k]||{}});localStorage.setItem('rbSyncBase',JSON.stringify(o))}catch(e){}}
 function gdRestoreUserData(data){
  if(!data||!data.v||data.v<2) return;
  gdBackupLocal();
  if(data.settings){
   var L=settings||{},R=data.settings||{};
   var m=Object.assign({fs:20,bookmarks:{},highlights:{},notes:{},egwQuotes:{}},L,R);
-  ['bookmarks','highlights','notes','egwQuotes'].forEach(function(k){m[k]=_gdMergeObj(L[k],R[k])||{};});
+  /*G3MERGE*/var _B0=null;try{_B0=JSON.parse(localStorage.getItem('rbSyncBase')||'null')}catch(e){}
+  ['bookmarks','highlights','notes','egwQuotes'].forEach(function(k){m[k]=_g3obj(L[k],R[k],_B0&&_B0[k],!!_B0,false)||{};});
+  m.xrefStar=_g3obj(L.xrefStar,R.xrefStar,_B0&&_B0.xrefStar,!!_B0,true)||{};
   /*SYNCDEEP*/function _ck(it){return it&&(it.id||(it.type+'|'+it.bi+'|'+it.ci+'|'+it.vi+'|'+(it.viEnd==null?'':it.viEnd)+'|'+String(it.txt||'').replace(/\s+/g,' ').trim().slice(0,70)));}
 function _carry(w,l){try{if(!w||!l||!Array.isArray(w.items)||!Array.isArray(l.items))return;var by={};l.items.forEach(function(it){if(it&&it.cm&&String(it.cm).trim()){by[_ck(it)]=it.cm;if(it.id)by[it.id]=it.cm;}});w.items.forEach(function(it){if(it&&!(it.cm&&String(it.cm).trim())){var c=by[it.id]||by[_ck(it)];if(c)it.cm=c;}});}catch(e){}}
 function _mt(a,b){var o=Object.assign({},a);Object.keys(b).forEach(function(id){var x=a[id],y=b[id];if(!x||!y){o[id]=y||x;return;}var yw=((y.ts||0)>=(x.ts||0));var w=yw?y:x,l=yw?x:y;_carry(w,l);o[id]=w;});return o;}function _mf(a,b){var seen={},out=[];(Array.isArray(a)?a:[]).concat(Array.isArray(b)?b:[]).forEach(function(f){if(!f||!f.id)return;var i=seen[f.id];if(i==null){seen[f.id]=out.length;out.push(f);}else out[i]=f;});return out;}function _dm(a,b){if(_gdIsObj(a)&&_gdIsObj(b)){var o=Object.assign({},a);Object.keys(b).forEach(function(k){o[k]=(k in a)?_dm(a[k],b[k]):b[k];});return o;}if(Array.isArray(a)&&Array.isArray(b)){var seen={},out=[];a.concat(b).forEach(function(x){var q=JSON.stringify(x);if(!seen[q]){seen[q]=1;out.push(x);}});return out;}return (b==null||b==='')?a:b;}
@@ -14420,6 +14436,7 @@ async function gdSync(showToast){
  settings._lastSync=Date.now();
  saveSettings();
  await gdUpload();
+ try{_gdSaveBase()}catch(e){}
  GD.STATUS='ok';
  if(showToast)toast('Synced with Google Drive ✓');
  }catch(e){
@@ -21434,7 +21451,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefM';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefN';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -25736,5 +25753,16 @@ document.addEventListener('keydown',function(e){
 build();setInterval(build,1500);setInterval(sync,700);
 })();</script>
 <style id="vampTop">html:has(#xpop.on) #vamp.on{z-index:2147483400!important}html:has(#xpop.on) .sel-handle{z-index:2147483401!important}html:has(#xpop.on) .sel-overlay,html:has(#xpop.on) [class*="sel-box"]{z-index:2147483399!important}</style>
+<script>/*G3RECOVER*/(function(){
+setTimeout(function(){try{
+ if(localStorage.getItem('rbRecov1'))return;localStorage.setItem('rbRecov1','1');
+ if(typeof settings==='undefined')return;var n=0;
+ ['rbBak1','rbBak2'].forEach(function(bk){var b=null;try{b=JSON.parse(localStorage.getItem(bk)||'null')}catch(e){}if(!b||!b.settings)return;var S=b.settings;
+  ['highlights','bookmarks','notes','egwQuotes'].forEach(function(k){var src=S[k];if(!src||typeof src!=='object')return;if(!settings[k])settings[k]={};Object.keys(src).forEach(function(x){if(!(x in settings[k])){settings[k][x]=src[x];n++}})});
+  var xs=S.xrefStar;if(xs&&typeof xs==='object'){if(!settings.xrefStar)settings.xrefStar={};Object.keys(xs).forEach(function(x){var cur=settings.xrefStar[x]||[];(xs[x]||[]).forEach(function(it){if(cur.indexOf(it)<0){cur.push(it);n++}});if(cur.length)settings.xrefStar[x]=cur})}
+ });
+ if(n){saveSettings();try{renderChapter();applyMarks()}catch(e){}try{toast({nl:n+' verloren markeringen/favorieten hersteld',es:n+' marcas/favoritos recuperados'}[LANG]||(n+' lost highlights/favourites restored'),4000)}catch(e){}}
+}catch(e){}},4000);
+})();</script>
 </body>
 </html>
