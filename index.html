@@ -21429,7 +21429,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefH';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefJ';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -24854,8 +24854,8 @@ function build(){var p=document.getElementById('phMore');if(!p||document.getElem
 var t=setInterval(function(){if(build())clearInterval(t)},500);
 /* pinch to zoom text: Bible, commentary (full screen + panel) and Sabbath School lesson (touch pinch, trackpad pinch, ctrl+wheel) */
 var pz=null;function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)}
-function sc(ev){var n=ev.target&&ev.target.closest?ev.target.closest('#lessonPane,#chapterScroll,#splitVerses,#cmntList,#cmntSearchResults'):null;return n}
-function kindOf(n){if(n.id==='lessonPane')return 'ls';if(/^cmnt/.test(n.id))return 'cm';
+function sc(ev){var n=ev.target&&ev.target.closest?ev.target.closest('#lessonPane,.vac-panes,#sheet-vac,#chapterScroll,#splitVerses,#cmntList,#cmntSearchResults'):null;if(n&&n.classList&&n.classList.contains('vac-panes')){n=n.closest('#sheet-vac')||n}return n}
+function kindOf(n){if(n.id==='lessonPane')return 'ls';if(n.id==='sheet-vac'||(n.classList&&n.classList.contains('vac-panes')))return 'cm';if(/^cmnt/.test(n.id))return 'cm';
  try{if(n.id==='splitVerses'&&typeof SPLIT_TRANS!=='undefined'&&SPLIT_TRANS==='cmnt')return 'cm';}catch(e){}
  if(n.id==='chapterScroll'){var m=document.getElementById('mainCmnt');if(m&&m.style.display!=='none'&&m.offsetParent!==null)return 'cm';}
  return 'bi'}
@@ -25620,7 +25620,7 @@ function egxChip(c,pl){
  if(pi<0)pi=0;if(ci<0)ci=0;
  var t=(window.EGWSDAT||{})[CU+c[1]],ti=t?(l2==='es'?t[0]:l2==='nl'?t[2]:t[1]):'';
  var b=document.createElement('button');b.type='button';
- b.style.cssText='border:1px solid var(--paper3,#ddd);background:var(--paper2,#f4f1ea);color:var(--teal2,#0e7c76);border-radius:14px;padding:5px 11px;margin:3px 6px 3px 0;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent';
+ b.className='xchip';b.style.cssText='text-align:left;font-family:inherit;-webkit-tap-highlight-color:transparent';
  b.textContent=pl?(DC+' '+(t&&t[3]?t[3]:'')+' \u00b7 '+ti+(l2!==lang?' '+xt().en:'')):(DC+' '+c[5]+(l2!==lang?' *':''));
  if(pl){b.style.display='block';b.style.width='100%';b.style.margin='3px 0';b.style.borderRadius='10px';b.style.padding='9px 12px';b.style.fontWeight='600';b.style.color='var(--ink1,#222)'}
  b.onclick=function(){egxOpen(keyFor(l2,code),ci,pi,c[5],c[1])};
@@ -25663,7 +25663,7 @@ window.egxVerseChips=function(bi,ci,vi,host){try{egxLoad(function(){
   var w=document.createElement('div');w.style.cssText='display:flex;flex-wrap:wrap;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid rgba(34,163,154,.2)';host.appendChild(w);
   cs.forEach(function(c){w.appendChild(egxChip(c,false))});
   if(OT.length||OC.length){var LBL={nl:['Ook (zoek zelf in het boek)','Voor het hele hoofdstuk'],en:['Also (look up in the book yourself)','For the whole chapter'],es:['Tambi\u00e9n (busca t\u00fa mismo en el libro)','Para todo el cap\u00edtulo']}[l]||['Also','Chapter'];
-   var oo=document.createElement('div');oo.style.cssText='font-size:12px;line-height:1.5;color:var(--ink3);margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(34,163,154,.2)';
+   var oo=document.createElement('div');oo.style.cssText='font-size:var(--cfs,14px);line-height:1.6;color:var(--ink2,var(--ink3));margin:0 0 10px;padding-bottom:6px;border-bottom:1px solid rgba(34,163,154,.2)';
    function ln(t,list){var d=document.createElement('div');d.style.marginTop='3px';var b=document.createElement('b');b.textContent=t+': ';b.style.fontWeight='700';d.appendChild(b);d.appendChild(document.createTextNode(list.join('; ')));oo.appendChild(d)}
    var mc=function(x){var lg=appLang();return String(x).replace(/\b(PP|PK|DA|AA|GC|SC|MB|MH|LDE|COL)\b/g,function(m){var cd=m.toLowerCase();return (has(lg,cd)&&CODEL[lg]&&CODEL[lg][cd])||m})};if(OT.length)ln(LBL[0],OT.map(mc));if(OC.length)ln(LBL[1],OC.map(mc));
    host.appendChild(oo)}
