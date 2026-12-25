@@ -21429,7 +21429,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefG';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefH';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -22618,6 +22618,7 @@ function lsSelInit(){
 }
 var lsFsV=parseFloat((function(){try{return localStorage.getItem('lsFs');}catch(e){return null;}})())||15;
 function lsFsApply(){var m=ge2('lessonMode');if(m)m.style.setProperty('--cfs',lsFsV+'px');}
+window.lsFsSet=function(v){lsFsV=v;try{localStorage.setItem('lsFs',v);}catch(e){}lsFsApply();try{var b=ge2('lsFsBar');if(b)b.querySelector('span').textContent=v;}catch(e){}};
 window.lsFsPop=function(){
  var b=ge2('lsFsBar');
  if(!b){b=mkEl('div');b.id='lsFsBar';b.innerHTML='<button data-d="-1">A<small>\u2212</small></button><span></span><button data-d="1">A<small>+</small></button>';ge2('lessonMode').appendChild(b);
@@ -24851,23 +24852,32 @@ function build(){var p=document.getElementById('phMore');if(!p||document.getElem
  r.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;e.stopPropagation();try{stepFS(+b.dataset.d)}catch(x){}upd()});
  try{new MutationObserver(upd).observe(p,{attributes:true,attributeFilter:['class']})}catch(e){}upd();return true}
 var t=setInterval(function(){if(build())clearInterval(t)},500);
-/* pinch to zoom the Bible text (iPhone, iPad, touch screens) */
+/* pinch to zoom text: Bible, commentary (full screen + panel) and Sabbath School lesson (touch pinch, trackpad pinch, ctrl+wheel) */
 var pz=null;function dist(t){return Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY)}
-function sc(ev){var n=ev.target&&ev.target.closest?ev.target.closest('#chapterScroll,#splitVerses,#cmntList,#cmntSearchResults'):null;return n}
-document.addEventListener('touchstart',function(ev){if(ev.touches.length===2){var n=sc(ev);if(!n||document.body.classList.contains('egmain')){pz=null;return}var cm=/^cmnt/.test(n.id);pz={cm:cm,d:dist(ev.touches),fs:cm?(settings.cfs||14):val(),cur:cm?(settings.cfs||14):val(),n:n,ratio:n.scrollHeight?n.scrollTop/n.scrollHeight:0}}else if(ev.touches.length>2)pz=null},{passive:true});
-document.addEventListener('touchmove',function(ev){if(!pz||ev.touches.length!==2)return;ev.preventDefault();var v=Math.round(Math.max(pz.cm?12:14,Math.min(pz.cm?28:40,pz.fs*dist(ev.touches)/pz.d)));if(v===pz.cur)return;pz.cur=v;document.documentElement.style.setProperty(pz.cm?'--cfs':'--vfs',v+'px');if(pz.n.scrollHeight)pz.n.scrollTop=pz.ratio*pz.n.scrollHeight;},{passive:false});
-function end(ev){if(pz&&(!ev.touches||ev.touches.length<2)){var v=pz.cur,c=pz.cm;pz=null;try{c?setCFS(v):setFS(v)}catch(e){}}}
+function sc(ev){var n=ev.target&&ev.target.closest?ev.target.closest('#lessonPane,#chapterScroll,#splitVerses,#cmntList,#cmntSearchResults'):null;return n}
+function kindOf(n){if(n.id==='lessonPane')return 'ls';if(/^cmnt/.test(n.id))return 'cm';
+ try{if(n.id==='splitVerses'&&typeof SPLIT_TRANS!=='undefined'&&SPLIT_TRANS==='cmnt')return 'cm';}catch(e){}
+ if(n.id==='chapterScroll'){var m=document.getElementById('mainCmnt');if(m&&m.style.display!=='none'&&m.offsetParent!==null)return 'cm';}
+ return 'bi'}
+function lsNow(){var m=document.getElementById('lessonMode'),v=NaN;try{v=parseFloat(localStorage.getItem('lsFs'))}catch(e){}if(!v&&m)v=parseFloat(getComputedStyle(m).getPropertyValue('--cfs'));return v||15}
+function curV(k){return k==='ls'?lsNow():k==='cm'?(settings.cfs||14):val()}
+function rng(k){return k==='ls'?[12,30]:k==='cm'?[12,28]:[14,40]}
+function ap(k,v){if(k==='ls'){var m=document.getElementById('lessonMode');if(m)m.style.setProperty('--cfs',v+'px')}else document.documentElement.style.setProperty(k==='cm'?'--cfs':'--vfs',v+'px')}
+function commit(k,v){try{if(k==='ls'){if(window.lsFsSet)window.lsFsSet(v);else{localStorage.setItem('lsFs',v);ap('ls',v)}}else k==='cm'?setCFS(v):setFS(v)}catch(e){}}
+function clampK(k,f){var r=rng(k);return Math.max(r[0],Math.min(r[1],f))}
+document.addEventListener('touchstart',function(ev){if(ev.touches.length===2){var n=sc(ev);if(!n||document.body.classList.contains('egmain')){pz=null;return}var k=kindOf(n),c=curV(k);pz={k:k,d:dist(ev.touches),fs:c,cur:c,n:n,ratio:n.scrollHeight?n.scrollTop/n.scrollHeight:0}}else if(ev.touches.length>2)pz=null},{passive:true});
+document.addEventListener('touchmove',function(ev){if(!pz||ev.touches.length!==2)return;ev.preventDefault();var v=Math.round(clampK(pz.k,pz.fs*dist(ev.touches)/pz.d));if(v===pz.cur)return;pz.cur=v;ap(pz.k,v);if(pz.n.scrollHeight)pz.n.scrollTop=pz.ratio*pz.n.scrollHeight;},{passive:false});
+function end(ev){if(pz&&(!ev.touches||ev.touches.length<2)){var v=pz.cur,k=pz.k;pz=null;commit(k,v)}}
 document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
 ['gesturestart','gesturechange'].forEach(function(t){document.addEventListener(t,function(ev){if(sc(ev))ev.preventDefault()},{passive:false})});
-/* trackpad pinch / ctrl+scroll (computer): same text zoom as the touch pinch */
 var wz=null,wzT=0;
-function wzSet(w,f){var lo=w.cm?12:14,hi=w.cm?28:40;w.f=Math.max(lo,Math.min(hi,f));var r=Math.round(w.f);if(r!==w.shown){w.shown=r;document.documentElement.style.setProperty(w.cm?'--cfs':'--vfs',r+'px');if(w.n.scrollHeight)w.n.scrollTop=w.ratio*w.n.scrollHeight}}
-function wzEnd(){var w=wz;wz=null;if(!w)return;var v=Math.round(w.f);try{w.cm?setCFS(v):setFS(v)}catch(e){}}
-document.addEventListener('wheel',function(ev){if(!ev.ctrlKey)return;var n=sc(ev);if(!n||document.body.classList.contains('egmain'))return;ev.preventDefault();var cm=/^cmnt/.test(n.id);if(!wz||wz.n!==n){wz={cm:cm,n:n,f:cm?(settings.cfs||14):val(),shown:null,ratio:n.scrollHeight?n.scrollTop/n.scrollHeight:0}}wzSet(wz,wz.f*Math.exp(-ev.deltaY*0.006));clearTimeout(wzT);wzT=setTimeout(wzEnd,250)},{passive:false});
+function wzSet(w,f){w.f=clampK(w.k,f);var r=Math.round(w.f);if(r!==w.shown){w.shown=r;ap(w.k,r);if(w.n.scrollHeight)w.n.scrollTop=w.ratio*w.n.scrollHeight}}
+function wzEnd(){var w=wz;wz=null;if(!w)return;commit(w.k,Math.round(w.f))}
+document.addEventListener('wheel',function(ev){if(!ev.ctrlKey)return;var n=sc(ev);if(!n||document.body.classList.contains('egmain'))return;ev.preventDefault();var k=kindOf(n);if(!wz||wz.n!==n){wz={k:k,n:n,f:curV(k),shown:null,ratio:n.scrollHeight?n.scrollTop/n.scrollHeight:0}}wzSet(wz,wz.f*Math.exp(-ev.deltaY*0.006));clearTimeout(wzT);wzT=setTimeout(wzEnd,250)},{passive:false});
 var gz=null;
-document.addEventListener('gesturestart',function(ev){if(navigator.maxTouchPoints>0)return;var n=sc(ev);if(!n||document.body.classList.contains('egmain')){gz=null;return}var cm=/^cmnt/.test(n.id);gz={cm:cm,n:n,f0:cm?(settings.cfs||14):val(),f:0,shown:null,ratio:n.scrollHeight?n.scrollTop/n.scrollHeight:0}},{passive:false});
+document.addEventListener('gesturestart',function(ev){if(navigator.maxTouchPoints>0)return;var n=sc(ev);if(!n||document.body.classList.contains('egmain')){gz=null;return}var k=kindOf(n);gz={k:k,n:n,f0:curV(k),f:0,shown:null,ratio:n.scrollHeight?n.scrollTop/n.scrollHeight:0}},{passive:false});
 document.addEventListener('gesturechange',function(ev){if(!gz)return;wzSet(gz,gz.f0*ev.scale)},{passive:false});
-document.addEventListener('gestureend',function(ev){if(!gz)return;var w=gz;gz=null;var v=Math.round(w.f||w.f0);try{w.cm?setCFS(v):setFS(v)}catch(e){}},{passive:false});
+document.addEventListener('gestureend',function(ev){if(!gz)return;var w=gz;gz=null;commit(w.k,Math.round(w.f||w.f0))},{passive:false});
 })();</script>
 <script>/*XFS*/(function(){var t=setInterval(function(){if(typeof window.lsX!=='function')return;clearInterval(t);var o=window.lsX;window.lsX=function(){var h=parseFloat(document.documentElement.style.getPropertyValue('--st2h'));if(innerWidth<700&&h<=11){document.documentElement.style.setProperty('--st2h','50dvh');try{localStorage.setItem('lsH','50')}catch(_){}try{window.dispatchEvent(new Event('resize'))}catch(_){}return}return o.apply(this,arguments)}},500);setTimeout(function(){clearInterval(t)},60000)})();</script><script>/*EGWREADER*/(function(){
 var AVL=/*AVL*/["es", "en"];
