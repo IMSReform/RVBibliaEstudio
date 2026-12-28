@@ -21451,7 +21451,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefQ';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefR';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -21597,7 +21597,7 @@ function ensureUI(){
  function chk(){setTimeout(lsShowBar,30);}
  var pane=ge2('lessonPane');
  pane.addEventListener('mouseup',chk);pane.addEventListener('touchend',chk);pane.addEventListener('keyup',chk);
- var _sct=null;document.addEventListener('selectionchange',function(){if(ge2('lessonMode').style.display!=='flex')return;var sel=window.getSelection();if(!sel||sel.isCollapsed){bar.style.display='none';return;}clearTimeout(_sct);_sct=setTimeout(lsShowBar,260);});
+ var _sct=null,_pdn=false;['mousedown','touchstart','pointerdown'].forEach(function(t){pane.addEventListener(t,function(){_pdn=true;},true)});['mouseup','touchend','touchcancel','pointerup','pointercancel'].forEach(function(t){document.addEventListener(t,function(){_pdn=false;},true)});document.addEventListener('selectionchange',function(){if(ge2('lessonMode').style.display!=='flex')return;var sel=window.getSelection();if(!sel||sel.isCollapsed){bar.style.display='none';return;}clearTimeout(_sct);if(_pdn){bar.style.display='none';return;}_sct=setTimeout(function(){if(!_pdn)lsShowBar()},260);});
 }
 var hlCol='y';
 (function(){var st3=document.createElement('style');st3.textContent='.ls-pop{position:fixed;z-index:2147483200;width:min(300px,86vw);background:#fff;border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.2);padding:14px 16px 12px}.ls-pop textarea{display:block;width:100%;box-sizing:border-box;min-height:44px;border:none;outline:none;box-shadow:none;border-radius:0;padding:0;margin:0;font-family:inherit;font-size:15px;line-height:1.5;background:transparent;color:#222;resize:none;overflow-y:auto;-webkit-overflow-scrolling:touch;-webkit-user-select:text;user-select:text}.ls-pop{overflow-y:auto;-webkit-overflow-scrolling:touch;box-sizing:border-box}.ls-pop textarea:focus{outline:none;box-shadow:none}.ls-pop-q{font-size:12px;color:#7d8f96;margin:0 22px 8px 0}.ls-pop-x{position:absolute;top:6px;right:8px;width:24px;height:24px;border:none;background:none;color:#9aa8ae;font-size:20px;line-height:1;cursor:pointer;padding:0;font-family:inherit}';document.head.appendChild(st3);})();
@@ -21620,7 +21620,7 @@ function lsShowBar(){
  var bar=ge2('lsBar'),si=selInfo();if(!si){bar.style.display='none';window._lsUlMode=false;bar.classList.remove('ulm');return;}
  bar.style.display='flex';var bw=bar.offsetWidth||200;
  var x=Math.max(8,Math.min(window.innerWidth-bw-8,si.rect.left+si.rect.width/2-bw/2));
- var y=si.rect.top-50;if(y<8)y=si.rect.bottom+14;
+ var _bh=bar.offsetHeight||60,y=si.rect.top-_bh-12;if(y<8)y=si.rect.bottom+14;
  var _ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
  if(_ios){/*LSBARIOS*/ /* dock on the side of the lesson pane farthest from the selection so Apple's Copy/Look Up callout can't cover it */
   var pr=null;try{pr=ge2('lessonPane').getBoundingClientRect();}catch(e){}
