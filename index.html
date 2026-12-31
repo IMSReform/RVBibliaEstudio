@@ -1572,10 +1572,10 @@ function _bootSplashDone(){var w=Math.max(0,1100-(Date.now()-window._bootT0));se
  <div class="search-bar" id="searchBar">
  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
  <input class="search-inp" id="searchInp" placeholder="Search the Bible and commentaries..." oninput="doSearch(this.value)" onkeydown="if(event.key==='Enter'){doSearch(this.value,true);event.preventDefault();}">
+ <button type="button" class="search-close sx" id="searchX" aria-label="Wissen" onclick="var i=document.getElementById('searchInp');if(i&&i.value){i.value='';try{doSearch('')}catch(e){}i.focus()}else{hideSearch()}">&times;</button>
  <button class="search-close" id="aiFindBtn" onclick="openAIFind()" title="AI verse finder" style="background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:4px;margin-right:2px">
  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>
  </button>
- <button class="search-close" onclick="hideSearch()">&times;</button>
  </div>
  <div class="search-results" id="searchResults"></div>
  <div class="chapter-scroll" id="chapterScroll">
@@ -21451,7 +21451,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefR';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefS';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -25786,5 +25786,6 @@ setTimeout(function(){try{
 }catch(e){}},4000);
 })();</script>
 <style id="rngTop">html:has(#xpop.on) .range-overlay-box{z-index:2147483399!important}</style>
+<style id="sxcss">.search-bar .search-inp{padding-right:34px!important}.search-bar .search-close.sx{margin-left:-42px;margin-right:2px;position:relative;z-index:2;width:28px;height:28px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%;font-size:20px;line-height:1;color:rgba(255,255,255,.75);-webkit-tap-highlight-color:transparent}</style>
 </body>
 </html>
