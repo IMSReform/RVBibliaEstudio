@@ -1659,6 +1659,8 @@ function _bootSplashDone(){var w=Math.max(0,1100-(Date.now()-window._bootT0));se
  <svg class="ni" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
  <span class="nl" id="nl-cmnt">Commentary</span>
  </button>
+ <button class="nb" id="nb-ssl" onclick="try{openLessons()}catch(e){}"><span class="nbic" style="display:flex;width:22px;height:22px;align-items:center;justify-content:center"></span><span class="nbl nl">SSL</span></button>
+ <button class="nb" id="nb-egw" onclick="try{egwBooks()}catch(e){}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3.5h4.2v17H4zM8.2 3.5h4.2v17H8.2z"/><path d="m13.6 5.3 3.9-1 3.9 15.4-3.9 1z"/></svg><span class="nl">EGW</span></button>
  <button class="nb" id="nb-hist" onclick="openSheet('hist')">
  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
  <span id="nl-hist">History</span>
@@ -1672,6 +1674,12 @@ function _bootSplashDone(){var w=Math.max(0,1100-(Date.now()-window._bootT0));se
  <span id="nl-more">More</span>
  </button>
 </nav>
+<style>#nb-ssl .nbl,#nb-egw .nl{white-space:nowrap}nav.nav .nb{min-width:0}</style>
+<script>/*NAVSSLEGW*/(function(){
+function fill(){try{var it=typeof lsMenuItem==='function'?lsMenuItem():null,b=document.getElementById('nb-ssl');if(b&&it){b.querySelector('.nbic').innerHTML=it.icon;b.querySelector('.nbl').textContent=it.label}}catch(e){}}
+window._navFill=fill;fill();setTimeout(fill,600);
+var _sl=window.setLang;if(typeof _sl==='function'&&!_sl._nv){var g=function(){var r=_sl.apply(this,arguments);try{fill()}catch(e){}return r};g._nv=1;window.setLang=g;try{(0,eval)('setLang=window.setLang')}catch(e){}}
+})();</script>
 
 <!-- SHEETS -->
 <!-- History -->
@@ -10959,7 +10967,7 @@ function renderMore(){
  (typeof lsMenuItem==='function'?lsMenuItem():{id:'lessons',icon:'',label:'',sub:{}}),
  {id:'study',icon:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="15" height="17" rx="2"/><path d="M2.5 8h5M2.5 12h5M2.5 16h5"/><path d="M11 9h6M11 13h6M11 17h3.5"/></svg>',label:{en:'Study Mode',nl:'Studiemodus',es:'Modo de estudio'}[LANG]||'Study Mode',sub:{en:'Best for iPad and/or computer — read on one side, write notes on the other',nl:'Beste voor iPad en/of computer — lezen aan één kant, notities schrijven aan de andere',es:'Ideal para iPad y/o computadora — lee de un lado, escribe notas del otro'}}
  ];
- items.filter(function(it){return it.id!=='cristo';}).forEach(function(item){
+ items.filter(function(it){return it.id!=='cristo'&&it.id!=='lessons';}).forEach(function(item){
  var row=mk('div','');
  row.style.cssText='display:flex;align-items:center;gap:14px;padding:14px 16px;border-bottom:1px solid var(--paper2);cursor:pointer;transition:background .12s;position:relative;padding-right:28px';
  var icon=mk('div','');icon.style.cssText='width:40px;height:40px;border-radius:10px;background:var(--paper2);display:flex;align-items:center;justify-content:center;color:var(--teal);flex-shrink:0';
@@ -21451,7 +21459,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefT';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefU';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -25575,7 +25583,7 @@ function egFr(){var v=document.getElementById('verses');if(!v)return;var o=v.que
 ['openLessons','openStudyMode'].forEach(function(n){var f=window[n];if(typeof f!=='function')return;window[n]=function(){var r=f.apply(this,arguments);try{if(isOpen&&host==='split')setTimeout(function(){setSide(sideNeeded())},0)}catch(e){}return r};try{(0,eval)(n+'=window.'+n)}catch(e){}});
 (function(){var f=window.showVAM;if(typeof f!=='function'||f._eg)return;var g=function(){var r=f.apply(this,arguments);try{var v=document.getElementById('vamp'),h=v.querySelector('.vam-r1 .vam-pill-hl'),r2=v.querySelector('.vam-r2'),st=r2&&r2.querySelector('.vam-st');if(h&&st){v.style.setProperty('--vl','0px');var d=h.parentElement.getBoundingClientRect().left-st.getBoundingClientRect().left;v.style.setProperty('--vl',Math.max(0,Math.round(d))+'px')}}catch(e){}try{var rt=document.documentElement,v2=document.getElementById('vamp');if(v2&&innerWidth<700&&isOpen){if(v2.parentNode!==rt)rt.appendChild(v2);v2.style.zIndex='2147483647'}}catch(e){}return r};g._eg=1;window.showVAM=g})();
 (function(){var _rm=window.renderMore;if(typeof _rm!=='function')return;
-function openSer(){setLang(appLang());if(isOpen&&host==='main')closeRd();if(isOpen&&host==='split'&&P[0].k){chooser();return}openSplitReader()}
+function openSer(){setLang(appLang());if(isOpen&&host==='main')closeRd();if(isOpen&&host==='split'&&P[0].k){chooser();return}openSplitReader()}window.egwBooks=function(){try{closeSheet('more')}catch(e){}openSer()};
 window.renderMore=function(){var r=_rm.apply(this,arguments);try{var body=document.getElementById('moreBody');if(!body||!body.children.length||body.querySelector('[data-egser]'))return r;
  var rows=body.children,tpl=rows[rows.length-1],row=tpl.cloneNode(true);row.setAttribute('data-egser','1');
  var lab={es:'Libros EGW',en:'EGW books',nl:'EGW boeken'}[appLang()]||'EGW';
@@ -25584,7 +25592,7 @@ window.renderMore=function(){var r=_rm.apply(this,arguments);try{var body=docume
  row.children[1].children[0].textContent=lab;if(row.children[1].children[1])row.children[1].children[1].textContent=sub;
  row.onclick=function(){try{closeSheet('more')}catch(e){}setTimeout(openSer,50)};
  row.onmouseenter=function(){this.style.background='var(--paper2)'};row.onmouseleave=function(){this.style.background=''};
- body.insertBefore(row,tpl)}catch(e){}return r};
+ }catch(e){}return r};
 try{(0,eval)('renderMore=window.renderMore')}catch(e){}
 setTimeout(function(){try{window.dispatchEvent(new Event('resize'))}catch(e){}},400);
 })();
