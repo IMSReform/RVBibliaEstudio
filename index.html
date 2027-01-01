@@ -6682,7 +6682,7 @@ function openNoteTab(bi,ci,vi,txt){
 // \u2500\u2500 AI COMMENTARY \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
 // Lightweight markdown renderer for AI responses (headers, bold, italic, bullet lists, hr)
 function mdToHtml(md){
- function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+ function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
  function inline(s){
  s=esc(s);
  s=s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
@@ -21596,7 +21596,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefl';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefm';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -25070,7 +25070,7 @@ var AB='Gen,Exo,Lev,Num,Deu,Jos,Jdg,Rut,1Sa,2Sa,1Ki,2Ki,1Ch,2Ch,Ezr,Neh,Est,Job,
 var COL=['','#ffd900','#22a39a','#1e82dc','#d040a0','#e0303c'],savedR=null;var COLBG=['','rgba(252,238,70,.58)','rgba(145,250,135,.5)','rgba(130,200,255,.5)','rgba(250,150,235,.5)','rgba(255,140,150,.5)','rgba(0,0,0,.14)'];
 var EG=window.EGWB=window.EGWB||{};
 function q(i){return document.getElementById(i)}
-function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function lg(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function ls(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function langOf(k){return k.indexOf('en_')===0?'en':k.indexOf('nl_')===0?'nl':'es'}
