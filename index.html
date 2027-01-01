@@ -21493,7 +21493,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefW';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefX';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -23164,7 +23164,7 @@ function renderLesson(){
    if(!b.nop){var vn=mkEl('div');box.appendChild(vn);addPlus(vn,key);}}
   else if(b.t==='e'){
    var e=mkEl('div','ls-quote');var tx2=mkEl('div','ls-txt',b.x);tx2.dataset.k=key;tx2._t=b.x;e.appendChild(tx2);
-   if(b.src)e.appendChild(mkEl('div','ls-src',b.src));box.appendChild(e);paintEl(tx2);
+   if(b.src){var _sd=mkEl('div','ls-src',b.src);if(typeof window.egwFromSrc==='function'&&/(?:blz|bl|p|pp|pag|p\u00e1g)\.?\s*\d/i.test(b.src)){_sd.style.cssText='cursor:pointer;text-decoration:underline;text-decoration-color:rgba(90,130,150,.45);text-underline-offset:3px';_sd.onclick=function(ev){ev.stopPropagation();try{window.egwFromSrc(b.src,b.x)}catch(er){}}}e.appendChild(_sd);}box.appendChild(e);paintEl(tx2);
    if(b.plus){var en=mkEl('div');box.appendChild(en);addPlus(en,key);}}
  });
  lsLabel(box,String((L.blocks||[]).length-1));
@@ -25567,7 +25567,13 @@ function closeRd(){ret=null;savePos();try{var jj=q('egJmp');if(jj)jj.remove()}ca
  if(hsave){try{var bn2=ge('backNavBtn');if(bn2&&hsave.bd!==undefined)bn2.style.display=hsave.bd;}catch(e){}egStack=[];lastShown=null;try{ge('chapRef').textContent=hsave.r;ge('chSub').textContent=hsave.s;ge('transBtnLbl').textContent=hsave.l;ge('prevBtn').disabled=(CUR.bi===0&&CUR.ci===0);ge('nextBtn').disabled=(CUR.bi===65&&CUR.ci===BOOKS[65].c-1)}catch(e){}hsave=null}
 document.body.classList.remove('egopen','egmain','egsplit');var sp=q('splitPane');if(sp)sp.classList.remove('egh');var r=q('egwRd');if(r)r.classList.remove('on');
  {var rr=q('egwRd');if(rr&&rr.classList.contains('fx'))exitPane(rr)}}
-window.egwOpen=openReader;window.EGRDM=function(m,L,R){var a=L.egwRdHl||HL||{},b=R.egwRdHl||{},ta=L.egwRdHlTs||{},tb=R.egwRdHlTs||{},o={},to={},ks={};[a,b,ta,tb].forEach(function(x){Object.keys(x).forEach(function(k){ks[k]=1})});Object.keys(ks).forEach(function(k){var x=ta[k]||(a[k]?1:0),y=tb[k]||0;if(y>x){if(b[k])o[k]=b[k];to[k]=y}else{if(a[k])o[k]=a[k];to[k]=x}});m.egwRdHl=o;m.egwRdHlTs=to;HL=o;try{ls('egw_hl',HL)}catch(e){}};window._egwPane=paneOfNode;window.egwFindRefs=findRefs;
+window.egwOpen=openReader;window.EGRDM=function(m,L,R){var a=L.egwRdHl||HL||{},b=R.egwRdHl||{},ta=L.egwRdHlTs||{},tb=R.egwRdHlTs||{},o={},to={},ks={};[a,b,ta,tb].forEach(function(x){Object.keys(x).forEach(function(k){ks[k]=1})});Object.keys(ks).forEach(function(k){var x=ta[k]||(a[k]?1:0),y=tb[k]||0;if(y>x){if(b[k])o[k]=b[k];to[k]=y}else{if(a[k])o[k]=a[k];to[k]=x}});m.egwRdHl=o;m.egwRdHlTs=to;HL=o;try{ls('egw_hl',HL)}catch(e){}};window.egwFromSrc=function(src,qt){var BRN=[['wens der eeuwen','da'],['desire of ages','da'],['deseado de todas','da'],['patriarchen','pp'],['patriarchs and prophets','pp'],['patriarcas y profetas','pp'],['profeten en koningen','pk'],['prophets and kings','pk'],['profetas y reyes','pk'],['van jeruzalem tot rome','aa'],['handelingen der apostelen','aa'],['acts of the apostles','aa'],['hechos de los ap','aa'],['grote strijd','gc'],['great controversy','gc'],['conflicto de los siglos','gc'],['schreden naar christus','sc'],['weg naar christus','sc'],['steps to christ','sc'],['camino a cristo','sc'],['berg der zaligspreking','mb'],['mount of blessing','mb'],['discurso maestro','mb'],['gelijkenissen','col'],['lessen uit het leven','col'],['christ object lessons','col'],['palabras de vida','col'],['jezus komt','lde'],['last day events','lde'],['eventos de los','lde'],['eerste geschriften','eg'],['geheiligde leven','hl'],['lijden van christus','lc'],['karaktervorming','kv'],['brieven aan jonge','bjm'],['platteland','lp']];
+ var n=function(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')},s=n(src),bk=BRN.filter(function(a){return s.indexOf(a[0])>=0})[0];if(!bk)return false;
+ var pm=String(src).match(/(?:blz|bl|p|pp|pag|p\u00e1g)\.?\s*(\d+)\s*[^\d]*$/i),pg=pm?pm[1]:null,code=bk[1],l=has('nl',code)&&(appLang()==='nl'||!has(appLang(),code))?'nl':appLang();if(!has(l,code))l=['nl','en','es'].filter(function(x){return has(x,code)})[0];if(!l)return false;
+ var k=keyFor(l,code),qq=n(qt).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim().slice(0,40);
+ load(k,function(){var best=null,first=null;EG[k].ch.forEach(function(c,ci){c.p.forEach(function(p,i){if(best)return;var t=n(p[1]).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ');if(qq.length>15&&t.indexOf(qq)>=0)best=[ci,i];else if(pg&&!first&&String(p[0])===pg)first=[ci,i]})});
+  var r=best||first;if(!r){try{toast2(pg?'Pagina '+pg+' \u2014 niet gevonden':'\u2014')}catch(e){}return}openReader(k,r[0],r[1],1,'split')});return true};
+window._egwPane=paneOfNode;window.egwFindRefs=findRefs;
 (function(){var bn=document.getElementById('backNavBtn');if(!bn)return;bn.addEventListener('click',function(e){
  if(!(isOpen&&host==='main'))return;e.stopImmediatePropagation();e.stopPropagation();
  var p=egStack.pop();if(p){goBack=true;P[0].k=p.k;load(p.k,function(){showCh(p.ci,0);q('egBody0').scrollTop=0})}else closeRd();
