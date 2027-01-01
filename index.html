@@ -21596,7 +21596,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefk';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefl';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -22287,7 +22287,7 @@ function inkSP(s,bl,c,o){if(s.a){var q=inkAncRect(s.a);if(!q)return null;var u=c
 function lsInkDraw(){
  if(!pack||!pack.data||lsView!=='lesson')return;
  var Ly=inkLayer(),box=ge2('lsContent'),svg=Ly.firstChild;try{lsPinchInit();}catch(e){}
- var _pr=ge2('lessonPane'),_br=box.getBoundingClientRect(),_prr=_pr.getBoundingClientRect();Ly.style.height=Math.max(box.offsetTop+box.offsetHeight,_br.bottom-_prr.top+_pr.scrollTop)+'px';Ly.style.width=Math.max(_pr.clientWidth,_pr.scrollWidth)+'px';
+ var _pr=ge2('lessonPane'),_br=box.getBoundingClientRect(),_prr=_pr.getBoundingClientRect();Ly.style.height=(box.style.transform?(_br.bottom-_prr.top+_pr.scrollTop+box.offsetTop*0):Math.max(box.offsetTop+box.offsetHeight,_br.bottom-_prr.top+_pr.scrollTop))+'px';Ly.style.width=Math.max(_pr.clientWidth,_pr.scrollWidth)+'px';
  var bl={};inkBlocks().forEach(function(b){bl[b.dataset.bk]=b;});
  var c=box.getBoundingClientRect(),o=inkO(),sc=c.width/700,h='';
  inkArr().forEach(function(s){var P=inkSP(s,bl,c,o);if(!P)return;
