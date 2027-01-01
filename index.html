@@ -21525,7 +21525,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefb';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefd';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -23112,7 +23112,9 @@ function lsClipCap(){
  try{
   if(typeof vamTarget==='undefined'||!vamTarget||!vamTarget.txt)return;
   var T0=String(vamTarget.txt);
-  if(typeof _egwSel!=='undefined'&&_egwSel&&_egwSel.p&&_egwSel.p._egwText!=null){
+  if(typeof _egwSel!=='undefined'&&_egwSel&&_egwSel.rd&&typeof window.egwQuoteMarks==='function'&&typeof _selRange!=='undefined'&&_selRange){
+   clip={core:T0,marks:window.egwQuoteMarks(_selRange,T0)};
+  } else if(typeof _egwSel!=='undefined'&&_egwSel&&_egwSel.p&&_egwSel.p._egwText!=null){
    var H=(settings.egwHl&&settings.egwHl[_egwSel.k]&&settings.egwHl[_egwSel.k][_egwSel.i])||[];
    var all=_egwSel.p._egwText.slice(_egwSel.s,_egwSel.e),off=all.indexOf(T0.slice(0,20));if(off<0)off=0;
    var base=_egwSel.s+off,mk=[];
@@ -23631,6 +23633,7 @@ window.addEventListener('pagehide',backup);document.addEventListener('visibility
 function merge(a,b){ // a=local, b=backup: fill what local lacks or has less of
  var ch=0;if(!b||typeof b!=='object')return 0;
  Object.keys(b).forEach(function(k){var x=a[k],y=b[k];
+  if((k==='notes'||k==='marks')&&x!==undefined&&x!==null)return;/* verwijderde notities/markeringen niet terugzetten */
   if(x===undefined||x===null){a[k]=y;ch++;}
   else if(Array.isArray(y)){if(!Array.isArray(x)||JSON.stringify(y).length>JSON.stringify(x).length){if(!Array.isArray(x)||y.length>=x.length){a[k]=y;ch++;}}}
   else if(typeof y==='object'&&typeof x==='object'){ch+=merge(x,y);}
@@ -25607,6 +25610,12 @@ window.egwOpen=openReader;window.EGRDM=function(m,L,R){var a=L.egwRdHl||HL||{},b
  var k=keyFor(l,code),qq=n(qt).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim().slice(0,40);
  load(k,function(){var best=null,first=null;EG[k].ch.forEach(function(c,ci){c.p.forEach(function(p,i){if(best)return;var t=n(p[1]).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ');if(qq.length>15&&t.indexOf(qq)>=0)best=[ci,i];else if(pg&&!first&&String(p[0])===pg)first=[ci,i]})});
   var r=best||first;if(!r){try{toast2(pg?'Pagina '+pg+' \u2014 niet gevonden':'\u2014')}catch(e){}return}openReader(k,r[0],r[1],1,'split')});return true};
+window.egwQuoteMarks=function(r,T0){try{if(!r)return[];var j=paneOfNode(r.commonAncestorContainer);if(j<0)return[];var k=P[j].k,ci=P[j].ci,B=HL[k]||{},ps=q('egCt'+j).querySelectorAll('.egp'),raw='',mk=[];
+ ps.forEach(function(p){if(!r.intersectsNode(p))return;var a=p.contains(r.startContainer)?offs(p,r.startContainer,r.startOffset):0,e=p.contains(r.endContainer)?offs(p,r.endContainer,r.endOffset):p.textContent.length;if(e<=a)return;
+  var base=raw.length;(B[ci+'-'+p.dataset.i]||[]).forEach(function(x){var s1=Math.max(x[0],a),e1=Math.min(x[1],e);if(e1>s1)mk.push({c:x[2],s:base+s1-a,e:base+e1-a})});raw+=p.textContent.slice(a,e)});
+ var out='',map=[],em=[],sp=false;for(var i=0;i<raw.length;i++){var ch=raw.charAt(i);if(/\s/.test(ch)){if(!out.length||sp){map[i]=out.length;em[i]=out.length;continue}sp=true;out+=' ';map[i]=out.length-1}else{sp=false;map[i]=out.length;out+=ch}em[i]=out.length}
+ out=out.replace(/\s+$/,'');var p0=T0?out.indexOf(String(T0).slice(0,20)):0;if(p0<0)p0=0;var LT='ygbpr',res=[];
+ mk.forEach(function(m){var s=map[m.s],e=(m.e>0?em[m.e-1]:0);if(s==null||e==null)return;s=Math.max(0,s-p0);e=Math.min(T0?String(T0).length:out.length,e-p0);if(e<=s)return;var c=m.c,ul=c>10,n=ul?c-10:c,col=n>=1&&n<=5?LT.charAt(n-1):'#222222';res.push({t:ul?'ul':'hl',col:col,s:s,e:e})});return res}catch(x){return[]}};
 window._egwPane=paneOfNode;window.egwFindRefs=findRefs;
 (function(){var bn=document.getElementById('backNavBtn');if(!bn)return;bn.addEventListener('click',function(e){
  if(!(isOpen&&host==='main'))return;e.stopImmediatePropagation();e.stopPropagation();
