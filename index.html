@@ -21525,7 +21525,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefa';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefb';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -21850,11 +21850,11 @@ function lsTpMenu(btn,n,key,idx){
 }
 function lsIsTbl(x){x=String(x||'');if(x.indexOf('\t')<0)return false;var ls=x.split('\n').filter(function(l){return l.trim();});return ls.length>=2&&ls.every(function(l){return l.indexOf('\t')>=0;});}
 function lsTblEl(x){
- var wrap=document.createElement('div');wrap.className='ls-tblw';wrap.style.cssText='overflow-x:auto;-webkit-overflow-scrolling:touch;margin:2px 0';
- var t=document.createElement('table');t.style.cssText='border-collapse:collapse;width:100%;font-size:.92em;line-height:1.4';
+ var wrap=document.createElement('div');wrap.className='ls-tblw';wrap.style.cssText='overflow-x:auto;-webkit-overflow-scrolling:touch;margin:2px 0;touch-action:pan-x pan-y;overscroll-behavior-x:contain';
+ var t=document.createElement('table');t.style.cssText='border-collapse:collapse;width:max-content;min-width:100%;font-size:.92em;line-height:1.4';
  x.split('\n').filter(function(l){return l.trim();}).forEach(function(l,ri){
   var tr=document.createElement('tr');
-  l.split('\t').forEach(function(c){var td=document.createElement(ri===0?'th':'td');td.textContent=c.trim();td.style.cssText='border:1px solid rgba(0,0,0,.22);padding:5px 8px;vertical-align:top;text-align:left;'+(ri===0?'font-weight:800;background:rgba(0,0,0,.06)':'');tr.appendChild(td);});
+  l.split('\t').forEach(function(c){var td=document.createElement(ri===0?'th':'td');td.textContent=c.trim();td.style.cssText='border:1px solid rgba(0,0,0,.22);padding:5px 8px;vertical-align:top;text-align:left;min-width:92px;max-width:260px;overflow-wrap:anywhere;'+(ri===0?'font-weight:800;background:rgba(0,0,0,.06)':'');tr.appendChild(td);});
   t.appendChild(tr);});
  wrap.appendChild(t);return wrap;
 }
