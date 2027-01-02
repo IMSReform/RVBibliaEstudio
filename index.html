@@ -21596,7 +21596,7 @@ window.closeWcsPresenter=closePres;
 <script src="data/egw_gospels2.js" defer></script><script src="data/egw_pp_en.js" defer></script><script src="data/egw_pk_en.js" defer></script><script src="data/egw_aa_en.js" defer></script><script src="data/egw_gc_en.js" defer></script>
 <script>/*UPDBANNER*/
 (function(){
-var BUILD='20261215zzzzzzzzzzzzzzfbcdefm';
+var BUILD='20261215zzzzzzzzzzzzzzfbcdefn';
 window.__BUILD=BUILD;
 var TX={
  t:{en:'New version available',nl:'Nieuwe versie beschikbaar',es:'Nueva versión disponible',de:'Neue Version verfügbar'},
@@ -23300,6 +23300,7 @@ window.lsTogglePick=function(){if(lsView==="lib")return;var l=ge2('lsPickList');
 window.lsStep=function(dir){var n=cur+dir;if(n<0||n>=pack.data.lessons.length)return;cur=n;st().cur=n;lsBuildPick();renderLesson();ge2('lessonPane').scrollTop=0;lsOpenFirstRef();};
 window.closeLessons=function(){
  var m=ge2('lessonMode');if(!m||m.style.display!=='flex')return;
+ try{if(lsView==='lesson'&&pack){st().sc=ge2('lessonPane').scrollTop;lsPerSave();}}catch(e){}
  m.style.display='none';try{lsInkSet(false);lsSearchClose();}catch(e){}document.documentElement.classList.remove('lsm');document.documentElement.style.removeProperty('--st2h');ge2('lsBar').style.display='none';var o=ge2('lsPop');if(o)o.remove();try{var sh=parseFloat(localStorage.getItem('st2H'));if(sh>=30&&sh<=75)document.documentElement.style.setProperty('--st2h',sh+'dvh');}catch(e){}
  if(!(window._st2Open&&window._st2Open())){document.body.classList.remove('st2');document.documentElement.classList.remove('st2h');}
  try{window.dispatchEvent(new Event('resize'));}catch(e){}
@@ -23331,7 +23332,7 @@ window.openLessons=function(){
  if(s.open&&s.pack){var _pp=null;LS_PACKS.forEach(function(x){if(x.id===s.pack)_pp=x;});if(_pp){lsOpenPack(_pp,false,true);return;}}
  lsShowLib();
 };
-function lsPerSave(){try{var s=st();if(!pack)return;var m=JSON.parse(localStorage.getItem('rbLsPer')||'{}')||{};m[pack.id]={cur:s.cur,sc:s.sc||0,rd:s.rd||null};localStorage.setItem('rbLsPer',JSON.stringify(m));}catch(e){}}
+function lsPerSave(){try{var s=st();if(!pack)return;var m=JSON.parse(localStorage.getItem('rbLsPer')||'{}')||{};m[pack.id]={cur:s.cur,sc:s.sc||0,rd:s.rd||null,t:Date.now()};localStorage.setItem('rbLsPer',JSON.stringify(m));}catch(e){}}
 function lsOpenPack(p,reset,keep){
  var s=st();if(!keep&&!reset&&s.pack===p.id&&s.cur!=null)keep=true;ge2('lsContent').innerHTML='<div class="ls-empty">'+T('loading')+'</div>';
  loadPack(p,function(data){
@@ -23343,7 +23344,7 @@ function lsOpenPack(p,reset,keep){
   var _pm={};try{_pm=JSON.parse(localStorage.getItem('rbLsPer')||'{}')||{};}catch(e){}
   var _mm=_pm[p.id]||null,_fi=data.lessons[0]&&data.lessons[0].iso,_isCur=false;
   if(_ix>=0&&_fi){var _fd=new Date(_fi+'T00:00:00');_fd.setDate(_fd.getDate()-7);_isCur=new Date(_t+'T00:00:00')>=_fd;}
-  if(_isCur){cur=_ix;if(_mm&&_mm.cur===_ix){s.rd=_mm.rd||null;s.sc=_mm.sc||0;keep=true;}else{s.rd=null;s.sc=0;keep=false;}s.cur=_ix;}
+  if(_isCur&&_mm&&_mm.t&&Date.now()-_mm.t<43200000&&_mm.cur!=null&&_mm.cur>=0&&_mm.cur<data.lessons.length){cur=_mm.cur;s.cur=cur;s.rd=_mm.rd||null;s.sc=_mm.sc||0;keep=true;}else if(_isCur){cur=_ix;if(_mm&&_mm.cur===_ix){s.rd=_mm.rd||null;s.sc=_mm.sc||0;keep=true;}else{s.rd=null;s.sc=0;keep=false;}s.cur=_ix;}
   else if(_mm&&_mm.cur!=null&&_mm.cur>=0&&_mm.cur<data.lessons.length){cur=_mm.cur;s.cur=cur;s.rd=_mm.rd||null;s.sc=_mm.sc||0;keep=true;}
   else if(keep&&s.cur!=null&&s.cur>=0&&s.cur<data.lessons.length){cur=s.cur;}
   else if(_ix>=0){cur=_ix;s.cur=_ix;s.rd=null;}
@@ -25912,7 +25913,31 @@ function egxTab(){var _o=document.getElementById('csrc-egx');if(_o)_o.remove();r
  setInterval(function(){try{egxTab()}catch(e){}},1500)})();
 (function(){var tries=0;var iv=setInterval(function(){tries++;try{if(isOpen){clearInterval(iv);return}if(lg('egw_was',0)!==1||!POS||!POS.k){clearInterval(iv);return}if(tries<3||typeof window.renderChapter!=='function'&&tries<8)return;clearInterval(iv);openReader(POS.k,POS.ci,0,'resume','main')}catch(e){clearInterval(iv)}},900)})();
 })();
-</script><script>/*GUNDO*/(function(){
+</script><script>/*LSBAR*/(function(){
+var css=document.createElement('style');css.id='lsbarcss';
+css.textContent='#lsTop #lsUn,#lsTop #lsRe{display:none!important}#lsBack{width:38px;height:38px;border-radius:50%;background:rgba(0,0,0,.06)!important;color:#2a2f33;display:flex;align-items:center;justify-content:center;padding:0;border:none;flex-shrink:0;margin-right:4px;cursor:pointer}#lessonMode.lsl #lsBack{display:none}html:has(body.dark) #lsBack{color:#dce8ea!important;background:rgba(255,255,255,.1)!important}#lsTop{padding-left:12px!important}';
+document.head.appendChild(css);
+var X='\u2715';
+function shut(){
+ var h=parseFloat(document.documentElement.style.getPropertyValue('--st2h'));
+ if(innerWidth<700&&h<=11){document.documentElement.style.setProperty('--st2h','50dvh');try{localStorage.setItem('lsH','50')}catch(_){}try{window.dispatchEvent(new Event('resize'))}catch(_){}return}
+ try{window.closeLessons()}catch(e){}
+}
+function fix(){var cl=document.getElementById('lsClose');if(!cl)return;if(cl.textContent!==X)cl.textContent=X;cl.onclick=function(e){e.stopPropagation();shut()};cl.removeAttribute('onclick')}
+function build(){
+ var top=document.getElementById('lsTop'),cl=document.getElementById('lsClose');if(!top||!cl)return;
+ if(!document.getElementById('lsBack')){
+  var b=document.createElement('button');b.id='lsBack';b.type='button';b.setAttribute('aria-label','Back');b.title='\u2190';
+  b.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>';
+  b.onclick=function(e){e.stopPropagation();try{window.lsX()}catch(er){}};
+  top.insertBefore(b,top.firstChild);
+  try{new MutationObserver(fix).observe(cl,{childList:true,characterData:true,subtree:true})}catch(e){}
+ }
+ fix();
+}
+build();try{new MutationObserver(build).observe(document.body,{childList:true,subtree:true})}catch(e){}
+})();</script>
+<script>/*GUNDO*/(function(){
 var last=null;
 function g(i){return document.getElementById(i)}
 function lessonOpen(){var m=g('lessonMode');return !!(m&&m.style.display==='flex')}
